@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برّه اللعبة · دعوة للعب</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="تعال العب معي «برّه اللعبة» أونلاين!">
+<meta property="og:description" content="Come play Barah El Le3ba online with me!">
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1230;color:#f4ecd8;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center}
+  .card{background:#261b45;border:1px solid #3a2c63;border-radius:24px;padding:32px 28px;max-width:440px;margin:20px}
+  h1{font-size:1.5rem;margin:0 0 6px} p{color:#b9aed6;line-height:1.7;margin:8px 0}
+  .code{font-size:3.2rem;font-weight:900;letter-spacing:.3em;color:#f2c14e;margin:18px 0;direction:ltr}
+  button,a.btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:16px;font-size:1.1rem;font-weight:800;margin:10px 0;cursor:pointer;text-decoration:none}
+  button{background:#f2c14e;color:#1a1230} a.btn{background:#3a2c63;color:#f4ecd8}
+  .en{direction:ltr} ol{text-align:start;color:#b9aed6;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>عندك دعوة للعب!</h1>
+  <p class="en">You're invited to a game!</p>
+  <div class="code" id="c">----</div>
+  <button id="copy">انسخ الدعوة · Copy invite</button>
+  <ol>
+    <li>افتح «برّه اللعبة» ثم «العب أونلاين». <span class="en">Open the game, then "Play online".</span></li>
+    <li>ستظهر لك الدعوة فوق، اضغط «ادخل». أو اكتب الكود. <span class="en">The invite shows at the top: tap Join. Or type the code.</span></li>
+  </ol>
+  <a class="btn" id="get" href="#">ما عندك اللعبة؟ نزّلها · Get the game</a>
+</div>
+<script>
+// Link to the store page once the game is published (leave "" to hide the button).
+const STORE_URL = "";
+const code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+document.getElementById("c").textContent = code || "----";
+const get = document.getElementById("get");
+if (STORE_URL) get.href = STORE_URL; else get.style.display = "none";
+document.getElementById("copy").onclick = async () => {
+  // The game notices this text on the clipboard and offers to join the room.
+  const text = "تعال العب معي «برّه اللعبة» أونلاين! افتح اللعبة > أونلاين > ادخل بالكود: " + code;
+  try { await navigator.clipboard.writeText(text); document.getElementById("copy").textContent = "تم النسخ ✔ · Copied"; } catch (e) {}
+};
+</script>
+</body>
+</html>
