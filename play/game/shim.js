@@ -6,7 +6,7 @@
     const url = typeof input === 'string' ? input : (input && input.url) || '';
     if (/index\.pck(\?|$)/.test(url)) {
       // stored as .pck.wasm so every static host serves it with a known type
-      return realFetch('index.pck.wasm', { credentials: 'same-origin' });
+      return realFetch('index.pck.wasm?v=' + ((typeof GODOT_CONFIG !== 'undefined' && GODOT_CONFIG.fileSizes && GODOT_CONFIG.fileSizes['index.pck']) || Date.now()), { credentials: 'same-origin' });
     }
     if (!/index\.wasm(\?|$)/.test(url)) {
       return realFetch(input, init);
