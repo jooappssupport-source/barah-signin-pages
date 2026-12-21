@@ -14,6 +14,7 @@ html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 80% 0%,#2a
 .top{display:flex;align-items:center;gap:12px;padding:12px 18px;max-width:1100px;margin:0 auto}
 .top a.home{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:900;font-size:18px;margin-inline-end:auto}
 .top img{width:34px;height:34px}
+button.pill{background:none;font:inherit;cursor:pointer}
 .pill{color:var(--mute);text-decoration:none;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;min-height:40px;display:inline-flex;align-items:center}
 .pill:hover{border-color:var(--gold);color:var(--ink)}
 .stage{display:flex;gap:44px;align-items:center;justify-content:center;padding:8px 18px 28px;min-height:calc(100% - 64px)}
@@ -30,18 +31,17 @@ html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 80% 0%,#2a
 </head>
 <body>
 <header class="top">
-  <a class="home" href="../"><img src="assets/mark.webp" alt=""><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></a>
-  <a class="pill" href="../"><span class="ar">الموقع</span><span class="en">Website</span></a>
+  <a class="home" href="./"><img src="assets/mark.webp" alt=""><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></a>
+  <button class="pill" id="lang" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
 </header>
 <main class="stage">
-  <div class="phone"><iframe src="game/" title="برّه اللعبة" allow="autoplay; fullscreen; clipboard-write"></iframe></div>
+  <div class="phone"><iframe id="game" src="about:blank" title="برّه اللعبة" allow="autoplay; fullscreen; clipboard-write"></iframe></div>
   <aside class="side">
     <h1><span class="ar">العبوها من المتصفح</span><span class="en">Play in your browser</span></h1>
     <p class="ar">نفس اللعبة بالظبط، من غير تحميل. مرّروا الجهاز على بعض واكتشفوا الجاسوس.</p>
     <p class="en">The same game, no download. Pass the device around and find the spy.</p>
     <ul class="ar"><li>تقدمك بيتحفظ في المتصفح ده بس.</li><li>على الموبايل، التطبيق أسرع وفيه اهتزاز ومشاركة.</li></ul>
     <ul class="en"><li>Your progress is saved in this browser only.</li><li>On phones, the app is faster and can vibrate and share.</li></ul>
-    <a class="btn" href="../#download"><span class="ar">حمّل التطبيق</span><span class="en">Get the app</span></a>
   </aside>
 </main>
 <script src="play.js"></script>
