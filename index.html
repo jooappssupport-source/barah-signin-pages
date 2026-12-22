@@ -5,7 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>برّه اللعبة</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1230;color:#f4ecd8;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center}p{color:#b9aed6}</style>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1230;color:#f4ecd8;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+p{color:#b9aed6;max-width:34em;margin:8px auto;line-height:1.6}
+.ok{color:#8fe3a5}.bad{color:#ff8f8f}
+a.btn{display:inline-block;margin-top:18px;padding:12px 26px;border-radius:14px;background:#ffc542;color:#2a1700;font-weight:800;text-decoration:none}
+</style>
 </head>
-<body><div><h1>برّه اللعبة</h1><p>قريبًا · Coming soon</p></div></body>
+<body>
+<div id="box">
+  <h1>برّه اللعبة</h1>
+  <p>قريبًا · Coming soon</p>
+  <a class="btn" href="play/">العب في المتصفح · Play in your browser</a>
+</div>
+<script>
+// Email links from the sign-in server land here (they carry #access_token=... or #error=...).
+// Show what happened and send the player back to the game. Nothing is stored or sent.
+(function () {
+  var h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var q = new URLSearchParams(location.search);
+  var err = h.get('error_description') || q.get('error_description');
+  var done = h.get('access_token') || h.get('type') || (h.get('message') || '').length > 0;
+  if (!err && !done) { return; }
+  var box = document.getElementById('box');
+  box.textContent = '';
+  var t = document.createElement('h1');
+  var p1 = document.createElement('p');
+  var p2 = document.createElement('p');
+  var tok = h.get('access_token');
+  if (!err && tok && h.get('type') === 'recovery') {
+    // Password reset link (sent when the mail server fell back to links): set the new password here.
+    var SB = 'https://kchtszoleftzuchiqazw.supabase.co';
+    var KEY = 'sb_publishable_rf_Scfr2L5ih6bwLYrqbeg_5Pnj3ZP4';
+    t.textContent = 'كلمة مرور جديدة · New password';
+    p1.textContent = '٨ حروف على الأقل · At least 8 characters';
+    var inp = document.createElement('input');
+    inp.type = 'password'; inp.autocomplete = 'new-password'; inp.minLength = 8;
+    inp.style.cssText = 'display:block;margin:14px auto;padding:12px;border-radius:12px;border:0;font-size:18px;width:min(280px,80vw)';
+    var b = document.createElement('a'); b.className = 'btn'; b.href = '#'; b.textContent = 'احفظ · Save';
+    var busy = false;
+    b.onclick = function (e) {
+      e.preventDefault();
+      if (busy) { return; }
+      if (inp.value.length < 8) { p2.textContent = 'قصيرة جدًا · Too short'; p2.className = 'bad'; return; }
+      busy = true; p2.textContent = '…'; p2.className = '';
+      fetch(SB + '/auth/v1/user', { method: 'PUT',
+        headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: inp.value }) })
+      .then(function (r) {
+        busy = false;
+        if (r.ok) {
+          inp.remove(); b.remove();
+          t.textContent = 'تم ✓ · Done ✓'; t.className = 'ok';
+          p1.textContent = 'ارجع للعبة وادخل بكلمة المرور الجديدة.';
+          p2.textContent = 'Go back to the game and sign in with your new password.'; p2.className = '';
+        } else {
+          p2.textContent = 'الرابط انتهى، اطلب واحد جديد من اللعبة · Link expired, ask the game for a new one'; p2.className = 'bad';
+        }
+      }, function () { busy = false; p2.textContent = 'مفيش إنترنت · No connection'; p2.className = 'bad'; });
+    };
+    box.appendChild(t); box.appendChild(p1); box.appendChild(inp); box.appendChild(b); box.appendChild(p2);
+    history.replaceState(null, '', location.pathname);
+    return;
+  }
+  if (err) {
+    t.textContent = 'الرابط انتهى أو اتستخدم · Link expired or already used';
+    t.className = 'bad';
+    p1.textContent = 'ارجع للعبة واطلب كود جديد.';
+    p2.textContent = 'Go back to the game and ask for a new code.';
+  } else if ((h.get('message') || '').length > 0 && !h.get('access_token')) {
+    t.textContent = 'نص الطريق · Almost there';
+    p1.textContent = 'افتح الرابط اللي وصل على بريدك التاني كمان، وبعدين ارجع للعبة.';
+    p2.textContent = 'Open the link sent to your other email too, then go back to the game.';
+  } else {
+    t.textContent = 'تم تأكيد بريدك ✓ · Email confirmed ✓';
+    t.className = 'ok';
+    p1.textContent = 'ارجع للعبة، هتكمل لوحدها خلال ثواني.';
+    p2.textContent = 'Go back to the game. It carries on by itself in a few seconds.';
+  }
+  box.appendChild(t); box.appendChild(p1); box.appendChild(p2);
+  history.replaceState(null, '', location.pathname);
+})();
+</script>
+</body>
 </html>
