@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.JooApps.Barah_El_Le3ba",
+      "sha256_cert_fingerprints": [
+        "9A:64:EB:70:D6:EF:20:15:DE:A0:2B:87:84:E4:8C:B5:74:19:2B:85:71:20:AD:DF:93:EC:3B:8C:69:A5:41:9A"
+      ]
+    }
+  }
+]
