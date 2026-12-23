@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://kchtszoleftzuchiqazw.supabase.co http://127.0.0.1:54321; form-action 'none'; base-uri 'none'">
 <title>Game statistics</title>
 <!-- Private page. The numbers come from the server only after signing in with an address in the "stats_access"
-     table, proven by a code sent to it. This file holds no secret: the key below is the public one the game ships with. -->
+     table, proven by a code sent to it, and only in the one browser that person confirmed. This file holds no secret: the key below is the public one the game ships with. -->
 <style>
 :root{color-scheme:dark;--bg:#17122b;--card:#221b3f;--line:#4a3f75;--grid:#3a3160;--ink:#f6efe0;--dim:#b8aed6;--mark:#338ced;--gold:#e9b949}
 *{box-sizing:border-box}
@@ -60,6 +60,11 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <label class="check"><input type="checkbox" id="stay"> Stay signed in on this device</label></div>
   <div class="row"><button class="main" id="go">Send me a code</button><button type="button" id="back" hidden>Use another address</button></div>
 </form>
+<section id="device" class="card" style="max-width:560px;margin-top:16px" hidden><h2>Use only this device?</h2>
+  <p>The statistics will open only in this browser on this device. Every other browser, phone or computer is refused, even with the right email code.</p>
+  <p class="dim">Clearing this browser's site data locks you out until access is reset. Don't use a private window.</p>
+  <div class="row"><button class="main" id="use">Use only this device</button><button id="notnow">Cancel</button></div>
+</section>
 <p id="status" role="status"></p>
 <main id="app" hidden>
   <p class="dim" id="now"></p>
@@ -71,7 +76,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
   <section class="card" id="people" style="margin-bottom:12px" hidden><h2>Who can see this page</h2>
     <div id="list"></div>
     <form id="addform"><div><label for="newmail">Add a Gmail address</label><input id="newmail" type="email" autocomplete="off" required></div><button class="main">Add</button></form>
-    <p class="dim">They open this same page and sign in with a code sent to that address. They see the numbers, but can't add or remove people. Send them the link yourself.</p>
+    <p class="dim">They open this same page and sign in with a code sent to that address. They see the numbers, but can't add or remove people. Each person can use one device, the first one they confirm. To let someone change device, remove them and add them again. Send them the link yourself.</p>
   </section>
   <details class="card"><summary>Every day as a table</summary><div class="scroll" id="table"></div></details>
   <details class="card" style="margin-top:12px"><summary>What the numbers mean</summary>
@@ -88,6 +93,8 @@ const API = LOCAL ? "http://127.0.0.1:54321" : "https://kchtszoleftzuchiqazw.sup
 const KEY = LOCAL ? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH" : "sb_publishable_rf_Scfr2L5ih6bwLYrqbeg_5Pnj3ZP4";
 const $ = (id) => document.getElementById(id);
 const STORE = "bel-stats";   // holds the sign-in only when "Stay signed in" is ticked
+const DEVICE = "bel-stats-device";   // random key that marks this browser as the approved one
+const device = () => { try { return localStorage.getItem(DEVICE); } catch (e) { return null; } };
 let session = null, days = 30, mail = "";
 function setSession(s, keep) {
   session = s;
@@ -110,7 +117,8 @@ const SERIES = [
 
 function say(t, bad) { $("status").textContent = t; $("status").className = bad ? "warn" : ""; }
 async function post(path, body, token) {
-  const r = await fetch(API + path, {method: "POST", headers: {apikey: KEY, "Content-Type": "application/json", ...(token ? {Authorization: "Bearer " + token} : {})}, body: JSON.stringify(body)});
+  const key = path.startsWith("/rest/") && device();
+  const r = await fetch(API + path, {method: "POST", headers: {apikey: KEY, "Content-Type": "application/json", ...(token ? {Authorization: "Bearer " + token} : {}), ...(key ? {"x-stats-device": key} : {})}, body: JSON.stringify(body)});
   const t = await r.text(); let d = null;
   try { d = t ? JSON.parse(t) : null; } catch (e) { /* not JSON */ }
   if (!r.ok) { const e = new Error((d && (d.message || d.msg || d.error_description)) || "Error " + r.status); e.status = r.status; throw e; }
@@ -128,6 +136,8 @@ async function rpc(fn, args) {
 function nice(e) {
   const m = e.message || "";
   if (m.includes("no_access")) return "This address doesn't have access to the statistics. Ask the owner to add it.";
+  if (m.includes("other_device")) return "This page is locked to another device or browser, so it can't open here.";
+  if (m.includes("no_storage")) return "This browser doesn't save site data, so it can't be the approved device.";
   if (m.includes("bad_email") || m.includes("validate email")) return "That doesn't look like an email address.";
   if (m.includes("list_full")) return "The list is full (50 people).";
   if (m.includes("expired") || m.includes("invalid")) return "That code is wrong or too old. Check it, or ask for a new one.";
@@ -185,8 +195,12 @@ function draw() {
   for (const x of [...list].reverse()) { const r = add(body, "tr"); add(r, "td", date(x.day)); for (const [, get] of SERIES) add(r, "td", num(get(x))); add(r, "td", num(x.view || 0)); }
 }
 async function load() {
-  last = await rpc("my_stats", {p_days: days});
-  $("login").hidden = true; $("app").hidden = false; say(""); draw();
+  try { last = await rpc("my_stats", {p_days: days}); }
+  catch (e) {
+    if (!(e.message || "").includes("no_device")) throw e;
+    $("login").hidden = $("app").hidden = true; $("device").hidden = false; say(""); return;   // first sign-in: ask before locking
+  }
+  $("login").hidden = $("device").hidden = true; $("app").hidden = false; say(""); draw();
   $("people").hidden = !last.owner;
   if (last.owner) people(await rpc("stats_people", {}));
 }
@@ -203,8 +217,9 @@ function step(two) {
   $("step1").hidden = two; $("step2").hidden = !two; $("back").hidden = !two; $("code").required = two; $("code").value = "";
   $("go").textContent = two ? "Sign in" : "Send me a code"; $("sentto").textContent = mail; $(two ? "code" : "email").focus();
 }
-function signedOut() { setSession(null); last = null; for (const id of ["tiles", "charts", "table", "list", "now"]) $(id).textContent = ""; $("app").hidden = true; $("login").hidden = false; step(false); }
-async function busy(btn, job) { btn.disabled = true; try { await job(); } catch (e) { if (last && (e.message || "").includes("no_access")) signedOut(); say(nice(e), true); } btn.disabled = false; }
+function signedOut() { setSession(null); last = null; for (const id of ["tiles", "charts", "table", "list", "now"]) $(id).textContent = ""; $("app").hidden = $("device").hidden = true; $("login").hidden = false; step(false); }
+const refused = (e) => /no_access|other_device/.test(e.message || "");
+async function busy(btn, job) { btn.disabled = true; try { await job(); } catch (e) { if (session && refused(e)) signedOut(); say(nice(e), true); } btn.disabled = false; }
 $("login").addEventListener("submit", (ev) => {
   ev.preventDefault();
   busy($("go"), async () => {
@@ -215,7 +230,7 @@ $("login").addEventListener("submit", (ev) => {
     say("Signing in...");
     const s = await post("/auth/v1/verify", {type: "email", email: mail, token: $("code").value.replace(/\D/g, "")});
     setSession(s, $("stay").checked);
-    try { await load(); } catch (e) { if ((e.message || "").includes("no_access")) signedOut(); throw e; }
+    await load();
   });
 });
 $("back").onclick = () => { say(""); step(false); };
@@ -223,6 +238,13 @@ $("out").onclick = (e) => busy(e.target, async () => {
   const t = session && session.access_token; signedOut(); say("Signed out.");
   if (t) await post("/auth/v1/logout?scope=local", {}, t).catch(() => {});
 });
+$("use").onclick = (e) => busy(e.target, async () => {
+  const key = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  try { localStorage.setItem(DEVICE, key); } catch (x) { /* checked on the next line */ }
+  if (device() !== key) throw new Error("no_storage");
+  await rpc("stats_use_device", {}); await load();
+});
+$("notnow").onclick = () => $("out").click();
 $("addform").addEventListener("submit", (ev) => {
   ev.preventDefault();
   busy(ev.target.querySelector("button"), async () => { const m = $("newmail").value.trim().toLowerCase(); people(await rpc("stats_add", {p_email: m})); $("newmail").value = ""; say(m + " can now see this page."); });
