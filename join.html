@@ -27,7 +27,7 @@
     <li>افتح «برّه اللعبة» ثم «العب أونلاين». <span class="en">Open the game, then "Play online".</span></li>
     <li>ستظهر لك الدعوة فوق، اضغط «ادخل». أو اكتب الكود. <span class="en">The invite shows at the top: tap Join. Or type the code.</span></li>
   </ol>
-  <a class="btn" id="get" href="#">ما عندك اللعبة؟ نزّلها · Get the game</a>
+  <a class="btn" id="get" data-count="dl_android" href="#">ما عندك اللعبة؟ نزّلها · Get the game</a>
 </div>
 <script>
 // Link to the store page once the game is published (leave "" to hide the button).
@@ -46,5 +46,6 @@ document.getElementById("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(text); document.getElementById("copy").textContent = "تم النسخ ✔ · Copied"; } catch (e) {}
 };
 </script>
+<script src="count.js" defer></script>
 </body>
 </html>

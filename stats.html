@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://kchtszoleftzuchiqazw.supabase.co http://127.0.0.1:54321; form-action 'none'; base-uri 'none'">
+<title>Game statistics</title>
+<!-- Private page. The numbers come from the server only after signing in with an address in the "stats_access"
+     table, proven by a code sent to it. This file holds no secret: the key below is the public one the game ships with. -->
+<style>
+:root{color-scheme:dark;--bg:#17122b;--card:#221b3f;--line:#4a3f75;--grid:#3a3160;--ink:#f6efe0;--dim:#b8aed6;--mark:#338ced;--gold:#e9b949}
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:24px 16px 64px;background:var(--bg);color:var(--ink)}
+h1{font-size:26px;margin:0}
+h2{font-size:17px;margin:0}
+p{margin:6px 0}
+a{color:var(--gold)}
+.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+#login{max-width:420px;margin-top:16px}
+label{display:block;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid #6a5ca0;background:var(--bg);color:inherit}
+button{font:inherit;font-weight:600;padding:8px 14px;min-height:44px;border-radius:10px;border:1px solid #6a5ca0;background:#33295c;color:var(--ink);cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#221b00}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.warn{color:#ffb3b3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.tile b{display:block;font-size:32px;line-height:1.2;font-weight:700}
+.tile span{display:block}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin:14px 0}
+.plot{position:relative;margin-top:10px}
+svg{display:block;width:100%;height:170px;overflow:visible}
+svg text{fill:var(--dim);font-size:12px}
+.col:focus-visible{outline:none}
+.hit:hover+.bar,.hit:focus+.bar{fill:#84b9f3}
+.tip{position:absolute;top:-6px;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:14px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:22px;height:22px;flex:none}
+.person{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--grid);padding:8px 0;overflow-wrap:anywhere}
+#addform{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}
+#addform div{flex:1 1 220px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Game statistics</h1>
+<form id="login" class="card">
+  <div id="step1"><label for="email">Your Gmail address</label><input id="email" type="email" autocomplete="email" required></div>
+  <div id="step2" hidden><p>We sent a 6-digit code to <b id="sentto"></b>. It can take a minute. Check spam too.</p>
+    <label for="code">Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+    <label class="check"><input type="checkbox" id="stay"> Stay signed in on this device</label></div>
+  <div class="row"><button class="main" id="go">Send me a code</button><button type="button" id="back" hidden>Use another address</button></div>
+</form>
+<p id="status" role="status"></p>
+<main id="app" hidden>
+  <p class="dim" id="now"></p>
+  <div class="row" role="group" aria-label="Time range">
+    <button data-days="7">7 days</button><button data-days="30">30 days</button><button data-days="90">90 days</button><button id="reload">Refresh</button><button id="out">Sign out</button>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="charts" id="charts"></div>
+  <section class="card" id="people" style="margin-bottom:12px" hidden><h2>Who can see this page</h2>
+    <div id="list"></div>
+    <form id="addform"><div><label for="newmail">Add a Gmail address</label><input id="newmail" type="email" autocomplete="off" required></div><button class="main">Add</button></form>
+    <p class="dim">They open this same page and sign in with a code sent to that address. They see the numbers, but can't add or remove people. Send them the link yourself.</p>
+  </section>
+  <details class="card"><summary>Every day as a table</summary><div class="scroll" id="table"></div></details>
+  <details class="card" style="margin-top:12px"><summary>What the numbers mean</summary>
+    <p><b>Website visits</b> count each browser once a day. Someone who uses a phone and a computer counts twice. Ad blockers can hide some people.</p>
+    <p><b>Played in the browser</b> counts each browser once on a day it opens the game on the website.</p>
+    <p><b>Download presses</b> count taps on the website's download buttons, not finished installs.</p>
+    <p><b>Online players and rounds</b> cover the online mode only. The app sends nothing about games on one phone, so those can't be counted here.</p>
+    <p><b>Google Play installs</b> are shown by Google, once the game is published: <a href="https://play.google.com/console" target="_blank" rel="noopener noreferrer">open Play Console</a>, then Statistics.</p>
+  </details>
+</main>
+<script>
+const LOCAL = new URLSearchParams(location.search).has("local");   // tests only
+const API = LOCAL ? "http://127.0.0.1:54321" : "https://kchtszoleftzuchiqazw.supabase.co";
+const KEY = LOCAL ? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH" : "sb_publishable_rf_Scfr2L5ih6bwLYrqbeg_5Pnj3ZP4";
+const $ = (id) => document.getElementById(id);
+const STORE = "bel-stats";   // holds the sign-in only when "Stay signed in" is ticked
+let session = null, days = 30, mail = "";
+function setSession(s, keep) {
+  session = s;
+  try {
+    if (!s) localStorage.removeItem(STORE);
+    else if (keep || localStorage.getItem(STORE)) localStorage.setItem(STORE, s.refresh_token);
+  } catch (e) { /* no storage: signed in until the tab closes */ }
+}
+const dl = (d) => (d.dl_windows || 0) + (d.dl_android || 0);
+// name, how to read one day, chart too?
+const SERIES = [
+  ["Website visits", (d) => d.visit || 0, true],
+  ["First-time visitors", (d) => d.new || 0, false],
+  ["Played in the browser", (d) => d.play || 0, true],
+  ["Download presses", dl, true],
+  ["New online players", (d) => d.new_players || 0, false],
+  ["Online players", (d) => d.players || 0, true],
+  ["Online rounds finished", (d) => d.rounds || 0, true],
+];
+
+function say(t, bad) { $("status").textContent = t; $("status").className = bad ? "warn" : ""; }
+async function post(path, body, token) {
+  const r = await fetch(API + path, {method: "POST", headers: {apikey: KEY, "Content-Type": "application/json", ...(token ? {Authorization: "Bearer " + token} : {})}, body: JSON.stringify(body)});
+  const t = await r.text(); let d = null;
+  try { d = t ? JSON.parse(t) : null; } catch (e) { /* not JSON */ }
+  if (!r.ok) { const e = new Error((d && (d.message || d.msg || d.error_description)) || "Error " + r.status); e.status = r.status; throw e; }
+  return d;
+}
+async function rpc(fn, args) {
+  try { return await post("/rest/v1/rpc/" + fn, args, session.access_token); }
+  catch (e) {
+    if (e.status !== 401) throw e;
+    try { setSession(await post("/auth/v1/token?grant_type=refresh_token", {refresh_token: session.refresh_token})); }
+    catch (x) { if (!x.status || x.status >= 500) throw x; signedOut(); throw new Error("Please sign in again."); }
+    return post("/rest/v1/rpc/" + fn, args, session.access_token);
+  }
+}
+function nice(e) {
+  const m = e.message || "";
+  if (m.includes("no_access")) return "This address doesn't have access to the statistics. Ask the owner to add it.";
+  if (m.includes("bad_email") || m.includes("validate email")) return "That doesn't look like an email address.";
+  if (m.includes("list_full")) return "The list is full (50 people).";
+  if (m.includes("expired") || m.includes("invalid")) return "That code is wrong or too old. Check it, or ask for a new one.";
+  if (e.status === 429) return "Please wait a minute, then try again.";
+  if (m.includes("Failed to fetch")) return "No connection to the server.";
+  return m;
+}
+function add(parent, tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; }
+function svg(parent, tag, at) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); parent.append(e); return e; }
+const num = (n) => Number(n).toLocaleString("en-US");
+const date = (s, o) => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", {timeZone: "UTC", day: "numeric", month: "short", ...o});
+
+function niceMax(m) { if (m <= 4) return 4; const p = 10 ** Math.floor(Math.log10(m)); for (const k of [1, 2, 4, 6, 8, 10]) if (k * p >= m && (k * p) % 2 === 0) return k * p; return 10 * p; }
+function chart(plot, name, get, list) {
+  const W = Math.max(plot.clientWidth, 200), H = 170, L = 40, B = 24, T = 8;
+  const max = niceMax(Math.max(...list.map(get))), y = (v) => T + (H - B - T) * (1 - v / max);
+  const s = svg(plot, "svg", {viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": name + " per day"});
+  for (const v of [0, max / 2, max]) {
+    svg(s, "line", {x1: L, x2: W, y1: y(v), y2: y(v), stroke: "var(--grid)"});
+    svg(s, "text", {x: L - 6, y: y(v) + 4, "text-anchor": "end"}).textContent = v >= 10000 ? v / 1000 + "K" : num(v);
+  }
+  const band = (W - L) / list.length, w = Math.min(24, Math.max(band - 2, band * .7));
+  const tip = add(plot, "div", null, "tip"); tip.hidden = true;
+  list.forEach((d, i) => {
+    const v = get(d), x = L + band * i, label = date(d.day, {weekday: "short"}) + ": " + num(v);
+    const hit = svg(s, "rect", {x, y: 0, width: band, height: H - B, fill: "transparent", class: "hit", tabindex: i === list.length - 1 ? 0 : -1, role: "img", "aria-label": label});
+    const h = y(0) - y(v), r = Math.min(4, w / 2, h), bx = x + (band - w) / 2;
+    if (v) svg(s, "path", {class: "bar", fill: "var(--mark)", "pointer-events": "none", d: `M${bx},${y(0)}v${r - h}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}v${h - r}z`});
+    const show = () => { tip.textContent = label; tip.hidden = false; tip.style.left = Math.min(Math.max(x + band / 2 - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + "px"; };
+    hit.addEventListener("pointerenter", show); hit.addEventListener("focus", show);
+    hit.addEventListener("pointerleave", () => { tip.hidden = true; }); hit.addEventListener("blur", () => { tip.hidden = true; });
+    hit.addEventListener("keydown", (e) => { const k = {ArrowLeft: -1, ArrowRight: 1}[e.key], to = k && s.querySelectorAll(".hit")[i + k]; if (to) { e.preventDefault(); to.focus(); } });
+  });
+  svg(s, "text", {x: L, y: H - 5}).textContent = date(list[0].day);
+  svg(s, "text", {x: W, y: H - 5, "text-anchor": "end"}).textContent = "Today";
+}
+let last = null;
+function draw() {
+  const d = last, list = d.days, today = list[list.length - 1];
+  $("now").textContent = `${num(d.online_now)} online now. ${num(d.active_7d)} online players in the last 7 days, ${num(d.active_30d)} in the last 30. ${num(d.accounts)} online accounts in total.`
+    + (d.counting_since ? ` Website counted since ${date(d.counting_since, {year: "numeric"})}.` : " No website visits counted yet.");
+  document.querySelectorAll("[data-days]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.days === days));
+  for (const id of ["tiles", "charts", "table"]) $(id).textContent = "";
+  for (const [name, get] of SERIES) {
+    if (name === "Online players") continue;   // the same person on two days can't be added up; see the line on top
+    const t = add($("tiles"), "div", null, "card tile");
+    add(t, "span", name); add(t, "b", num(list.reduce((a, x) => a + get(x), 0)));
+    add(t, "span", num(get(today)) + " today", "dim");
+  }
+  // all cards first, so each chart is measured at its final width
+  const plots = SERIES.filter((x) => x[2]).map(([name, get]) => { const c = add($("charts"), "section", null, "card"); add(c, "h2", name + " per day"); return [add(c, "div", null, "plot"), name, get]; });
+  for (const x of plots) chart(...x, list);
+  const tb = add($("table"), "table"), h = add(add(tb, "thead"), "tr"), body = add(tb, "tbody");
+  for (const c of ["Day", ...SERIES.map((x) => x[0]), "Pages opened"]) add(h, "th", c).scope = "col";
+  for (const x of [...list].reverse()) { const r = add(body, "tr"); add(r, "td", date(x.day)); for (const [, get] of SERIES) add(r, "td", num(get(x))); add(r, "td", num(x.view || 0)); }
+}
+async function load() {
+  last = await rpc("my_stats", {p_days: days});
+  $("login").hidden = true; $("app").hidden = false; say(""); draw();
+  $("people").hidden = !last.owner;
+  if (last.owner) people(await rpc("stats_people", {}));
+}
+function people(rows) {
+  $("list").textContent = "";
+  for (const p of rows) {
+    const r = add($("list"), "div", null, "person"); add(r, "span", p.email);
+    if (p.owner) { add(r, "span", "Owner", "dim"); continue; }
+    const b = add(r, "button", "Remove"); b.setAttribute("aria-label", "Remove " + p.email);
+    b.onclick = () => busy(b, async () => { people(await rpc("stats_remove", {p_email: p.email})); say(p.email + " can no longer see this page."); });
+  }
+}
+function step(two) {
+  $("step1").hidden = two; $("step2").hidden = !two; $("back").hidden = !two; $("code").required = two; $("code").value = "";
+  $("go").textContent = two ? "Sign in" : "Send me a code"; $("sentto").textContent = mail; $(two ? "code" : "email").focus();
+}
+function signedOut() { setSession(null); last = null; for (const id of ["tiles", "charts", "table", "list", "now"]) $(id).textContent = ""; $("app").hidden = true; $("login").hidden = false; step(false); }
+async function busy(btn, job) { btn.disabled = true; try { await job(); } catch (e) { if (last && (e.message || "").includes("no_access")) signedOut(); say(nice(e), true); } btn.disabled = false; }
+$("login").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  busy($("go"), async () => {
+    if ($("step2").hidden) {
+      say("Sending..."); mail = $("email").value.trim().toLowerCase();
+      await post("/auth/v1/otp", {email: mail, create_user: true}); say(""); step(true); return;
+    }
+    say("Signing in...");
+    const s = await post("/auth/v1/verify", {type: "email", email: mail, token: $("code").value.replace(/\D/g, "")});
+    setSession(s, $("stay").checked);
+    try { await load(); } catch (e) { if ((e.message || "").includes("no_access")) signedOut(); throw e; }
+  });
+});
+$("back").onclick = () => { say(""); step(false); };
+$("out").onclick = (e) => busy(e.target, async () => {
+  const t = session && session.access_token; signedOut(); say("Signed out.");
+  if (t) await post("/auth/v1/logout?scope=local", {}, t).catch(() => {});
+});
+$("addform").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  busy(ev.target.querySelector("button"), async () => { const m = $("newmail").value.trim().toLowerCase(); people(await rpc("stats_add", {p_email: m})); $("newmail").value = ""; say(m + " can now see this page."); });
+});
+document.querySelectorAll("[data-days]").forEach((b) => { b.onclick = () => busy(b, async () => { days = +b.dataset.days; await load(); }); });
+$("reload").onclick = (e) => busy(e.target, load);
+let timer; addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => { if (last && !$("app").hidden) draw(); }, 150); });
+(async () => {   // come back signed in, if asked to
+  let k = null; try { k = localStorage.getItem(STORE); } catch (e) {}
+  if (!k) return;
+  $("login").hidden = true; say("Loading...");
+  try { setSession(await post("/auth/v1/token?grant_type=refresh_token", {refresh_token: k})); await load(); }
+  catch (e) { if (e.status >= 400 && e.status < 500) signedOut(); else $("login").hidden = false; say(e.status === 400 ? "Please sign in again." : nice(e), true); }
+})();
+</script>
+</body>
+</html>
