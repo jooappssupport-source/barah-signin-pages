@@ -8,6 +8,12 @@
 <link rel="icon" href="assets/icon192.png">
 <link rel="stylesheet" href="assets/cairo.css">
 <style>
+/* Slides in from the site's pages, same as in index.html */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .2s ease-in both!important}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.7,.2,1) both!important}
+@keyframes vt-out{to{opacity:0;transform:translateY(-14px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(26px)}}
 :root{color-scheme:dark;--bg:#1a1046;--deep:#120a33;--line:#4b3aa0;--ink:#f4f0ff;--mute:#c4b9e8;--gold:#ffc542;--gold2:#e8a514}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 80% 0%,#2a1d68 0%,var(--bg) 45%,var(--deep) 100%);color:var(--ink);font:16px/1.6 Cairo,"Segoe UI",Tahoma,sans-serif}

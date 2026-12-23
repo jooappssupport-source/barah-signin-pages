@@ -36,7 +36,29 @@
   const fixed=root.dataset.fixed;if(fixed)start=fixed;
   set(start);
   document.getElementById('lang').addEventListener('click',()=>{const to=root.lang==='ar'?'en':'ar';
-    if(fixed){try{localStorage.setItem('bel-lang',to)}catch(e){}location.href='../'+to+'/'+location.hash;return}set(to)});
+    if(fixed){try{localStorage.setItem('bel-lang',to)}catch(e){}location.href='../'+to+'/'+location.hash;return}
+    if(document.startViewTransition)document.startViewTransition(()=>set(to));else set(to)});
+
+  // Pressing a menu link or button glides to its section. The site owner asked for this on every device, so it
+  // also runs when the system has animations turned off (CSS smooth scrolling is switched off there).
+  // Any touch, wheel or key stops it at once.
+  let glide=0;
+  const stopGlide=()=>{cancelAnimationFrame(glide);glide=0};
+  const glideTo=(el,done)=>{stopGlide();
+    const from=scrollY,t0=performance.now();
+    const goal=()=>el.id==='top'?0:Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-66,root.scrollHeight-innerHeight));
+    const ms=Math.min(1000,480+Math.abs(goal()-from)*.11);
+    const tick=now=>{const p=Math.min(1,Math.max(0,(now-t0)/ms)),e=p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+      scrollTo({top:from+(goal()-from)*e,behavior:'instant'});
+      if(p<1)glide=requestAnimationFrame(tick);else{glide=0;done()}};
+    glide=requestAnimationFrame(tick)};
+  for(const ev of ['wheel','touchstart','keydown','mousedown'])addEventListener(ev,stopGlide,{passive:true});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');
+    if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.classList.contains('skip'))return;
+    const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;
+    e.preventDefault();
+    if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+    glideTo(el,()=>{if(!el.hasAttribute('tabindex'))el.tabIndex=-1;el.focus({preventScroll:true})})});
 
   if(vd){
     document.getElementById('watch').addEventListener('click',()=>{vd.showModal();loadVid()});
@@ -79,7 +101,7 @@
     new IntersectionObserver(([x])=>{atDl=x.isIntersecting;upd()}).observe(dl)}
 
   // Screenshot rail arrows.
-  const step=d=>{const w=rail.firstElementChild.offsetWidth+18;rail.scrollBy({left:d*w*(root.dir==='rtl'?-1:1),behavior:reduce?'auto':'smooth'})};
+  const step=d=>{const w=rail.firstElementChild.offsetWidth+18;rail.scrollBy({left:d*w*(root.dir==='rtl'?-1:1),behavior:'smooth'})};
   document.getElementById('prev').addEventListener('click',()=>step(-1));
   document.getElementById('next').addEventListener('click',()=>step(1));
   rail.tabIndex=0;

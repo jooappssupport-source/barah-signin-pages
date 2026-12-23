@@ -29,8 +29,8 @@
 <style>
 :root{color-scheme:dark;--bg:#1a1046;--deep:#120a33;--card:#2a1d68;--line:#4b3aa0;--ink:#f4f0ff;--mute:#c4b9e8;--gold:#ffc542;--gold2:#e8a514;--green:#4ade80;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+html{scroll-padding-top:66px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 html[lang=ar] .en,html[lang=en] .ar{display:none!important}
 /* Balanced headlines, no lonely last words (from the "20 UI details" tips) */
@@ -43,6 +43,7 @@ svg{flex:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:9;background:var(--gold);color:#2a1700;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
 .skip:focus{top:10px}
+section:focus,.hero:focus{outline:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 
 header{position:sticky;top:0;z-index:5;background:#140b38;border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s,background .25s}
@@ -245,7 +246,6 @@ html[dir=rtl] .stars{justify-content:flex-end}
 :root{interpolate-size:allow-keywords}
 details::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--ease),content-visibility .3s allow-discrete}
 details[open]::details-content{block-size:auto}
-[id]{scroll-margin-top:84px}
 .btn{transition:transform .15s ease-out,box-shadow .2s ease,background .15s,border-color .15s}
 
 /* 2.19.12 site upgrade */
@@ -329,6 +329,13 @@ dialog.vd::backdrop{background:#05021ad9}
 @media(min-width:521px) and (max-width:900px){.hero .stage .phone{width:min(230px,30vw)}}
 @media(max-width:340px){.hero .stage .cta .btn.gold{font-size:16px;padding-inline:10px}}
 @media(max-width:520px){.more{display:none}.hero .stage .phones{height:326px}.hero .stage .phone{width:206px}.hero .cta .btn.gold{font-size:18px;padding-inline:16px}}
+/* Moving to another page of the site (or switching language) slides instead of blinking.
+   Browsers without page transitions simply open the page. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .2s ease-in both!important}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.7,.2,1) both!important}
+@keyframes vt-out{to{opacity:0;transform:translateY(-14px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(26px)}}
 /* The video's Close button sits above the picture; without this the dialog cut it off */
 dialog.vd{overflow:visible}
 /* Form: label above, 48 px boxes, the fix written under the box, six clear states */
