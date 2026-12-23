@@ -1,118 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<meta name="robots" content="noindex"><title>برّه اللعبة | Barah El Le3ba</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #070b1a;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="shim.js"></script>
-		<script src="index.js"></script>
-		<script src="boot.js"></script>
-
-	</body>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>برّه اللعبة | Barah El Le3ba</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/cairo.css">
+<style>
+html,body,#canvas{margin:0;padding:0;border:0}
+body{background:#120a33;color:#f4f0ff;overflow:hidden;touch-action:none}
+#canvas{display:block}#canvas:focus{outline:none}
+#status{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(120% 80% at 80% 0%,#2a1d68 0%,#1a1046 45%,#120a33 100%);font:700 17px/1.7 Cairo,"Segoe UI",Tahoma,sans-serif;touch-action:manipulation}
+#status img{width:112px;height:112px;object-fit:contain}
+#name{margin:0;color:#ffc542;font-size:34px;line-height:1.3;font-weight:900}
+#bar{width:min(280px,78%);height:12px;border-radius:999px;background:#ffffff1f;overflow:hidden;margin-top:12px}
+#fill{height:100%;border-radius:999px;background:#ffc542;transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
+html[dir=rtl] #fill{transform-origin:right}
+#count{min-height:1.7em;margin:0;color:#c4b9e8;font-variant-numeric:tabular-nums}
+#say{margin:0;max-width:22em;min-height:3.4em;text-wrap:balance}
+.bad #say{color:#ffb4b4}.bad #bar{opacity:.5}
+#again{font:inherit;font-weight:800;font-size:19px;cursor:pointer;min-height:54px;padding:8px 34px;border:0;border-radius:16px;background:#ffc542;color:#2a1700;box-shadow:0 3px 0 #e8a514}
+#again:focus-visible{outline:3px solid #fff;outline-offset:3px}#again[hidden]{display:none}
+#ver{margin:0;color:#a79bd0;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<main id="status">
+  <img src="../assets/mark.webp" alt="">
+  <h1 id="name">برّه اللعبة</h1>
+  <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+  <p id="count"></p>
+  <p id="say" role="status"></p>
+  <button id="again" type="button" hidden></button>
+  <p id="ver"></p>
+  <noscript>اللعبة محتاجة JavaScript. The game needs JavaScript.</noscript>
+</main>
+<script>if(/[?&]lang=en(&|$)/.test(location.search)){document.documentElement.lang='en';document.documentElement.dir='ltr'}</script>
+<script src="build.js?v=468fe4e5b029"></script>
+<script src="shim.js?v=468fe4e5b029"></script>
+<script src="index.js?v=468fe4e5b029"></script>
+<script src="boot.js?v=468fe4e5b029"></script>
+</body>
 </html>
-

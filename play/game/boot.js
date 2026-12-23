@@ -1,104 +1,58 @@
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2178896,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
+// The loading screen and the start of the game. Sizes and version come from build.js, which make_play writes.
+// publish_web.ps1 looks for this number and may rewrite it; nothing reads it: "index.pck":0
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+  'use strict';
+  const B = window.BUILD, L = window.GameLoader, $ = (id) => document.getElementById(id);
+  const en = document.documentElement.lang === 'en', t = (ar, eng) => (en ? eng : ar);
+  const num = (n) => (en ? n : String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫'));
+  const mb = (n) => num((n / 1048576).toFixed(1));
+  let done = false, starting = 0;
+  $('name').textContent = t('برّه اللعبة', "Who's Out?");
+  $('ver').textContent = t('نسخة ', 'Version ') + B.version;
+  $('again').textContent = t('حاول تاني', 'Try again');
+  $('bar').setAttribute('aria-label', t('تحميل اللعبة', 'Loading the game'));
 
-	let initializing = true;
-	let statusMode = '';
+  const WORDS = {
+    slow: ['النت بطيء شوية. بنكمّل من مكان ما وقفنا.', 'The connection is slow. Picking up where it stopped.'],
+    offline: ['مفيش إنترنت. أول ما يرجع هنكمّل لوحدنا.', "You're offline. It will go on by itself when the internet is back."],
+    stuck: ['التحميل وقف. اتأكد من النت واضغط «حاول تاني»، وهنكمّل من نفس المكان.', 'The download stopped. Check your internet and press "Try again". It goes on from the same place.'],
+    failed: ['اللعبة مافتحتش. حاول تاني.', "The game didn't open. Try again."],
+    old: ['المتصفح ده قديم على اللعبة. حدّثه أو افتح الصفحة في Chrome أو Safari جديد.', 'This browser is too old for the game. Update it, or open the page in a recent Chrome or Safari.'],
+    gl: ['المتصفح ده مش بيشغّل الرسومات اللي اللعبة محتاجاها (WebGL 2). جرّب متصفح تاني، أو شغّل «تسريع الأجهزة» من إعداداته.', 'This browser can\'t show the game\'s graphics (WebGL 2). Try another browser, or turn on "hardware acceleration" in its settings.'],
+    long: ['بتجهّز على الجهاز ده… ممكن تاخد دقيقة أول مرة.', 'Getting ready on this device… it can take a minute the first time.'],
+  };
+  const button = (on, act) => { $('again').hidden = !on; $('again').onclick = act; };
+  const line = (text) => { if ($('say').textContent !== text) { $('say').textContent = text; } };
 
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
+  function paint() {
+    if (done) { return; }
+    const p = Math.min(1, L.got / L.total);
+    $('fill').style.transform = 'scaleX(' + p + ')';
+    $('bar').setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    $('count').textContent = p < 1 ? t(mb(L.got) + ' من ' + mb(L.total) + ' ميجا', mb(L.got) + ' of ' + mb(L.total) + ' MB') : '';
+    const w = WORDS[L.state];
+    document.body.classList.toggle('bad', L.state === 'stuck' || L.state === 'failed' || L.state === 'old' || L.state === 'gl');
+    if (w) { line(t(w[0], w[1])); }
+    else if (p < 1) { line(t('بنحمّل اللعبة. المرة الجاية هتفتح أسرع.', 'Loading the game. It opens faster next time.')); }
+    else if (!starting) {
+      line(t('خلاص، بنفتح اللعبة…', 'Almost there, opening the game…'));
+      document.body.classList.add('ready');
+      starting = setTimeout(() => { if (!done && L.state === 'loading') { line(t(WORDS.long[0], WORDS.long[1])); button(true, () => location.reload()); } }, 20000);
+    }
+    if (L.state === 'stuck' || L.state === 'offline') { button(true, L.retry); }
+    else if (L.state === 'failed') { button(true, () => location.reload()); }
+    else if (p < 1) { button(false, null); }
+  }
+  let queued = false;
+  L.onchange = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; paint(); }, 60); } };
+  paint();
+  const fail = (state) => { L.state = state; paint(); };
+  if (L.state === 'old') { return; }
+  if (typeof Engine === 'undefined') { fail('failed'); return; }
+  if (Engine.getMissingFeatures({ threads: false }).length) { fail('gl'); return; }
+  new Engine(B.config).startGame({}).then(() => {
+    done = true; clearTimeout(starting);
+    try { sessionStorage.removeItem('barah-again'); } catch (e) { /* no storage */ }
+    $('status').remove();
+  }, (err) => { console.error(err); fail('failed'); });
 }());
-		

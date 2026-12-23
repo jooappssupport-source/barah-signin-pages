@@ -1,51 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برّه اللعبة · دعوة للعب</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://kchtszoleftzuchiqazw.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>دعوة للعب · Game invite</title>
 <meta property="og:title" content="تعال العب معي «برّه اللعبة» أونلاين!">
 <meta property="og:description" content="Come play Barah El Le3ba online with me!">
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1230;color:#f4ecd8;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center}
-  .card{background:#261b45;border:1px solid #3a2c63;border-radius:24px;padding:32px 28px;max-width:440px;margin:20px}
-  h1{font-size:1.5rem;margin:0 0 6px} p{color:#b9aed6;line-height:1.7;margin:8px 0}
-  .code{font-size:2.4rem;font-weight:900;letter-spacing:.12em;color:#f2c14e;margin:18px 0;direction:ltr}
-  button,a.btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:16px;font-size:1.1rem;font-weight:800;margin:10px 0;cursor:pointer;text-decoration:none}
-  button{background:#f2c14e;color:#1a1230} a.btn,#copy{background:#3a2c63;color:#f4ecd8} a.gold{background:#f2c14e;color:#1a1230}
-  .en{direction:ltr} ol{text-align:start;color:#b9aed6;line-height:1.9}
-</style>
+<meta property="og:image" content="https://barah.joo-apps.com/img/og.jpg">
+<link rel="icon" href="img/icon192.png">
+<link rel="stylesheet" href="fonts/cairo.css">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body data-ar-title="دعوة للعب | برّه اللعبة" data-en-title="Game invite | Who's Out?">
+<a class="skip" href="#main"><span class="ar">عدّي للمحتوى</span><span class="en">Skip to content</span></a>
+<header><div class="in">
+  <a class="brand" href="./"><img src="img/icon192.png" alt=""><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></a>
+  <button class="lang" id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+</div><div class="prgs" aria-hidden="true"></div></header>
+<main id="main" class="mid">
 <div class="card">
-  <h1>عندك دعوة للعب!</h1>
-  <p class="en">You're invited to a game!</p>
-  <div class="code" id="c">--------</div>
-  <a class="btn gold" id="play" href="play/">العب من المتصفح · Play in the browser</a>
-  <button id="copy">انسخ الدعوة · Copy invite</button>
-  <ol>
-    <li>افتح «برّه اللعبة» ثم «العب أونلاين». <span class="en">Open the game, then "Play online".</span></li>
-    <li>ستظهر لك الدعوة فوق، اضغط «ادخل». أو اكتب الكود. <span class="en">The invite shows at the top: tap Join. Or type the code.</span></li>
-  </ol>
-  <a class="btn" id="get" data-count="dl_android" href="#">ما عندك اللعبة؟ نزّلها · Get the game</a>
+  <div id="have" hidden>
+    <h1><span class="ar">عندك دعوة للعب!</span><span class="en">You're invited to a game!</span></h1>
+    <p><span class="ar">ده كود الغرفة:</span><span class="en">This is the room code:</span></p>
+    <div class="code" id="c"></div>
+    <div class="btns">
+      <a class="btn gold" id="play" href="play/"><span class="ar">ادخل من المتصفح</span><span class="en">Join in the browser</span></a>
+      <button class="btn" id="copy" type="button" data-copy=""><span class="ar">انسخ الدعوة</span><span class="en">Copy the invite</span></button>
+      <a class="btn" id="get" data-count="dl_android" href="#" hidden><span class="ar">نزّل اللعبة</span><span class="en">Get the game</span></a>
+    </div>
+    <ol class="steps">
+      <li><span class="ar">عندك اللعبة؟ افتحها واضغط «العب أونلاين مع أصحابك».</span><span class="en">Have the game? Open it and press "Play online with friends".</span></li>
+      <li><span class="ar">الدعوة هتظهر فوق، اضغط «ادخل». أو اكتب الكود.</span><span class="en">The invite shows at the top. Press Join, or type the code.</span></li>
+    </ol>
+  </div>
+  <form id="form" novalidate><div id="ask" hidden>
+    <h1><span class="ar">ادخل غرفة أصحابك</span><span class="en">Join your friends' room</span></h1>
+    <label for="code"><span class="ar">كود الغرفة</span><span class="en">Room code</span></label>
+    <input class="num" id="code" inputmode="numeric" autocomplete="off" aria-describedby="hint">
+    <p class="hint" id="hint" role="status"></p>
+    <div class="btns"><button class="btn gold" type="submit"><span class="ar">كمّل</span><span class="en">Continue</span></button></div>
+  </div></form>
+  <noscript>الصفحة محتاجة JavaScript. This page needs JavaScript.</noscript>
 </div>
-<script>
-// Link to the store page once the game is published (leave "" to hide the button).
-const STORE_URL = "";
-const code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
-document.getElementById("c").textContent = code || "--------";
-// 2.19.9: with the app installed, Android opens the room by itself and this page is never seen.
-// Everyone else can join from the browser version, which reads ?c= and goes straight to the room.
-const play = document.getElementById("play");
-if (/^[0-9]{8}$/.test(code)) play.href = "play/?c=" + code; else play.style.display = "none";
-const get = document.getElementById("get");
-if (STORE_URL) get.href = STORE_URL; else get.style.display = "none";
-document.getElementById("copy").onclick = async () => {
-  // The game notices this text on the clipboard and offers to join the room.
-  const text = "تعال العب معي «برّه اللعبة» أونلاين! افتح اللعبة > أونلاين > ادخل بالكود: " + code;
-  try { await navigator.clipboard.writeText(text); document.getElementById("copy").textContent = "تم النسخ ✔ · Copied"; } catch (e) {}
-};
-</script>
+</main>
+<footer><div>
+  <a href="play/"><span class="ar">العب في المتصفح</span><span class="en">Play in your browser</span></a>
+  <a href="privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a>
+  <a href="terms.html"><span class="ar">الشروط</span><span class="en">Terms</span></a>
+  <a href="licenses.html"><span class="ar">التراخيص</span><span class="en">Licenses</span></a>
+  <a href="delete-account.html"><span class="ar">حذف الحساب</span><span class="en">Delete account</span></a>
+  <a href="mailto:support@joo-apps.com"><span class="ar">تواصل معانا</span><span class="en">Contact us</span></a>
+  <span class="c">© 2026 Joo Apps</span>
+</div></footer>
+<script src="js/pages.js"></script>
+<script src="js/join.js" defer></script>
 <script src="count.js" defer></script>
 </body>
 </html>
