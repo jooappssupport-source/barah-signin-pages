@@ -23,7 +23,7 @@
     for(const w of parts){if(/^\s+$/.test(w)){h.append(w);continue}const s=document.createElement('span');s.className='w';s.style.setProperty('--d',d++);s.textContent=w;h.append(s)}
   }
 
-  const set=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'برّه اللعبة | لعبة الجاسوس الجماعية':"Who's Out? | The spy party game";paint();cap();try{localStorage.setItem('bel-lang',l)}catch(e){}};
+  const set=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';const mb=document.getElementById('menu');mb.setAttribute('aria-label',l==='ar'?'القائمة':'Menu');document.getElementById('totop').setAttribute('aria-label',l==='ar'?'ارجع لأول الصفحة':'Back to top');document.title=l==='ar'?'برّه اللعبة | لعبة الجاسوس الجماعية':"Who's Out? | The spy party game";paint();cap();try{localStorage.setItem('bel-lang',l)}catch(e){}};
   // 2.18.0: the middle phone plays a real recording of the game in the page language.
   // 2.19.12: the gameplay clip lives in a dialog and only downloads when someone opens it (lighter page).
   const vid=document.getElementById('tour'),vd=document.getElementById('vd');
@@ -68,7 +68,34 @@
     vid.controls=reduce;
   }
   // Header picks up a shadow once the page scrolls.
-  const hdr=document.querySelector('header');const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const hdr=document.querySelector('header');const prgs=document.getElementById('prgs'),totop=document.getElementById('totop');
+  let queued=false;
+  const onScroll=()=>{queued=false;const max=root.scrollHeight-innerHeight;hdr.classList.toggle('scrolled',scrollY>8);
+    prgs.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')';totop.classList.toggle('show',scrollY>innerHeight*1.5)};
+  const askScroll=()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}};
+  addEventListener('scroll',askScroll,{passive:true});addEventListener('resize',askScroll);onScroll();
+
+  // Phone menu: opens under the header; a link, Escape or a press outside closes it.
+  const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+  const openMenu=on=>{nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))};
+  const isOpen=()=>nav.classList.contains('open');
+  menu.addEventListener('click',()=>openMenu(!isOpen()));
+  document.addEventListener('click',e=>{if(isOpen()&&!menu.contains(e.target)&&(!nav.contains(e.target)||e.target.closest('a')))openMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){openMenu(false);menu.focus()}});
+  hdr.addEventListener('focusout',e=>{if(isOpen()&&e.relatedTarget&&!hdr.contains(e.relatedTarget))openMenu(false)});
+
+  // Send the game to friends: the phone's own share sheet, or copy the link on a computer.
+  const share=document.getElementById('share'),shared=document.getElementById('shared'),link='https://barah.joo-apps.com/';
+  let back=0;
+  share.addEventListener('click',async()=>{const ar=root.lang==='ar';
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+      try{await navigator.share({title:ar?'برّه اللعبة':"Who's Out?",text:ar?'مين هيكشف الجاسوس؟ تعالوا نلعب':'Who will catch the spy? Come and play',url:link});return}
+      catch(e){if(e.name==='AbortError')return}}
+    let ok=true;try{await navigator.clipboard.writeText(link)}catch(e){ok=false}
+    const say=ok?{ar:'اللينك اتنسخ',en:'Link copied'}:{ar:link.slice(8,-1),en:link.slice(8,-1)};
+    for(const s of share.querySelectorAll('[data-t]'))s.textContent=say[s.className];
+    shared.textContent=say[root.lang];clearTimeout(back);
+    back=setTimeout(()=>{for(const s of share.querySelectorAll('[data-t]'))s.textContent=s.dataset.t;shared.textContent=''},2600)});
 
   // Staggered reveal on scroll.
   const items=[...document.querySelectorAll('section .head,.step,.feat,.card,.faq details,.rail figure,.mode,.olist li,.news > div,.prog figure')];
