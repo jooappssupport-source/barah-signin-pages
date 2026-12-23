@@ -19,6 +19,10 @@
 html{scrollbar-color:var(--line) var(--bg)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.5 Cairo,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,p{margin:0}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+html{scroll-behavior:smooth}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 h2{font-size:18px;font-weight:700;line-height:1.3}
 a{color:var(--gold)}
 .dim{color:var(--dim)}
@@ -26,6 +30,8 @@ a{color:var(--gold)}
 [hidden]{display:none!important}
 button{font:inherit;font-weight:700;color:var(--ink);background:var(--raise);border:0;border-radius:12px;padding:8px 16px;min-height:44px;cursor:pointer}
 button:hover{background:#352c6b}
+button:active{transform:translateY(1px)}
+button.danger{background:#7c2434;color:#fff}
 button.main{background:var(--gold);color:#2a1700}
 button.main:hover{background:#ffd069}
 button.quiet{background:none;color:var(--dim)}
@@ -40,6 +46,12 @@ label{display:block;font-weight:700;margin-bottom:6px}
 .top>div{max-width:1240px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:12px}
 .top img{width:36px;height:36px;object-fit:contain}
 .top h1{font-size:19px;font-weight:800;line-height:1.2}
+nav{display:flex;gap:4px;margin-inline-start:18px}
+nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;color:var(--dim);font-weight:700;text-decoration:none}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);background:var(--raise)}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:9;background:var(--gold);color:#2a1700;font-weight:700;padding:10px 16px;border-radius:12px}
+.skip:focus{top:10px}
 .live{display:flex;align-items:center;gap:8px;margin-inline-start:auto;white-space:nowrap}
 .live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dim)}
 .live.on::before{background:var(--up)}
@@ -48,12 +60,27 @@ label{display:block;font-weight:700;margin-bottom:6px}
 .gate h2{font-size:28px;font-weight:800;margin-bottom:6px}
 .gate p{margin-bottom:18px}
 .gate .row{margin-top:18px}
+#code{font-size:30px;font-weight:800;letter-spacing:.42em;text-align:center;padding-inline:.42em 0;min-height:64px}
+#code[aria-invalid=true]{border-color:var(--down)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #status{max-width:1240px;margin:0 auto;padding:12px 24px 0}
 #status:empty{display:none}
 #status.warn{color:var(--down)}
 .gated #status{max-width:440px;padding:14px 16px 0}
-main{max-width:1240px;margin:auto;padding:22px 24px 72px}
+main{max-width:1240px;margin:auto;padding:34px 24px 40px}
+main,main section{scroll-margin-top:84px}
+.hero{margin-bottom:28px}
+.hero p:first-child{color:var(--dim);font-weight:700}
+.hero h2{font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.3;color:var(--dim);max-width:24em}
+.hero h2 b{font-weight:800;color:var(--ink)}
+.wait{max-width:1240px;margin:auto;padding:34px 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.wait i{height:140px;border-radius:16px;background:linear-gradient(100deg,var(--card) 40%,var(--raise) 50%,var(--card) 60%) 0 0/300% 100%}
+.wait i:first-child{grid-column:1/-1;height:92px}
+.wait i:last-child{grid-column:1/-1;height:380px}
+footer{border-top:1px solid var(--line)}
+footer>div{max-width:1240px;margin:auto;padding:22px 24px 34px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;color:var(--dim);font-size:15px}
+footer a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
+footer span{margin-inline-end:auto}
 .seg{display:inline-flex;background:var(--card);border-radius:14px;padding:4px}
 .seg button{background:none;color:var(--dim);border-radius:10px;padding:6px 14px}
 .seg button:hover{color:var(--ink)}
@@ -64,9 +91,9 @@ main{max-width:1240px;margin:auto;padding:22px 24px 72px}
 .kpi{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:start;background:var(--card);border-radius:16px;padding:14px 16px 12px;font-weight:500;min-width:0;border:2px solid transparent}
 .kpi[aria-pressed=true]{border-color:var(--gold);background:var(--card)}
 .kpi span{display:block}
-.kpi .name{color:var(--dim);font-size:15px;line-height:1.3}
+.kpi .name{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:15px;line-height:1.3}
 .kpi b{display:block;font-size:34px;font-weight:800;line-height:1.25}
-.kpi svg{display:block;width:100%;height:34px;margin-top:auto;padding-top:6px}
+.kpi>svg{display:block;width:100%;height:34px;margin-top:auto;padding-top:6px}
 .up{color:var(--up)}
 .down{color:var(--down)}
 .panel{background:var(--card);border-radius:18px;padding:20px 22px;min-width:0}
@@ -92,10 +119,9 @@ dd{margin:0;font-size:20px;font-weight:700}
 #more{margin-top:34px}
 #more>h2{font-size:22px;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
-.chips button{background:none;border:1.5px solid var(--edge);border-radius:999px;color:var(--dim)}
-.chips button::before{content:"+";margin-inline-end:8px;font-weight:800}
+.chips button{display:flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--edge);border-radius:999px;color:var(--dim)}
 .chips button[aria-pressed=true]{background:var(--raise);color:var(--ink);border-color:var(--gold)}
-.chips button[aria-pressed=true]::before{content:"\2713"}
+.chips button[aria-pressed=true] .ic{color:var(--gold)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cards .wide{grid-column:1/-1}
 .panel>.note{margin:2px 0 14px}
@@ -112,10 +138,29 @@ th:first-child,td:first-child{text-align:start;padding-inline-start:0}
 #addform{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0 10px}
 #addform div{flex:1 1 240px}
 .help p{margin-top:8px;max-width:75ch}
+@media(prefers-reduced-motion:no-preference){
+ .wait i{animation:shine 1.3s linear infinite}
+ .fresh .hero,.fresh .kpi,.fresh #main{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+ .fresh .kpi:nth-child(2){animation-delay:.05s}.fresh .kpi:nth-child(3){animation-delay:.1s}.fresh .kpi:nth-child(4){animation-delay:.15s}.fresh .kpi:nth-child(5){animation-delay:.2s}
+ .fresh #main{animation-delay:.2s}
+ .fresh #plot{animation:draw .9s .35s ease-out both}
+ .cards .panel{animation:rise .3s ease-out}
+ #code[aria-invalid=true]{animation:shake .3s}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi{grid-column:span 2}.kpi:nth-child(n+4){grid-column:span 3}}
 @media(max-width:720px){
  .top>div{padding:8px 16px;gap:10px}.top h1{font-size:17px}#out{padding:8px 6px}
- main{padding:16px 16px 56px}#status{padding:12px 16px 0}
+ main{padding:22px 16px 32px}.hero{margin-bottom:20px}
+ nav{position:fixed;inset:auto 0 0;margin:0;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+ nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:13px;min-height:52px;padding:0}
+ footer>div{padding:16px 16px 100px}footer span{flex-basis:100%}
+ .wait{padding:22px 16px;grid-template-columns:1fr 1fr}
+ #status{padding:12px 16px 0}
  .seg{display:flex;width:100%}.seg button{flex:1;padding:6px 4px}.bar .end{margin-inline-start:0}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi,.kpi:nth-child(n+4){grid-column:auto;padding:12px 14px}.kpi:first-child{grid-column:1/-1}.kpi b{font-size:28px}
  .panel{padding:16px}.cards{grid-template-columns:minmax(0,1fr)}
@@ -123,8 +168,10 @@ th:first-child,td:first-child{text-align:start;padding-inline-start:0}
 </style>
 </head>
 <body class="gated">
+<a class="skip" href="#app">Skip to the numbers</a>
 <div class="top" id="top" hidden><div>
   <img src="play/assets/mark.webp" alt=""><h1>Game statistics</h1>
+  <nav id="nav" aria-label="Sections"><a href="#app" class="on" data-icon="chart">Overview</a><a href="#more" data-icon="list">Details</a><a href="#people" data-icon="users">People</a></nav>
   <span class="live small" id="live"></span><button class="quiet" id="out">Sign out</button>
 </div></div>
 <form id="login" class="gate">
@@ -132,9 +179,9 @@ th:first-child,td:first-child{text-align:start;padding-inline-start:0}
   <div id="step1"><h2>Game statistics</h2><p class="dim">Private. Sign in with a code sent to your email.</p>
     <label for="email">Your Gmail address</label><input id="email" type="email" autocomplete="email" required></div>
   <div id="step2" hidden><h2>Check your email</h2><p class="dim">We sent a 6-digit code to <b id="sentto"></b>. It can take a minute. Check spam too.</p>
-    <label for="code">Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
-    <label class="check"><input type="checkbox" id="stay"> Stay signed in on this device</label></div>
-  <div class="row"><button class="main" id="go">Send me a code</button><button type="button" class="quiet" id="back" hidden>Use another address</button></div>
+    <label for="code">Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-describedby="status"></div>
+  <label class="check"><input type="checkbox" id="stay"> Stay signed in on this device</label>
+  <div class="row"><button class="main" id="go">Send me a code</button><button type="button" class="quiet" id="again" hidden></button><button type="button" class="quiet" id="back" hidden>Use another address</button></div>
 </form>
 <section id="device" class="gate" hidden>
   <img src="play/assets/mark.webp" alt=""><h2>Use only this device?</h2>
@@ -143,7 +190,9 @@ th:first-child,td:first-child{text-align:start;padding-inline-start:0}
   <div class="row"><button class="main" id="use">Use only this device</button><button class="quiet" id="notnow">Cancel</button></div>
 </section>
 <p id="status" role="status"></p>
+<div class="wait" id="wait" role="img" aria-label="Loading the numbers" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main id="app" hidden>
+  <header class="hero"><p id="when"></p><h2 id="sum"></h2></header>
   <div class="bar">
     <div class="seg" role="group" aria-label="Time range"><button data-days="7">7 days</button><button data-days="30">30 days</button><button data-days="90">90 days</button><button data-days="364">1 year</button></div>
     <label class="check"><input type="checkbox" id="compare"> Compare with the period before</label>
@@ -166,6 +215,7 @@ th:first-child,td:first-child{text-align:start;padding-inline-start:0}
     <p class="dim small">They open this same page and sign in with a code sent to that address. They see the numbers, but can't add or remove people. Each person can use one device, the first one they confirm. To let someone change device, remove them and add them again. Send them the link yourself.</p>
   </section>
 </main>
+<footer id="foot" hidden><div><span>Only daily totals are saved. No names, no IP addresses.</span><a href="./">Game website</a><a href="play/">Play in the browser</a><a href="privacy.html">Privacy policy</a></div></footer>
 <script>
 const LOCAL = new URLSearchParams(location.search).has("local");   // tests only
 const API = LOCAL ? "http://127.0.0.1:54321" : "https://kchtszoleftzuchiqazw.supabase.co";
@@ -217,11 +267,11 @@ function say(t, bad) { $("status").textContent = t; $("status").className = bad 
 // ---- what can be shown ----
 const dl = (d) => (d.dl_windows || 0) + (d.dl_android || 0);
 const METRICS = {
-  visit: {name: "Website visits", note: "Each browser counts once a day.", get: (d) => d.visit || 0},
-  play: {name: "Played in the browser", note: "Browsers that opened the game on the website, once a day each.", get: (d) => d.play || 0},
-  players: {name: "Online players", sub: "average per day", avg: true, note: "Accounts that were online that day.", get: (d) => d.players || 0},
-  rounds: {name: "Online rounds", note: "Finished rounds in online mode.", get: (d) => d.rounds || 0},
-  dl: {name: "Download presses", note: "Taps on the website's download buttons, not finished installs.", get: dl},
+  visit: {icon: "globe", name: "Website visits", note: "Each browser counts once a day.", get: (d) => d.visit || 0},
+  play: {icon: "play", name: "Played in the browser", note: "Browsers that opened the game on the website, once a day each.", get: (d) => d.play || 0},
+  players: {icon: "users", name: "Online players", sub: "average per day", avg: true, note: "Accounts that were online that day.", get: (d) => d.players || 0},
+  rounds: {icon: "flag", name: "Online rounds", note: "Finished rounds in online mode.", get: (d) => d.rounds || 0},
+  dl: {icon: "down", name: "Download presses", note: "Taps on the website's download buttons, not finished installs.", get: dl},
 };
 const view = {days: 30, metric: "visit", compare: false, open: []};
 try { Object.assign(view, JSON.parse(store.get(VIEW))); } catch (e) { /* first visit */ }
@@ -230,6 +280,13 @@ const keep = () => store.set(VIEW, JSON.stringify(view));
 
 function add(parent, tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; }
 function svg(parent, tag, at, text) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; parent.append(e); return e; }
+const ICONS = {
+  globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3", play: "M7 4.5v15l12-7.5z", flag: "M5 21V4M5 4.5h13l-3 4 3 4H5",
+  users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.6c2 .8 3.2 2.6 3.5 5.4", down: "M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14",
+  chart: "M5 20v-9M12 20V4M19 20v-6", list: "M4 6h16M4 12h16M4 18h10", plus: "M12 5v14M5 12h14", check: "M5 12.5l4.5 4.5L19 7.5",
+};
+function icon(parent, name) { const s = svg(parent, "svg", {class: "ic", viewBox: "0 0 24 24", "aria-hidden": "true"}); svg(s, "path", {d: ICONS[name]}); parent.prepend(s); }
+document.querySelectorAll("[data-icon]").forEach((e) => icon(e, e.dataset.icon));
 const num = (n) => (n < 100 && n % 1 ? n.toFixed(1) : Math.round(n).toLocaleString("en-US"));
 const date = (s, o) => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", {timeZone: "UTC", day: "numeric", month: "short", ...o});
 const sum = (list, get) => list.reduce((a, d) => a + get(d), 0);
@@ -400,10 +457,17 @@ function draw() {
   $("compare").parentNode.title = r.before ? "" : "Not enough counted days for this range yet";
   $("compare").parentNode.classList.toggle("dim", !r.before);
 
+  const now = last.days[last.days.length - 1], head = $("sum"); head.textContent = "";
+  $("when").textContent = "Today so far, " + date(last.today, {weekday: "long", month: "long"});
+  [[METRICS.visit, "visit"], [METRICS.play, "play in the browser", "plays in the browser"], [METRICS.players, "online player"], [METRICS.rounds, "finished round"]].forEach(([x, one, many], i) => {
+    const v = x.get(now); head.append(["", ", ", ", ", " and "][i]); add(head, "b", num(v)); head.append(" " + (v === 1 ? one : many || one + "s"));
+  });
+  head.append(".");
+
   $("kpis").textContent = "";
   for (const [id, k] of Object.entries(METRICS)) {
     const b = choice($("kpis"), id, id === view.metric, () => { view.metric = id; }), v = value(k, r.live); b.className = "kpi";
-    add(b, "span", k.name, "name"); add(b, "b", num(v));
+    icon(add(b, "span", k.name, "name"), k.icon); add(b, "b", num(v));
     if (r.before) {
       const p = value(k, r.before), c = p ? Math.round(100 * (v - p) / p) : v ? null : 0;
       add(b, "span", c == null ? "None the period before" : c === 0 ? "Same as before" : (c > 0 ? "\u25B2 " + num(c) + "% up" : "\u25BC " + num(-c) + "% down"), "small " + (c > 0 ? "up" : c < 0 ? "down" : "dim"));
@@ -426,7 +490,7 @@ function draw() {
   const later = [];
   for (const [id, [name, fill, wide]] of Object.entries(CARDS)) {
     const on = view.open.includes(id);
-    choice($("chips"), id, on, () => { view.open = on ? view.open.filter((x) => x !== id) : [...view.open, id]; }).textContent = name;
+    choice($("chips"), id, on, () => { view.open = on ? view.open.filter((x) => x !== id) : [...view.open, id]; }).append(name); icon($("chips").lastChild, on ? "check" : "plus");
     if (!on) continue;
     const c = add($("cards"), "section", null, "panel" + (wide ? " wide" : "")); add(c, "h2", name); later.push(fill(c, r));
   }
@@ -441,13 +505,14 @@ function drawDay() {
 }
 
 // ---- signing in, loading ----
-function screen(id) { for (const s of ["login", "device", "app"]) $(s).hidden = s !== id; $("top").hidden = id !== "app"; document.body.classList.toggle("gated", id !== "app"); }
+function screen(id) { for (const s of ["login", "device", "wait", "app"]) $(s).hidden = s !== id; $("top").hidden = $("foot").hidden = id !== "app"; document.body.classList.toggle("gated", id !== "app"); }
 async function load() {
   try { last = await rpc("my_stats", {p_days: Math.min(view.days * 2, 400)}); }
   catch (e) { if (!(e.message || "").includes("no_device")) throw e; screen("device"); say(""); return; }   // first sign-in: ask before locking
-  screen("app"); say(""); draw();
+  const first = $("app").hidden; screen("app"); say(""); draw();
+  if (first) { document.body.classList.add("fresh"); setTimeout(() => document.body.classList.remove("fresh"), 1600); }
   $("fresh").textContent = "Updated " + new Date().toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"});
-  $("people").hidden = !last.owner;
+  $("people").hidden = $("nav").lastChild.hidden = !last.owner;
   if (last.owner) people(await rpc("stats_people", {}));
 }
 function people(rows) {
@@ -456,27 +521,38 @@ function people(rows) {
     const r = add($("list"), "div", null, "person"); add(r, "span", p.email);
     if (p.owner) { add(r, "span", "Owner, locked to this device", "dim small"); continue; }
     const b = add(r, "button", "Remove"); b.setAttribute("aria-label", "Remove " + p.email);
-    b.onclick = () => busy(b, async () => { people(await rpc("stats_remove", {p_email: p.email})); say(p.email + " can no longer see this page."); });
+    b.onclick = () => {   // two presses, so nobody is removed by accident
+      if (!b.classList.toggle("danger")) return busy(b, async () => { people(await rpc("stats_remove", {p_email: p.email})); say(p.email + " can no longer see this page."); }, "Removing...");
+      b.textContent = "Press again to remove"; setTimeout(() => { b.classList.remove("danger"); if (!b.disabled) b.textContent = "Remove"; }, 4000);
+    };
   }
 }
+let waiting;   // a new code can be asked for after 30 seconds
+function countdown(n) { clearTimeout(waiting); $("again").disabled = n > 0; $("again").textContent = n ? "New code in " + n + "s" : "Send a new code"; if (n) waiting = setTimeout(countdown, 1000, n - 1); }
+const sendCode = () => post("/auth/v1/otp", {email: mail, create_user: true});
 function step(two) {
+  $("again").hidden = !two; $("stay").parentNode.hidden = two; $("code").removeAttribute("aria-invalid"); if (two) countdown(30);
   $("step1").hidden = two; $("step2").hidden = !two; $("back").hidden = !two; $("code").required = two; $("code").value = "";
   $("go").textContent = two ? "Sign in" : "Send me a code"; $("sentto").textContent = mail; $(two ? "code" : "email").focus();
 }
-function signedOut() { setSession(null); last = chosen = null; for (const id of ["kpis", "plot", "day", "cards", "chips", "list", "live"]) $(id).textContent = ""; screen("login"); step(false); }
-async function busy(btn, job) { btn.disabled = true; try { await job(); } catch (e) { if (session && refused(e)) signedOut(); say(nice(e), true); } btn.disabled = false; }
+function signedOut() { setSession(null); last = chosen = null; for (const id of ["kpis", "plot", "day", "cards", "chips", "list", "live", "sum", "when"]) $(id).textContent = ""; screen("login"); step(false); }
+async function busy(btn, job, label) {
+  const old = btn.textContent; btn.disabled = true; if (label) btn.textContent = label;
+  try { await job(); } catch (e) { if (session && refused(e)) signedOut(); say(nice(e), true); }
+  btn.disabled = false; if (label && btn.textContent === label) btn.textContent = old;
+}
 $("login").addEventListener("submit", (ev) => {
-  ev.preventDefault();
+  ev.preventDefault(); if ($("go").disabled) return;
+  const first = $("step2").hidden; say("");
   busy($("go"), async () => {
-    if ($("step2").hidden) {
-      say("Sending..."); mail = $("email").value.trim().toLowerCase();
-      await post("/auth/v1/otp", {email: mail, create_user: true}); say(""); step(true); return;
-    }
-    say("Signing in...");
-    const s = await post("/auth/v1/verify", {type: "email", email: mail, token: $("code").value.replace(/\D/g, "")});
-    setSession(s, $("stay").checked); await load();
-  });
+    if (first) { mail = $("email").value.trim().toLowerCase(); await sendCode(); step(true); return; }
+    try { setSession(await post("/auth/v1/verify", {type: "email", email: mail, token: $("code").value.replace(/\D/g, "")}), $("stay").checked); }
+    catch (e) { $("code").setAttribute("aria-invalid", "true"); $("code").select(); throw e; }
+    await load();
+  }, first ? "Sending..." : "Signing in...");
 });
+$("code").addEventListener("input", () => { $("code").removeAttribute("aria-invalid"); if ($("code").value.replace(/\D/g, "").length === 6) $("login").requestSubmit(); });
+$("again").onclick = (e) => busy(e.target, async () => { await sendCode(); say("We sent a new code. The old one no longer works."); $("code").value = ""; $("code").focus(); }).then(() => countdown(30));
 $("back").onclick = () => { say(""); step(false); };
 $("out").onclick = $("notnow").onclick = (e) => busy(e.target, async () => {
   const t = session && session.access_token; signedOut(); say("Signed out.");
@@ -486,18 +562,20 @@ $("use").onclick = (e) => busy(e.target, async () => {
   const k = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
   store.set(DEVICE, k); if (store.get(DEVICE) !== k) throw new Error("no_storage");
   await rpc("stats_use_device", {}); await load();
-});
+}, "Locking...");
 $("addform").addEventListener("submit", (ev) => {
   ev.preventDefault();
-  busy(ev.target.querySelector("button"), async () => { const m = $("newmail").value.trim().toLowerCase(); people(await rpc("stats_add", {p_email: m})); $("newmail").value = ""; say(m + " can now see this page."); });
+  busy(ev.target.querySelector("button"), async () => { const m = $("newmail").value.trim().toLowerCase(); people(await rpc("stats_add", {p_email: m})); $("newmail").value = ""; say(m + " can now see this page."); }, "Adding...");
 });
 document.querySelectorAll("[data-days]").forEach((b) => { b.onclick = () => busy(b, async () => { view.days = +b.dataset.days; keep(); await load(); }); });
 $("compare").onchange = () => { view.compare = $("compare").checked; keep(); draw(); };
-$("reload").onclick = (e) => busy(e.target, load);
+$("reload").onclick = (e) => busy(e.target, load, "Refreshing...");
+const spy = new IntersectionObserver((list) => { for (const x of list) if (x.isIntersecting) document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.hash === (x.target.id === "main" ? "#app" : "#" + x.target.id))); }, {rootMargin: "-45% 0px -50% 0px"});
+for (const id of ["main", "more", "people"]) spy.observe($(id));
 let timer, width = innerWidth; addEventListener("resize", () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (last) draw(); }, 150); });
 (async () => {   // come back signed in, if asked to
   const k = store.get(STORE); if (!k) return;
-  $("login").hidden = true; say("Loading...");
+  screen("wait");
   try { setSession(await post("/auth/v1/token?grant_type=refresh_token", {refresh_token: k})); await load(); }
   catch (e) { if (e.status >= 400 && e.status < 500) signedOut(); else screen("login"); say(e.status === 400 ? "Please sign in again." : nice(e), true); }
 })();
