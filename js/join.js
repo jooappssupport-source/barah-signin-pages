@@ -20,7 +20,7 @@
     var n = 8 - $('code').value.length;
     $('hint').className = 'hint' + (bad ? ' bad' : n === 0 ? ' ok' : '');
     $('code').setAttribute('aria-invalid', bad ? 'true' : 'false');
-    $('hint').textContent = n === 0 ? window.belText('تمام', 'Good') : window.belText('الكود ٨ أرقام، صاحب الغرفة عنده الكود', 'The code has 8 digits. The host has it.');
+    $('hint').textContent = n === 0 ? window.belText('تمام', 'Good') : window.belText('الكود ٨ أرقام، المضيف عنده الكود', 'The code has 8 digits. The host has it.');
   }
   $('code').addEventListener('input', function () { this.value = tidy(this.value); hint(false); });
   $('form').addEventListener('submit', function (e) {

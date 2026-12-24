@@ -23,12 +23,12 @@
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="x-default" href="./">
 <link rel="preload" href="img/s_card_ar.webp" as="image">
-<meta name="theme-color" content="#120a33">
+<meta name="theme-color" content="#0e1024">
 <link rel="icon" href="img/icon192.png">
 <script src="js/link.js"></script>
 <link href="fonts/cairo.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a1046;--deep:#120a33;--card:#2a1d68;--line:#4b3aa0;--ink:#f4f0ff;--mute:#c4b9e8;--gold:#ffc542;--gold2:#e8a514;--green:#4ade80;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root{color-scheme:dark;--bg:#141236;--deep:#0e1024;--card:#1b1946;--line:#3b3680;--ink:#f6efe0;--mute:#b4bad6;--gold:#ffc24d;--gold2:#c47f12;--green:#3ddc97;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:66px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -42,21 +42,21 @@ a{color:var(--gold)}
 img{display:block;max-width:100%}
 svg{flex:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:9;background:var(--gold);color:#2a1700;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:9;background:var(--gold);color:#1a1203;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
 .skip:focus{top:10px}
 section:focus,.hero:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 
-header{position:sticky;top:0;z-index:5;background:#140b38;border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s,background .25s}
-header.scrolled{background:#140b38;border-bottom-color:#2c2170;box-shadow:0 10px 30px #05021a59}
+header{position:sticky;top:0;z-index:5;background:#0a0a22;border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s,background .25s}
+header.scrolled{background:#0a0a22;border-bottom-color:#28245e;box-shadow:0 10px 30px #04040f59}
 header .wrap{display:flex;align-items:center;gap:10px;height:66px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:900;font-size:20px;margin-inline-end:auto}
 .brand img{width:38px;height:38px;border-radius:10px}
 nav{display:flex;gap:2px}
 nav a{color:var(--mute);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px;transition:color .15s,background .15s}
 nav a:hover{color:var(--ink);background:#ffffff0d}
-nav a.on{color:#2a1700;background:var(--gold)}
+nav a.on{color:#1a1203;background:var(--gold)}
 /* Phone menu: the same links drop down under the header (it used to disappear on phones). */
 .menu{display:none;width:44px;height:44px;padding:0;align-items:center;justify-content:center;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px}
 .menu svg{width:22px;height:22px}
@@ -66,7 +66,7 @@ nav a.on{color:#2a1700;background:var(--gold)}
 .menu[aria-expanded=true] path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 @media(max-width:820px){
   .menu{display:inline-flex}
-  nav{position:absolute;inset-inline:0;top:100%;flex-direction:column;gap:4px;padding:10px 20px 18px;background:#140b38;border-bottom:1px solid #2c2170;box-shadow:0 18px 30px #05021a80;max-height:calc(100dvh - 66px);overflow:auto;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .18s,transform .22s var(--ease),visibility 0s .22s}
+  nav{position:absolute;inset-inline:0;top:100%;flex-direction:column;gap:4px;padding:10px 20px 18px;background:#0a0a22;border-bottom:1px solid #28245e;box-shadow:0 18px 30px #04040f80;max-height:calc(100dvh - 66px);overflow:auto;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .18s,transform .22s var(--ease),visibility 0s .22s}
   nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .22s var(--ease)}
   nav a{padding:12px 16px;font-size:18px;min-height:48px}
 }
@@ -77,7 +77,7 @@ header .brand span{white-space:nowrap}
 .prgs{position:absolute;inset-inline:0;bottom:-1px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;pointer-events:none}
 html[dir=rtl] .prgs{transform-origin:right}
 /* Back to top: a round button on wide screens, a line in the footer everywhere */
-.totop{position:fixed;inset-inline-end:22px;bottom:22px;z-index:4;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 8px 24px #05021a80;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s,border-color .2s}
+.totop{position:fixed;inset-inline-end:22px;bottom:22px;z-index:4;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 8px 24px #04040f80;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s,border-color .2s}
 .totop.show{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s var(--ease),border-color .2s}
 .totop:hover{border-color:var(--gold)}
 .totop svg{width:22px;height:22px}
@@ -96,7 +96,7 @@ button,.btn{font:inherit;cursor:pointer}
 .mark{width:96px;height:96px;margin-bottom:8px;filter:drop-shadow(0 10px 24px #0008);animation:peek 4s ease-in-out 3;transform-origin:50% 90%}
 @keyframes peek{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-8deg)}84%{transform:rotate(6deg)}90%{transform:rotate(0)}}
 .status{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;background:#ffffff10;border:1px solid #ffffff1f;border-radius:999px;padding:5px 14px;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:14px}
-h1{font-size:clamp(46px,8vw,84px);line-height:1.05;margin:0;font-weight:900;color:var(--gold);text-shadow:0 4px 18px #05021a8c}
+h1{font-size:clamp(46px,8vw,84px);line-height:1.05;margin:0;font-weight:900;color:var(--gold);text-shadow:0 4px 18px #04040f8c}
 /* Word-by-word entrance on the headline (GSAP-style text reveal, done in plain CSS) */
 .words .w{display:inline-block;animation:rise .7s var(--ease) both;animation-delay:calc(var(--d)*90ms + 120ms)}
 @keyframes rise{from{transform:translateY(.45em);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 -20% 0)}}
@@ -107,8 +107,8 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1.05;margin:0;font-weight:900;colo
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 26px;border-radius:16px;text-decoration:none;font-weight:800;font-size:18px;border:0;transition:transform .35s var(--spring),box-shadow .2s ease,background .15s,border-color .15s}
 .btn svg{width:22px;height:22px}
 .btn:active{transform:scale(.97)}
-.gold{background:var(--gold);color:#2a1700;box-shadow:0 3px 0 var(--gold2),0 10px 24px #05021a66}
-.gold:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--gold2),0 14px 28px #05021a73}
+.gold{background:var(--gold);color:#1a1203;box-shadow:0 3px 0 var(--gold2),0 10px 24px #04040f66}
+.gold:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--gold2),0 14px 28px #04040f73}
 .gold:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 var(--gold2)}
 .ghost{background:#ffffff0d;color:var(--ink);border:1.5px solid var(--line)}
 .ghost:hover{border-color:var(--gold)}
@@ -117,10 +117,10 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1.05;margin:0;font-weight:900;colo
 .chips svg{width:18px;height:18px;color:var(--gold)}
 
 .phones{position:relative;height:min(600px,120vw);display:flex;justify-content:center;align-items:center;padding-bottom:40px}
-.phone{width:min(270px,58vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:#0b0620;box-shadow:0 0 0 2px #3d2e8a,0 24px 40px #0008;overflow:hidden;flex:none;position:relative}
+.phone{width:min(270px,58vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:#0a0a22;box-shadow:0 0 0 2px #3b3680,0 24px 40px #0008;overflow:hidden;flex:none;position:relative}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:25px}
 /* Skeleton while a screenshot loads (from the loading-state tips) */
-.phone img,.step .shot img{background:linear-gradient(100deg,#1b1240 30%,#2b1f63 50%,#1b1240 70%) 0 0/300% 100%;animation:shimmer 1.3s linear infinite}
+.phone img,.step .shot img{background:linear-gradient(100deg,#1b1946 30%,#28245e 50%,#1b1946 70%) 0 0/300% 100%;animation:shimmer 1.3s linear infinite}
 .ready img{animation:none}
 @keyframes shimmer{to{background-position:-150% 0}}
 .phones .phone:nth-child(1){position:absolute;transform:translateX(-42%) rotate(-8deg) scale(.86)}
@@ -128,22 +128,22 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1.05;margin:0;font-weight:900;colo
 .phones .phone:nth-child(3){position:absolute;transform:translateX(42%) rotate(8deg) scale(.86)}
 @media(max-width:520px){.phones .phone:nth-child(1),.phones .phone:nth-child(3){display:none}.phones{height:auto;padding-bottom:92px}}
 /* 2.18.0: the middle phone plays the real game (a recording of the app, not a mock-up). */
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#0b0620}
-.vctl{position:absolute;inset-inline-end:18px;bottom:18px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:#0b0620cc;color:var(--ink);backdrop-filter:blur(6px);transition:transform .3s var(--spring)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#0a0a22}
+.vctl{position:absolute;inset-inline-end:18px;bottom:18px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:#0a0a22cc;color:var(--ink);backdrop-filter:blur(6px);transition:transform .3s var(--spring)}
 .vctl:hover{transform:scale(1.08)}
 .vctl svg{width:18px;height:18px}
 .vctl .pl,.vctl.paused .pa{display:none}.vctl.paused .pl{display:block}
 .cycle img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);visibility:hidden}
 .cycle img.on{visibility:visible;animation:popin .35s var(--ease)}
 @keyframes popin{from{transform:scale(.96)}to{transform:none}}
-.caption{position:absolute;bottom:-48px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:#2a1700;font-weight:800;padding:4px 14px;border-radius:999px;font-size:15px;z-index:3}
+.caption{position:absolute;bottom:-48px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:#1a1203;font-weight:800;padding:4px 14px;border-radius:999px;font-size:15px;z-index:3}
 .dots{display:flex;gap:6px;justify-content:center;position:absolute;bottom:-78px;left:0;right:0}
 .dots button{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:#ffffff38;transition:background .3s,width .3s}
 .dots button.on{background:var(--gold);width:24px}
 
 section{padding-block:80px}
 .head{text-align:center;margin:0 auto 38px;max-width:44em}
-.eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--gold);background:#ffc5421a;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--gold);background:#ffc24d1a;border-radius:999px;padding:3px 12px;margin-bottom:10px}
 h2{font-size:clamp(30px,4.5vw,46px);line-height:1.15;margin:0 0 10px;font-weight:900}
 .sub{color:var(--mute);margin:0 auto}
 
@@ -155,7 +155,7 @@ h2{font-size:clamp(30px,4.5vw,46px);line-height:1.15;margin:0 0 10px;font-weight
 .stepper li.done b{border-color:var(--green);color:var(--green)}
 .stepper li.done+li::before,.stepper li.on::before{background:var(--green)}
 .stepper li.on{color:var(--ink)}
-.stepper li.on b{background:var(--gold);border-color:var(--gold);color:#2a1700}
+.stepper li.on b{background:var(--gold);border-color:var(--gold);color:#1a1203}
 @media(max-width:620px){.stepper li span{display:none}.stepper li.on span{display:inline}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
 @media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -163,10 +163,10 @@ h2{font-size:clamp(30px,4.5vw,46px);line-height:1.15;margin:0 0 10px;font-weight
 .step{background:var(--card);border-radius:22px;padding:14px 14px 20px;transition:transform .2s ease,border-color .2s}
 .step:hover,.step.on{box-shadow:inset 0 0 0 2px var(--gold)}
 .step:hover{transform:translateY(-4px)}
-.step .shot{aspect-ratio:9/12;border-radius:8px;overflow:hidden;margin-bottom:14px;background:#0b0620;position:relative}
+.step .shot{aspect-ratio:9/12;border-radius:8px;overflow:hidden;margin-bottom:14px;background:#0a0a22;position:relative}
 .step .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .step h3{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:center}
-.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#2a1700;font-size:17px;flex:none}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1a1203;font-size:17px;flex:none}
 .step p{margin:0;color:var(--mute);font-size:16px}
 
 .band{background:var(--deep)}
@@ -174,8 +174,8 @@ h2{font-size:clamp(30px,4.5vw,46px);line-height:1.15;margin:0 0 10px;font-weight
 @media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
 .feat{padding:24px;border-radius:22px;background:#ffffff0b;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;transition:transform .2s ease,border-color .2s}
-.feat:hover{transform:translateY(-3px);border-color:#4b3aa0}
-.ico{grid-row:span 2;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#ffc5421a;color:var(--gold)}
+.feat:hover{transform:translateY(-3px);border-color:#3b3680}
+.ico{grid-row:span 2;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#ffc24d1a;color:var(--gold)}
 .ico svg{width:28px;height:28px}
 .feat h3{margin:0;font-size:19px;font-weight:800;line-height:1.35}
 .feat h3 .num{color:var(--gold);font-size:24px;font-weight:900;margin-inline-end:4px}
@@ -198,7 +198,7 @@ html[dir=rtl] .arrow svg{transform:scaleX(-1)}
 .card h3{margin:0 0 6px;font-size:24px;display:flex;align-items:center;gap:10px}
 .card h3 svg{width:28px;height:28px}
 .card ul{margin:14px 0 18px;padding-inline-start:20px;color:var(--mute)}
-.soon{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;border:1.5px dashed #6a5ac0;color:var(--ink);font-weight:800;text-align:center;padding:8px 16px}
+.soon{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;border:1.5px dashed #5b55b0;color:var(--ink);font-weight:800;text-align:center;padding:8px 16px}
 .soon svg{width:20px;height:20px;color:var(--gold)}
 details{margin-top:14px;background:#00000026;border-radius:14px;padding:10px 16px}
 summary{cursor:pointer;font-weight:700;min-height:32px}
@@ -212,8 +212,8 @@ details ol{color:var(--mute);margin:8px 0 4px;padding-inline-start:20px}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0;padding:0 20px 18px;color:var(--mute)}
 
-footer{background:var(--deep);padding-block:36px 40px;color:var(--mute);font-size:15px;border-top:1px solid #2c2170}
-footer .fcols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px;padding-bottom:28px;border-bottom:1px solid #2c2170}
+footer{background:var(--deep);padding-block:36px 40px;color:var(--mute);font-size:15px;border-top:1px solid #28245e}
+footer .fcols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px;padding-bottom:28px;border-bottom:1px solid #28245e}
 @media(max-width:760px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fbrand{grid-column:1/-1}}
 footer h4{margin:0 0 10px;color:var(--ink);font-size:15px;font-weight:800}
 footer .fcols a:not(.brand){display:block;color:var(--mute);text-decoration:none;padding:3px 0;transition:color .15s}
@@ -232,20 +232,20 @@ footer .fbase img{height:38px;width:auto}
 
 /* 2.18.1: reviews + questions */
 .talk{max-width:820px;margin:0 auto}
-.tabs{display:flex;gap:4px;background:#ffffff0a;border:1px solid #3b2c86;border-radius:999px;padding:4px;width:max-content;margin:0 auto 22px;display:grid;grid-template-columns:1fr 1fr}
+.tabs{display:flex;gap:4px;background:#ffffff0a;border:1px solid #3b3680;border-radius:999px;padding:4px;width:max-content;margin:0 auto 22px;display:grid;grid-template-columns:1fr 1fr}
 .tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:var(--mute);font-weight:800;font-size:16px;transition:background .2s var(--ease),color .2s}
-.tabs button[aria-selected=true]{background:var(--gold);color:#2a1700}
+.tabs button[aria-selected=true]{background:var(--gold);color:#1a1203}
 .tform{background:var(--card);border-radius:24px;padding:24px;display:grid;gap:16px}
 .tform label{display:grid;gap:6px;font-weight:800;font-size:15px}
 .tform .opt{color:var(--mute);font-weight:600;font-size:13px}
-.tform input,.tform textarea{font:inherit;font-size:16px;color:var(--ink);background:#120a33;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;transition:border-color .15s}
+.tform input,.tform textarea{font:inherit;font-size:16px;color:var(--ink);background:#0e1024;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;transition:border-color .15s}
 .tform input:focus,.tform textarea:focus{border-color:var(--gold);outline:none}
 .tform textarea{min-height:130px;resize:vertical}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:560px){.trow{grid-template-columns:minmax(0,1fr)}}
 .stars{display:flex;gap:6px;direction:ltr;justify-content:flex-start}
 html[dir=rtl] .stars{justify-content:flex-end}
-.stars button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#120a33;color:#5d4fa8;display:grid;place-items:center;transition:transform .3s var(--spring),color .15s,border-color .15s}
+.stars button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#0e1024;color:#4a4596;display:grid;place-items:center;transition:transform .3s var(--spring),color .15s,border-color .15s}
 .stars button svg{width:26px;height:26px}
 .stars button.on{color:var(--gold);border-color:var(--gold)}
 .stars button:active{transform:scale(.97)}
@@ -253,8 +253,8 @@ html[dir=rtl] .stars{justify-content:flex-end}
 .tsend{justify-self:start}
 .tnote{margin:0;color:var(--mute);font-size:14px}
 .tmsg{margin:0;padding:12px 16px;border-radius:14px;font-weight:700;display:none}
-.tmsg.ok{display:block;background:#4ade801a;color:var(--green)}
-.tmsg.err{display:block;background:#ff6b6b1a;color:#ff9b9b}
+.tmsg.ok{display:block;background:#3ddc971a;color:var(--green)}
+.tmsg.err{display:block;background:#ff54681a;color:#ff9dab}
 .reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:26px}
 .review{background:#ffffff0b;border-radius:18px;padding:18px}
 .review .rs{color:var(--gold);letter-spacing:2px;direction:ltr;display:inline-block}
@@ -296,11 +296,11 @@ details[open]::details-content{block-size:auto}
 .mode:hover{transform:translateY(-3px)}
 .mode h3{margin:0;font-size:19px;line-height:1.3}
 .mode p{margin:0;color:var(--mute);font-size:15.5px;flex:1}
-.mode small{align-self:flex-start;font-weight:800;font-size:13.5px;color:var(--gold);background:#ffc5421a;border-radius:999px;padding:2px 10px}
-.mode.top{background:var(--gold);color:#2a1700}.mode.top p{color:#4a3300}.mode.top small{background:#2a17001a;color:#2a1700}
+.mode small{align-self:flex-start;font-weight:800;font-size:13.5px;color:var(--gold);background:#ffc24d1a;border-radius:999px;padding:2px 10px}
+.mode.top{background:var(--gold);color:#1a1203}.mode.top p{color:#3d2c08}.mode.top small{background:#1a12031a;color:#1a1203}
 .online{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
 @media(max-width:860px){.online{grid-template-columns:minmax(0,1fr)}.online > .phone{order:2}.online .head{text-align:center!important}}
-.online .phone{margin-inline:auto;width:min(280px,70vw)}
+.online .phone{margin-inline:auto;width:min(280px,70vw)}.phone.tall{aspect-ratio:9/19.5}
 .olist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
 @media(max-width:560px){.olist{grid-template-columns:minmax(0,1fr)}}
 .olist li{background:#ffffff08;border-radius:18px;padding:16px 18px}
@@ -308,7 +308,7 @@ details[open]::details-content{block-size:auto}
 .olist span{color:var(--mute);font-size:15.5px}
 .onote{color:var(--mute);font-size:14.5px;margin:16px 0 0}
 .rail figure{margin:0;flex:none;scroll-snap-align:center}
-.rail .poster{width:min(270px,66vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0b0620;box-shadow:0 18px 36px #05021a80}
+.rail .poster{width:min(270px,66vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0a0a22;box-shadow:0 18px 36px #04040f80}
 .rail .poster img{width:100%;height:100%;object-fit:cover}
 .news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.news{grid-template-columns:minmax(0,1fr)}}
@@ -318,18 +318,18 @@ details[open]::details-content{block-size:auto}
 .news li{margin:3px 0}
 .ver{display:inline-block;font-weight:800;font-size:14.5px;background:#ffffff10;border-radius:999px;padding:3px 12px;margin-bottom:10px}
 dialog.vd{border:0;padding:0;background:transparent;max-width:none;max-height:none}
-dialog.vd::backdrop{background:#05021ad9}
+dialog.vd::backdrop{background:#04040fd9}
 .vd .phone{width:min(340px,80vw,calc(80vh*9/16))}
-.vd .x{position:absolute;top:-56px;inset-inline-end:0;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:#140b38;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.vd .x{position:absolute;top:-56px;inset-inline-end:0;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:#0a0a22;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .vd[open]{animation:popin .25s var(--ease)}
 /* 2.19.13 TikTok tips. Hero: one big stage with cut-out corners that hold the facts, the round behind it */
 .hero{padding:14px 20px 0;overflow:visible}.hero::before{content:none}
-.hero .stage{--r:28px;position:relative;isolation:isolate;overflow:hidden;max-width:1240px;margin:0 auto;border-radius:40px;background:linear-gradient(180deg,#432fa3 0%,#33248a 45%,#241863 100%);display:grid;justify-items:center;text-align:center;padding:76px 24px 0}
+.hero .stage{--r:28px;position:relative;isolation:isolate;overflow:hidden;max-width:1240px;margin:0 auto;border-radius:40px;background:linear-gradient(180deg,#573dbd 0%,#33298a 45%,#171a48 100%);display:grid;justify-items:center;text-align:center;padding:76px 24px 0}
 .hero .pitch{position:relative;z-index:2;max-width:760px}
 .hero h1{font-size:clamp(54px,8.4vw,104px)}
-.hero .tag{margin:12px 0 4px}.hero .lead{margin:0 auto 22px;color:#d9d0f5}
+.hero .tag{margin:12px 0 4px}.hero .lead{margin:0 auto 22px;color:#e9e2f5}
 .hero .cta{justify-content:center}
-.hero .stage .ghost{background:#1a104666;border-color:#7d6bd6}
+.hero .stage .ghost{background:#14123666;border-color:#8b7de0}
 .hero .stage .phones{height:330px;width:min(720px,100%);padding:0;margin-top:34px;align-items:flex-start}
 .hero .stage .phone{width:min(270px,62vw)}
 .hero .stage .phone:nth-child(1){position:absolute;top:46px;transform:translateX(-88%) rotate(-7deg)}
@@ -369,8 +369,8 @@ dialog.vd{overflow:visible}
 /* Form: label above, 48 px boxes, the fix written under the box, six clear states */
 .tform input,.tform textarea{min-height:48px}
 .tform .btn{min-height:48px}
-.tform,.trow{gap:10px 14px}.tform ::placeholder{color:#9a8fc4;opacity:1;font-weight:500}.tform input,.tform textarea{font-weight:600}
-.tform [aria-invalid=true],.stars[aria-invalid=true] button{border-color:#ff7b7b}
+.tform,.trow{gap:10px 14px}.tform ::placeholder{color:#9aa4c7;opacity:1;font-weight:500}.tform input,.tform textarea{font-weight:600}
+.tform [aria-invalid=true],.stars[aria-invalid=true] button{border-color:#ff5468}
 .tform .good{border-color:var(--green)}
 .tform :is(input,textarea):disabled{opacity:.55}
 /* 24 Dec: the two boxes of a row share one line and one height, also when a message shows under one of them.
@@ -381,7 +381,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 /* Daily puzzle strip, under the hero */
 .pzl{display:flex;align-items:center;gap:18px;max-width:860px;margin:0 auto 44px;padding:18px 24px;border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .2s ease}
 .pzl:hover{transform:translateY(-3px)}.pzl:active{transform:scale(.98)}
-.pzl i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a1700;font:900 32px/1 Cairo,sans-serif}
+.pzl i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1203;font:900 32px/1 Cairo,sans-serif}
 .pzl b{display:block;font-size:21px;font-weight:900;line-height:1.4}.pzl small{display:block;font-size:16px;color:var(--mute)}
 .pzl em{margin-inline-start:auto;flex:none;font-style:normal;font-weight:800;color:var(--gold)}
 @media(max-width:560px){.pzl{padding:16px 18px;gap:14px;margin-bottom:32px}.pzl em{display:none}}
@@ -389,18 +389,18 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 /* Download cards: title, list, button and help share the same lines across the three cards */
 @media(min-width:961px){.dl{grid-template-rows:repeat(4,auto);row-gap:0}.dl .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}.dl .card>:is(.btn,.soon){justify-self:stretch;min-height:56px;justify-content:center}}
 .fh{display:flex;gap:12px;justify-content:space-between;min-height:21px;font-size:14px;font-weight:600;color:var(--mute);line-height:1.5}
-.fh .bad{color:#ff9b9b}.fh .cnt{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.fh .bad{color:#ff9dab}.fh .cnt{margin-inline-start:auto;font-variant-numeric:tabular-nums}
 .tform .btn:disabled{opacity:.7;cursor:default}
 .review p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<a class="skip" href="#main"><span class="ar">تخطَّ للمحتوى</span><span class="en">Skip to content</span></a>
+<a class="skip" href="#main"><span class="ar">عدّي للمحتوى</span><span class="en">Skip to content</span></a>
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="img/icon192.png" alt=""><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></a>
   <nav id="nav" aria-label="Sections">
-    <a href="#how"><span class="ar">إزاي بتتلعب</span><span class="en">How to play</span></a>
-    <a href="#modes"><span class="ar">الأوضاع</span><span class="en">Modes</span></a>
+    <a href="#how"><span class="ar">إزاي تلعب؟</span><span class="en">How to play</span></a>
+    <a href="#modes"><span class="ar">أنماط اللعب</span><span class="en">Game modes</span></a>
     <a href="#online"><span class="ar">أونلاين</span><span class="en">Online</span></a>
     <a href="#shots"><span class="ar">صور</span><span class="en">Screens</span></a>
     <a href="#new"><span class="ar">الجديد</span><span class="en">What's new</span></a>
@@ -444,7 +444,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
     <p class="sub"><span class="ar">موبايل واحد بيلف عليكم. كل واحد يشوف دوره لوحده، وبعدين النقاش يبدأ.</span><span class="en">One phone goes around the table. Each player sees their role privately, then the talking starts.</span></p>
   </div>
   <ol class="stepper" id="stepper" aria-hidden="true">
-    <li class="on"><b class="num"><span class="ar">١</span><span class="en">1</span></b><span class="ar">دورك</span><span class="en">Role</span></li>
+    <li class="on"><b class="num"><span class="ar">١</span><span class="en">1</span></b><span class="ar">الأدوار</span><span class="en">Roles</span></li>
     <li><b class="num"><span class="ar">٢</span><span class="en">2</span></b><span class="ar">الأسئلة</span><span class="en">Questions</span></li>
     <li><b class="num"><span class="ar">٣</span><span class="en">3</span></b><span class="ar">التصويت</span><span class="en">Vote</span></li>
     <li><b class="num"><span class="ar">٤</span><span class="en">4</span></b><span class="ar">النتيجة</span><span class="en">Result</span></li>
@@ -459,61 +459,61 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 
 <section class="band" id="modes"><div class="wrap">
   <div class="head">
-    <h2><span class="ar">١٤ طريقة للعب</span><span class="en">14 ways to play</span></h2>
+    <h2><span class="ar">١٤ نمط لعب</span><span class="en">14 game modes</span></h2>
     <p class="sub"><span class="ar">ابدأوا بالكلاسيك، ولما تتعودوا جرّبوا حاجة تقلب السهرة.</span><span class="en">Start with Classic, then try something that flips the night.</span></p>
   </div>
   <div class="modes">
-    <div class="mode top"><h3><span class="ar">كلاسيك</span><span class="en">Classic</span></h3><p><span class="ar">اللعب المعتاد: جاسوس واحد أو اتنين، والباقي عارفين الكلمة.</span><span class="en">The usual game: one or two spies, everyone else knows the word.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
-    <div class="mode q"><h3><span class="ar">سؤال مختلف</span><span class="en">A different question</span></h3><p><span class="ar">كلكم بتجاوبوا على سؤال، وواحد بس سؤاله مختلف ومش عارف.</span><span class="en">Everyone answers a question, but one player got a different one and doesn't know.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
-    <div class="mode"><h3><span class="ar">مستر وايت</span><span class="en">Mr. White</span></h3><p><span class="ar">الجاسوس من غير تصنيف ولا تلميح، ولاعب تاني بياخد كلمة مختلفة ومش عارف.</span><span class="en">The spy gets no category or hints, and another player gets a different word without knowing.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
-    <div class="mode"><h3><span class="ar">العميل المزدوج</span><span class="en">Double agent</span></h3><p><span class="ar">مواطن عارف مين الجاسوس وعايزه يكسب.</span><span class="en">A citizen who knows the spy and wants them to win.</span></p><small><span class="ar">من ٥ لاعبين</span><span class="en">From 5 players</span></small></div>
-    <div class="mode"><h3><span class="ar">تمثيل صامت</span><span class="en">Charades</span></h3><p><span class="ar">مثّلوا الكلمة من غير كلام، والجاسوس بيقلّد.</span><span class="en">Act the word out without talking while the spy copies.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
-    <div class="mode"><h3><span class="ar">فريقان</span><span class="en">Two teams</span></h3><p><span class="ar">نقط للفريق بدل كل واحد لوحده. من ٨ لاعبين: جاسوس مستخبي في كل فريق.</span><span class="en">Team points instead of solo. With 8+ players, a hidden spy on each team.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
+    <div class="mode top"><h3><span class="ar">كلاسيك</span><span class="en">Classic</span></h3><p><span class="ar">اللعب المعتاد.</span><span class="en">The usual game.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
+    <div class="mode q"><h3><span class="ar">سؤال مختلف</span><span class="en">A different question</span></h3><p><span class="ar">من غير كلمة سر: كلكم بتجاوبوا على سؤال، وواحد بس سؤاله مختلف ومش عارف.</span><span class="en">No secret word: you all answer a question, and one of you got a different one without knowing it.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
+    <div class="mode"><h3><span class="ar">مستر وايت</span><span class="en">Mr. White</span></h3><p><span class="ar">الجاسوس من غير تصنيف ولا تلميحات، ولاعب تاني معاه كلمة مختلفة ومش عارف.</span><span class="en">The spy gets no category or hints, and another player secretly gets a different word.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
+    <div class="mode"><h3><span class="ar">العميل المزدوج</span><span class="en">Double agent</span></h3><p><span class="ar">مواطن عارف الجاسوس وعايزه يكسب.</span><span class="en">A citizen knows the spy and wants them to win.</span></p><small><span class="ar">من ٥ لاعبين</span><span class="en">From 5 players</span></small></div>
+    <div class="mode"><h3><span class="ar">تمثيل صامت</span><span class="en">Charades</span></h3><p><span class="ar">مثّلوا الكلمة من غير كلام، والجاسوس يقلّد.</span><span class="en">Act out the word without talking; the spy copies.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
+    <div class="mode"><h3><span class="ar">فريقان</span><span class="en">Two teams</span></h3><p><span class="ar">نقاط الفريق بدل الفردية. مع ٨ لاعبين فأكثر: جاسوس مخفي في كل فريق.</span><span class="en">Team points instead of individual ones. With 8+ players: a hidden spy on each team.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
     <div class="mode"><h3><span class="ar">يمكن مفيش جاسوس</span><span class="en">Maybe no spy</span></h3><p><span class="ar">ساعات الكل بياخد نفس الكلمة ومفيش جاسوس خالص. حد هياخد باله؟</span><span class="en">Sometimes everyone gets the same word and there's no spy at all. Will anyone notice?</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
-    <div class="mode"><h3><span class="ar">الكلمة المزدوجة</span><span class="en">Double word</span></h3><p><span class="ar">نص المواطنين بياخدوا كلمة قريبة بس مختلفة.</span><span class="en">Half the citizens get a similar but different word.</span></p><small><span class="ar">من ٥ لاعبين</span><span class="en">From 5 players</span></small></div>
-    <div class="mode"><h3><span class="ar">المحقق</span><span class="en">Detective</span></h3><p><span class="ar">مواطن عارف إن الجاسوس واحد من اسمين.</span><span class="en">A citizen knows the spy is one of two names.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
-    <div class="mode"><h3><span class="ar">المهرّج</span><span class="en">Clown</span></h3><p><span class="ar">مواطن هدفه إنكم تصوّتوا عليه.</span><span class="en">A citizen whose goal is to get voted out.</span></p><small><span class="ar">من ٥ لاعبين</span><span class="en">From 5 players</span></small></div>
-    <div class="mode"><h3><span class="ar">الجاسوس الصامت</span><span class="en">Silent spy</span></h3><p><span class="ar">اللعبة بتسأل أول ٣ أسئلة، فالجاسوس بيسمع الأول.</span><span class="en">The game asks the first 3 questions, so the spy listens first.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
-    <div class="mode"><h3><span class="ar">الكل جواسيس</span><span class="en">Everyone's a spy</span></h3><p><span class="ar">الكل جواسيس إلا واحد بس.</span><span class="en">Everyone is a spy except one.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
-    <div class="mode"><h3><span class="ar">الفوضى</span><span class="en">Chaos</span></h3><p><span class="ar">اسم الجاسوس بيتعلن للكل قبل النقاش.</span><span class="en">The spy is announced to everyone before the talk.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
-    <div class="mode"><h3><span class="ar">وضع الأطفال</span><span class="en">Kids mode</span></h3><p><span class="ar">كلمات أبسط، وقت أطول وتلميحات أكتر.</span><span class="en">Simpler words, more time and more hints.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
+    <div class="mode"><h3><span class="ar">الكلمة المزدوجة</span><span class="en">Double word</span></h3><p><span class="ar">نص المواطنين معاهم كلمة قريبة بس مختلفة.</span><span class="en">Half the citizens get a different, similar word.</span></p><small><span class="ar">من ٥ لاعبين</span><span class="en">From 5 players</span></small></div>
+    <div class="mode"><h3><span class="ar">المحقق</span><span class="en">Detective</span></h3><p><span class="ar">مواطن عارف إن الجاسوس واحد من اتنين.</span><span class="en">A citizen knows the spy is one of two names.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
+    <div class="mode"><h3><span class="ar">المهرّج</span><span class="en">Clown</span></h3><p><span class="ar">مواطن عايزكم تصوّتوا عليه.</span><span class="en">A citizen who wants you to vote for him.</span></p><small><span class="ar">من ٥ لاعبين</span><span class="en">From 5 players</span></small></div>
+    <div class="mode"><h3><span class="ar">الجاسوس الصامت</span><span class="en">Silent spy</span></h3><p><span class="ar">أول ٣ أسئلة من اللعبة نفسها، والجاسوس يسمع الأول.</span><span class="en">The game asks the first 3 questions, so the spy listens first.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
+    <div class="mode"><h3><span class="ar">الكل جواسيس</span><span class="en">Everyone's a spy</span></h3><p><span class="ar">الكل جواسيس إلا واحد.</span><span class="en">Everyone is a spy except one.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
+    <div class="mode"><h3><span class="ar">الفوضى</span><span class="en">Chaos</span></h3><p><span class="ar">اسم الجاسوس بيتقال للكل قبل الأسئلة.</span><span class="en">The spy is announced before the discussion.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
+    <div class="mode"><h3><span class="ar">وضع الأطفال</span><span class="en">Kids mode</span></h3><p><span class="ar">كلمات أبسط ووقت أطول وتلميحات أكثر.</span><span class="en">Simpler words, more time, more hints.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
   </div>
 </div></section>
 
 <section id="why"><div class="wrap">
   <div class="head">
     <h2><span class="ar">معمولة للقعدات والسهرات</span><span class="en">Made for game nights</span></h2>
-    <p class="sub"><span class="ar">للصحاب والعيلة، بالعربي المصري وبالإنجليزي.</span><span class="en">For friends and family, in Egyptian Arabic and English.</span></p>
+    <p class="sub"><span class="ar">للأصحاب والعيلة، بالعربي المصري وبالإنجليزي.</span><span class="en">For friends and family, in Egyptian Arabic and English.</span></p>
   </div>
   <div class="feats">
     <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.7.7 2.7 2.3 3 4.6"/></svg></span><h3><b class="num" data-to="12" data-from="3">3–12</b><span class="ar">لاعب على موبايل واحد</span><span class="en">players, one phone</span></h3><p><span class="ar">مش محتاجين غير جهاز واحد يلف عليكم.</span><span class="en">Just pass a single device around.</span></p></div>
-    <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><h3><b class="num" data-to="23">23</b><span class="ar">تصنيف كلمات</span><span class="en">word categories</span></h3><p><span class="ar">حيوانات، أكل، أماكن، كرتون، مصريات، رمضان وأكتر. واخلطوا ٢ أو ٣ مع بعض.</span><span class="en">Animals, food, places, cartoons, Egyptian, Ramadan and more. Mix 2 or 3 together.</span></p></div>
+    <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><h3><b class="num" data-to="23">23</b><span class="ar">تصنيف كلمات</span><span class="en">word categories</span></h3><p><span class="ar">أكتر من ١٠٠٠ كلمة: حيوانات، طعام، أماكن، كرتون، مصريات، رمضان وغيرهم. واخلطوا ٢ أو ٣ مع بعض.</span><span class="en">More than 1,000 words: Animals, Food, Places, Cartoons, Egyptian, Ramadan and more. Mix 2 or 3 together.</span></p></div>
     <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.3A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 4.3-2.3M14.7 10.3A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M3 3l18 18"/></svg></span><h3><span class="ar">من غير إنترنت</span><span class="en">No internet needed</span></h3><p><span class="ar">تشتغل في أي مكان، واللعب على موبايل واحد مش بيبعت أي بيانات.</span><span class="en">Plays anywhere. Playing on one phone sends no data anywhere.</span></p></div>
-    <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><h3><span class="ar">كلماتك إنت</span><span class="en">Your own words</span></h3><p><span class="ar">اعمل حزمة كلمات وشاركها مع صحابك بكود.</span><span class="en">Make a word pack and share it with friends as a code.</span></p></div>
-    <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg></span><h3><span class="ar">مستويات وجوايز</span><span class="en">Levels and trophies</span></h3><p><span class="ar">اكسب خبرة، افتح تصنيفات جديدة، وخلّص المهام وتحدي اليوم.</span><span class="en">Earn XP, unlock categories, finish missions and the daily challenge.</span></p></div>
+    <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><h3><span class="ar">كلماتي</span><span class="en">My words</span></h3><p><span class="ar">اعمل حزمة كلمات وشاركها مع أصحابك بكود.</span><span class="en">Make a word pack and share it with friends as a code.</span></p></div>
+    <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg></span><h3><span class="ar">طريق المستويات</span><span class="en">The level road</span></h3><p><span class="ar">اكسب خبرة، واطلع مستويات، وافتح تصنيفات جديدة، والعب تحدي اليوم.</span><span class="en">Earn XP, level up, unlock categories and play the daily challenge.</span></p></div>
     <div class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3"/></svg></span><h3><span class="ar">عربي وإنجليزي</span><span class="en">Arabic and English</span></h3><p><span class="ar">بدّل اللغة في أي وقت من الإعدادات.</span><span class="en">Switch language any time in Settings.</span></p></div>
   </div>
   <div class="prog">
-    <figure><div class="phone"><img loading="lazy" decoding="async" data-s="rewards" alt=""></div><figcaption><b><span class="ar">ظهور كروت تتجمّع</span><span class="en">Card backs to collect</span></b><span class="ar">خيامية، ليل النيل، ملف القضية والمزيد، وسلسلة أيام بمكافأة.</span><span class="en">Khayameya, Nile night, Case file and more, plus a daily streak with rewards.</span></figcaption></figure>
-    <figure><div class="phone"><img loading="lazy" decoding="async" data-s="week" alt=""></div><figcaption><b><span class="ar">ترتيب أسبوعي</span><span class="en">A weekly podium</span></b><span class="ar">مين كسب أكتر الأسبوع ده في شلّتكم؟</span><span class="en">Who won the most in your group this week?</span></figcaption></figure>
-    <figure><div class="phone"><img loading="lazy" decoding="async" data-s="trophy" alt=""></div><figcaption><b><span class="ar">غرفة الجوايز</span><span class="en">Trophy room</span></b><span class="ar">ميداليات ومستويات وألقاب تفتحها وانت بتلعب.</span><span class="en">Medals, levels and titles you unlock as you play.</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" decoding="async" data-s="rewards" alt=""></div><figcaption><b><span class="ar">المهام والمكافآت</span><span class="en">Missions &amp; rewards</span></b><span class="ar">سلسلة أيام بمكافأة، وظهور كروت تجمعها: خيامية، ليل النيل، ملف القضية وغيرهم.</span><span class="en">A daily streak with rewards, and card backs to collect: Khayameya, Nile night, Case file and more.</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" decoding="async" data-s="week" alt=""></div><figcaption><b><span class="ar">الترتيب الأسبوعي</span><span class="en">Weekly leaderboard</span></b><span class="ar">مين كسب أكتر الأسبوع ده في شلّتكم؟</span><span class="en">Who won the most in your group this week?</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" decoding="async" data-s="trophy" alt=""></div><figcaption><b><span class="ar">غرفة الجوائز</span><span class="en">Trophy room</span></b><span class="ar">ميداليات ومستويات وألقاب تفتحها وانت بتلعب.</span><span class="en">Medals, levels and titles you unlock as you play.</span></figcaption></figure>
   </div>
 </div></section>
 
 <section class="band" id="online"><div class="wrap online">
-  <div class="phone" aria-hidden="true"><img loading="lazy" decoding="async" data-s="online" alt=""></div>
+  <div class="phone tall" aria-hidden="true"><img loading="lazy" decoding="async" data-s="online" alt=""></div>
   <div>
     <div class="head" style="text-align:start;margin:0 0 24px">
-      <h2><span class="ar">العبوا أونلاين مع صحابكم</span><span class="en">Play online with friends</span></h2>
+      <h2><span class="ar">العب أونلاين مع أصحابك</span><span class="en">Play online with friends</span></h2>
       <p class="sub" style="margin:0"><span class="ar">كل واحد من موبايله، حتى لو في بيوت مختلفة.</span><span class="en">Everyone on their own phone, even from different homes.</span></p>
     </div>
     <ul class="olist">
-      <li><b><span class="ar">غرفة بكود أو لينك</span><span class="en">Room code or link</span></b><span class="ar">الهوست بيعمل غرفة، وصحابك يدخلوا بكود من ٨ أرقام أو لينك أو QR.</span><span class="en">The host makes a room; friends join with an 8-digit code, a link or a QR.</span></li>
-      <li><b><span class="ar">صوت وشات</span><span class="en">Voice and chat</span></b><span class="ar">اضغط واتكلم، أو اكتب، أو ابعت رياكشن سريع على لاعب.</span><span class="en">Push to talk, type, or send a quick reaction to a player.</span></li>
-      <li><b><span class="ar">أصحاب</span><span class="en">Friends</span></b><span class="ar">ضيف صحابك باسم المستخدم وشوف مين أونلاين.</span><span class="en">Add friends by username and see who's online.</span></li>
+      <li><b><span class="ar">غرفة بكود أو لينك</span><span class="en">Room code or link</span></b><span class="ar">المضيف بيعمل غرفة، وأصحابك يدخلوا بكود من ٨ أرقام أو لينك أو QR.</span><span class="en">The host makes a room; friends join with an 8-digit code, a link or a QR.</span></li>
+      <li><b><span class="ar">صوت وشات</span><span class="en">Voice and chat</span></b><span class="ar">دوس واتكلم، أو اكتب، أو ابعت رياكشن سريع على لاعب.</span><span class="en">Hold to talk, type, or send a quick reaction to a player.</span></li>
+      <li><b><span class="ar">أصحاب</span><span class="en">Friends</span></b><span class="ar">ضيف أصحابك باسم المستخدم وشوف مين أونلاين.</span><span class="en">Add friends by username and see who's online.</span></li>
       <li><b><span class="ar">السيرفر هو الحَكَم</span><span class="en">The server is the referee</span></b><span class="ar">الأدوار والكلمة والتصويت والوقت على السيرفر، فمحدش يقدر يغش.</span><span class="en">Roles, the word, votes and the timer live on the server, so nobody can cheat.</span></li>
-      <li><b><span class="ar">مصنّف وعادي</span><span class="en">Ranked and casual</span></b><span class="ar">العب على تقييم بيطلع وينزل، أو العب للضحك وبس.</span><span class="en">Play for a rating that rises and falls, or just for fun.</span></li>
-      <li><b><span class="ar">ابدأ كضيف</span><span class="en">Start as a guest</span></b><span class="ar">من غير تسجيل. اعمل حساب بعدين لو عايز تحفظ تقدمك.</span><span class="en">No sign-up needed. Make an account later to keep your progress.</span></li>
+      <li><b><span class="ar">مصنّفة أو عادية</span><span class="en">Ranked or casual</span></b><span class="ar">«مباراة مصنّفة سريعة» على تقييم بيطلع وينزل، ومحتاجة حساب. أو العب للضحك وبس.</span><span class="en">"Ranked quick match" is for a rating that rises and falls, and needs an account. Or play just for fun.</span></li>
+      <li><b><span class="ar">العب دلوقتي كضيف</span><span class="en">Play now as a guest</span></b><span class="ar">من غير تسجيل. اعمل حساب بعدين لو عايز تحفظ تقدمك.</span><span class="en">No sign-up needed. Make an account later to keep your progress.</span></li>
     </ul>
     <p class="onote"><span class="ar">الأونلاين اختياري ولسن ١٣ وأكبر. اللعب على موبايل واحد مناسب لكل الأعمار.</span><span class="en">Online is optional and for ages 13+. Playing on one phone is for all ages.</span></p>
   </div>
@@ -534,9 +534,9 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
     <h2><span class="ar">الجديد في اللعبة</span><span class="en">What's new</span></h2>
   </div>
   <div class="news">
-    <div><h3><span class="ar">شكل جديد</span><span class="en">A new look</span></h3><ul><li><span class="ar">كل تصنيف بقى له عالمه، وشريط فوق يقولكم وصلتوا فين</span><span class="en">Every category has its own world, and a bar on top shows how far the round is</span></li><li><span class="ar">طريق المستويات: كل مستوى بيفتح لك إيه</span><span class="en">The level road: see what every level opens</span></li><li><span class="ar">إعدادات أوضح، ووضع هادي بضغطة</span><span class="en">Clearer settings, with a quiet mode in one tap</span></li><li><span class="ar">صفحة قواعد بالصور</span><span class="en">A rules page with pictures</span></li></ul></div>
-    <div><h3><span class="ar">لعب أكتر</span><span class="en">More to play</span></h3><ul><li><span class="ar">لعبة جديدة: سؤال مختلف</span><span class="en">New game: a different question</span></li><li><span class="ar">لغز النهارده: جاسوس جديد كل يوم على الموقع</span><span class="en">Puzzle of the day: a new spy every day on this website</span></li><li><span class="ar">سنتك في اللعبة بقت صورة تشاركها</span><span class="en">Your year in a picture to share</span></li><li><span class="ar">شارك صورة النتيجة على طول من متصفح الموبايل</span><span class="en">Share the result picture straight from your phone's browser</span></li></ul></div>
-    <div><h3><span class="ar">أونلاين</span><span class="en">Online</span></h3><ul><li><span class="ar">الغرفة بقت ترابيزة حواليها كل اللاعبين</span><span class="en">The room is a table with everyone around it</span></li><li><span class="ar">أصحابك اللي بيلعبوا بيظهروا الأول</span><span class="en">Friends who are playing show first</span></li><li><span class="ar">«العب دلوقتي»: جولة عامة في أي وقت. لاعبين كمبيوتر، مكتوب عليهم، بيكمّلوا العدد</span><span class="en">"Play now": a public round at any time. Computer players, clearly marked, fill the empty seats</span></li><li><span class="ar">الهوست يلعب بكلماته في غرفة خاصة</span><span class="en">Hosts can play their own words in private rooms</span></li></ul></div>
+    <div><h3><span class="ar">شكل جديد</span><span class="en">A new look</span></h3><ul><li><span class="ar">كل تصنيف بقى له عالمه، وشريط فوق يقولكم وصلتوا فين</span><span class="en">Every category has its own world, and a bar on top shows how far the round is</span></li><li><span class="ar">طريق المستويات: شوف كل مستوى بيفتح لك إيه</span><span class="en">The level road: see what every level opens</span></li><li><span class="ar">الإعدادات والقواعد أوضح: وضع هادي بضغطة، وصفحة قواعد بالصور</span><span class="en">Clearer settings and rules: a quiet mode in one tap, and a rules page with pictures</span></li></ul></div>
+    <div><h3><span class="ar">لعب أكتر</span><span class="en">More to play</span></h3><ul><li><span class="ar">لعبة جديدة: سؤال مختلف</span><span class="en">New game: a different question</span></li><li><span class="ar">لغز النهارده: جاسوس جديد كل يوم على الموقع</span><span class="en">Puzzle of the day: a new spy every day on this website</span></li><li><span class="ar">سنتك في صورة تشاركها</span><span class="en">Your year in a picture to share</span></li><li><span class="ar">شارك صورة النتيجة على طول من متصفح الموبايل</span><span class="en">Share the result picture straight from your phone's browser</span></li></ul></div>
+    <div><h3><span class="ar">أونلاين</span><span class="en">Online</span></h3><ul><li><span class="ar">الأونلاين بقى قعدة: ترابيزة حواليها كل اللاعبين</span><span class="en">Online feels like a table, with everyone around it</span></li><li><span class="ar">أصحابك اللي بيلعبوا بيظهروا الأول</span><span class="en">Friends who are playing show first</span></li><li><span class="ar">«العب دلوقتي»: جولة عامة في أي وقت. لاعبين كمبيوتر، مكتوب عليهم، بيكمّلوا العدد</span><span class="en">"Play now": a public round at any time. Computer players, clearly marked, fill the empty seats</span></li><li><span class="ar">المضيف يلعب بكلماته في غرفة خاصة</span><span class="en">Hosts can play their own words in private rooms</span></li></ul></div>
   </div>
 </div></section>
 
@@ -545,12 +545,12 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
     <h2><span class="ar">أسئلة بتتسأل كتير</span><span class="en">Questions people ask</span></h2>
   </div>
   <div class="faq">
-    <details><summary><span class="ar">ينفع نلعب من موبايلات مختلفة؟</span><span class="en">Can we play on different phones?</span></summary><p><span class="ar">أيوه، من غرف الأونلاين: الهوست يعمل غرفة وصحابه يدخلوا بكود أو لينك. الأونلاين لسن ١٣ وأكبر.</span><span class="en">Yes, with online rooms: the host makes a room and friends join with a code or link. Online is for ages 13+.</span></p></details>
+    <details><summary><span class="ar">ينفع نلعب من موبايلات مختلفة؟</span><span class="en">Can we play on different phones?</span></summary><p><span class="ar">أيوه، من غرف الأونلاين: المضيف يعمل غرفة وأصحابه يدخلوا بكود أو لينك. الأونلاين لسن ١٣ وأكبر.</span><span class="en">Yes, with online rooms: the host makes a room and friends join with a code or link. Online is for ages 13+.</span></p></details>
     <details><summary><span class="ar">ينفع ألعب من غير ما أحمّل حاجة؟</span><span class="en">Can I play without downloading?</span></summary><p><span class="ar">أيوه، <a href="play/">العب في المتصفح</a> على الموبايل أو الكمبيوتر.</span><span class="en">Yes, <a href="play/">play in your browser</a> on a phone or computer.</span></p></details>
     <details><summary><span class="ar">اللعبة مجانية؟</span><span class="en">Is it free?</span></summary><p><span class="ar">أيوه. فيه «باقة الداعمين» اختيارية على Google Play بس: دفعة واحدة، من غير اشتراك ولا تجديد تلقائي.</span><span class="en">Yes. There's an optional Supporter pack on Google Play only: one payment, no subscription, nothing renews.</span></p></details>
     <details><summary><span class="ar">محتاجين إنترنت؟</span><span class="en">Do we need internet?</span></summary><p><span class="ar">لأ. اللعب على موبايل واحد شغال من غير إنترنت ومن غير حساب. غرف الأونلاين اختيارية ولسن ١٣ وأكبر.</span><span class="en">No. Playing on one phone works offline with no account. Online rooms are optional and for ages 13 and up.</span></p></details>
     <details><summary><span class="ar">مناسبة للأطفال؟</span><span class="en">Is it OK for kids?</span></summary><p><span class="ar">اللعب على موبايل واحد مناسب لكل الأعمار. الأونلاين بس هو اللي لسن ١٣ وأكبر.</span><span class="en">Playing on one phone suits all ages. Only online play is for 13 and up.</span></p></details>
-    <details><summary><span class="ar">كام لاعب نحتاج؟</span><span class="en">How many players do we need?</span></summary><p><span class="ar">من ٣ لـ ١٢ لاعب، وتقدروا تلعبوا بجاسوس واحد أو اتنين.</span><span class="en">3 to 12 players, with one spy or two.</span></p></details>
+    <details><summary><span class="ar">كام لاعب نحتاج؟</span><span class="en">How many players do we need?</span></summary><p><span class="ar">من ٣ لـ ١٢ لاعب، وتقدروا تلعبوا بجاسوس واحد أو جاسوسين.</span><span class="en">3 to 12 players, with one spy or two.</span></p></details>
     <details><summary><span class="ar">بتجمعوا بيانات عني؟</span><span class="en">Do you collect my data?</span></summary><p><span class="ar">اللعب على موبايل واحد مش بيبعت حاجة. التفاصيل كلها في <a href="privacy.html">سياسة الخصوصية</a>.</span><span class="en">Playing on one phone sends nothing. The full details are in the <a href="privacy.html">privacy policy</a>.</span></p></details>
   </div>
 </div></section>
@@ -623,7 +623,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3"/></svg><span class="ar">جرّبها في المتصفح</span><span class="en">Try it in your browser</span></h3>
       <ul>
         <li><span class="ar">من غير تحميل، على الموبايل أو الكمبيوتر</span><span class="en">No download, on phone or computer</span></li>
-        <li><span class="ar">على موبايل واحد أو أونلاين مع صحابك</span><span class="en">On one phone, or online with friends</span></li>
+        <li><span class="ar">على موبايل واحد أو أونلاين مع أصحابك</span><span class="en">On one phone, or online with friends</span></li>
         <li><span class="ar">تقدمك بيتحفظ في المتصفح ده بس</span><span class="en">Progress is saved in this browser only</span></li>
       </ul>
       <a class="btn gold" href="play/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7 8 5-8 5z"/></svg><span class="ar">العب دلوقتي</span><span class="en">Play now</span></a>
@@ -648,8 +648,8 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
   <div><h4><span class="ar">اللعبة</span><span class="en">The game</span></h4>
     <a href="play/"><span class="ar">العب في المتصفح</span><span class="en">Play in your browser</span></a>
     <a href="puzzle/"><span class="ar">لغز النهارده</span><span class="en">Daily puzzle</span></a>
-    <a href="#how"><span class="ar">إزاي بتتلعب</span><span class="en">How to play</span></a>
-    <a href="#modes"><span class="ar">طرق اللعب</span><span class="en">Game modes</span></a>
+    <a href="#how"><span class="ar">إزاي تلعب؟</span><span class="en">How to play</span></a>
+    <a href="#modes"><span class="ar">أنماط اللعب</span><span class="en">Game modes</span></a>
     <a href="#online"><span class="ar">أونلاين</span><span class="en">Online</span></a>
     <a href="#download"><span class="ar">تحميل</span><span class="en">Download</span></a></div>
   <div><h4><span class="ar">قانوني</span><span class="en">Legal</span></h4>
