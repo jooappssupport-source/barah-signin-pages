@@ -1,0 +1,21 @@
+/* Make a puzzle, and the puzzle a friend made (on top of puzzle.css) */
+.mk h1{font-size:clamp(32px,8vw,42px)}
+.mk .ask{margin-bottom:4px}
+.mk label,.mk legend{font-weight:800;font-size:17px;margin:18px 0 8px;padding:0}
+.mk fieldset{border:0;margin:18px 0 0;padding:0}.mk legend{margin-top:0}
+.pz input:focus-visible{border-radius:16px}.pz .won:focus-visible{border-radius:22px}
+.mk input{min-height:56px;font-weight:700;border-width:2px;transition:border-color .15s}
+.mk input::placeholder{color:#a99fd0;font-weight:500;opacity:1}
+.mk fieldset input:not(:first-of-type){margin-top:12px}
+.mk #w{font-size:24px;font-weight:800;color:var(--gold)}
+.mk input.ok{border-color:#3f8f6d}.mk input:focus{border-color:var(--gold)}
+.mk .spyl{color:#ff9dab}.mk #s{background:#3a1224;border-color:#a33a52}.mk #s:focus{border-color:#ff5468}
+.mk input[aria-invalid=true]{border-color:#ff7b7b}
+.err{margin:6px 0 0;color:var(--red);font-size:15px;font-weight:700}.err:empty{display:none}
+.opt{color:var(--mute);font-weight:500}
+.mk .free{text-align:center;color:var(--mute);font-size:15px;margin:14px 0 0}
+.mk .btns .txt,.pz .txt{font:inherit;font-weight:700;background:none;border:0;color:var(--gold);min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;display:flex;align-items:center;justify-content:center;width:100%}
+.pz #words label{margin:10px 0 6px}
+.gs{display:flex;gap:10px}.gs input{flex:1}.gs .btn{flex:none}
+.pz .c{overflow-wrap:anywhere}
+.pz h1{overflow-wrap:anywhere}.won h2{overflow-wrap:anywhere}

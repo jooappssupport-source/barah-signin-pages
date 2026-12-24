@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://kchtszoleftzuchiqazw.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>اللعبة على التلفزيون · The game on the TV</title>
+<meta name="description" content="افتح الصفحة على التلفزيون واكتب كود الغرفة: الكل يشوف مين بيسأل والوقت، والكروت السرية تفضل على الموبايلات. Open this page on the TV and type the room code.">
+<link rel="canonical" href="https://barah.joo-apps.com/tv/">
+<link rel="icon" href="../img/icon192.png">
+<link rel="stylesheet" href="../fonts/cairo.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body data-ar-title="اللعبة على التلفزيون | برّه اللعبة" data-en-title="The game on the TV | Who's Out?">
+<header id="head"><div class="in">
+  <a class="brand" href="../"><img src="../img/icon192.png" alt=""><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></a>
+  <button class="lang" id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+</div><div class="prgs" aria-hidden="true"></div></header>
+<main id="open" class="open">
+  <form id="form" novalidate>
+    <h1><span class="ar">اللعبة على التلفزيون</span><span class="en">The game on the TV</span></h1>
+    <p><span class="ar">اكتب كود الغرفة اللي ظاهر على موبايل المضيف. الكروت السرية بتفضل على الموبايلات.</span><span class="en">Type the room code from the host's phone. The secret cards stay on the phones.</span></p>
+    <label for="code"><span class="ar">كود الغرفة</span><span class="en">Room code</span></label>
+    <input class="num" id="code" inputmode="numeric" autocomplete="off" aria-describedby="hint" autofocus>
+    <div id="pw" hidden>
+      <label for="pass"><span class="ar">كلمة سر الغرفة</span><span class="en">Room password</span></label>
+      <input id="pass" type="password" autocomplete="off" aria-describedby="hint">
+    </div>
+    <p class="hint" id="hint" role="status"></p>
+    <button class="btn gold" id="go" type="submit"><span class="ar">اعرض الغرفة</span><span class="en">Show the room</span></button>
+  </form>
+  <noscript>الصفحة محتاجة JavaScript. This page needs JavaScript.</noscript>
+</main>
+<div id="tv" hidden>
+  <div class="top">
+    <b class="name"><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></b>
+    <span id="step"></span>
+    <span class="room"><span class="ar">كود الغرفة</span><span class="en">Room code</span> <b class="codeb" id="roomcode" dir="ltr"></b></span>
+  </div>
+  <div class="mid" id="mid" role="status"></div>
+  <div class="row" id="row"></div>
+  <div class="lost" id="lost" hidden><span class="ar">الاتصال اتقطع. بنحاول تاني…</span><span class="en">Connection lost. Trying again…</span></div>
+</div>
+<script src="../js/pages.js"></script>
+<script src="tv.js" defer></script>
+<script src="../count.js" defer></script>
+</body>
+</html>

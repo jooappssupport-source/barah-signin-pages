@@ -11,6 +11,9 @@
   // 2.19.9: an invite (?c=12345678) is passed on to the game, which joins that room.
   var c = new URLSearchParams(location.search).get('c') || '';
   var room = /^[0-9]{8}$/.test(c) ? '&c=' + c : '';
+  // 2.19.19: a word pack from a link (?pack=<size>.<code>) goes to the game the same way.
+  var w = new URLSearchParams(location.search).get('pack') || '';
+  if (/^[1-9][0-9]{0,5}\.[A-Za-z0-9_-]{8,40000}$/.test(w)) { room += '&pack=' + w; }
   var frame = document.getElementById('game');
   function apply(l) {
     document.documentElement.lang = l;

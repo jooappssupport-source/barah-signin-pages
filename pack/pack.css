@@ -1,0 +1,9 @@
+/* The word pack page */
+main.pk{max-width:520px;text-align:center;padding-top:24px}
+.pk .mark{width:132px;height:auto;margin:0 auto 10px}
+.pk h1{color:var(--ink);overflow-wrap:anywhere}
+.pk .sub{color:var(--gold);font-weight:700;font-size:19px;margin:0 0 20px}
+.pk .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pk .grid li{min-height:64px;display:grid;place-items:center;border-radius:16px;border:2px solid #3b3680;background:#1b1946;color:#9f9ad0;font-weight:800;font-size:20px}
+.pk .shut{color:var(--mute);font-size:16px;margin:14px 0 0}
+.pk .note{color:var(--mute);font-size:16px;margin:14px 0 0}

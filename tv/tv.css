@@ -1,0 +1,54 @@
+/* The game on the TV. Sizes follow the screen (1rem = 1/64 of the width), so it reads from the sofa.
+   Written for old TV browsers too: margins instead of flex gaps, no newer CSS. */
+.open{display:flex;flex-direction:column;justify-content:center;max-width:620px}
+.open h1{font-size:44px}.open form{width:100%}
+.open label{display:block;font-weight:800;margin-top:18px}
+.open input{display:block;width:100%;font:900 44px/1.4 Cairo,Tahoma,sans-serif;color:#ffc24d;background:#1b1946;border:3px solid #3b3680;border-radius:18px;padding:10px 18px;text-align:center;direction:ltr}
+.open #code{letter-spacing:6px}.open #pass{font-size:30px;color:#f6efe0}
+.open input:focus{outline:4px solid #ffc24d;outline-offset:3px}
+.open .hint{min-height:1.8em;font-weight:700}.open .hint.bad{color:#ff9dab}
+.open .btn{width:100%;font-size:26px;min-height:72px}
+
+html.on{font-size:1.5625vw}
+html.on body{overflow:hidden;background:#0d1740;background:radial-gradient(circle at 50% 30%,#4a3aa0,#0d1740 75%)}
+html.on #head,html.on .open{display:none}
+#tv{height:100vh;padding:1.8rem 2.4rem;display:flex;flex-direction:column;font-size:1.3rem;line-height:1.4;font-weight:700;position:relative}
+@media(min-aspect-ratio:16/9){html.on{font-size:2.7778vh}}
+@media(max-aspect-ratio:13/10){html.on{font-size:2.6vw}}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top .name{font-size:2rem;font-weight:900;color:#ffc24d}
+.codeb{color:#ffc24d;font-size:1.9rem;font-weight:900;margin:0 .3rem;white-space:nowrap}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;overflow:hidden}
+.mid h1{font-size:3.6rem;line-height:1.3;margin:0;color:#ffc24d}
+.mid p{margin:.4rem 0 0;font-size:1.7rem;color:#c4cbe8}
+.mid .big{font-size:7rem;font-weight:900;line-height:1.3;color:#ffc24d;direction:ltr;letter-spacing:.3rem}
+.duo{display:flex;align-items:center;justify-content:center}
+.duo>*{margin:0 1.7rem}
+.duo .n{font-size:2.6rem;font-weight:900}.duo .w{font-size:3rem;font-weight:900;color:#ffc24d;margin-bottom:.4rem}
+.av{border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#1a1203;font-weight:900;line-height:1;width:5.2rem;height:5.2rem;font-size:2.7rem;border:.28rem solid #0d1740}
+.av.xl{width:9.5rem;height:9.5rem;font-size:5.1rem;border:0}
+.clock{position:relative;width:7.5rem;height:7.5rem;margin:0 auto}
+.clock svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.clock circle{fill:#17143b;stroke:#28245e;stroke-width:10}.clock .arc{fill:none;stroke:#ffc24d}
+.clock.low .arc{stroke:#ff5468}
+.clock b{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:2.7rem;font-weight:900}
+.side{display:flex;align-items:center;justify-content:center}.side>*{margin:0 1.5rem}
+.row{display:flex;flex-wrap:wrap;justify-content:center;background:#1b1946;border-radius:1.7rem;padding:1rem .5rem .7rem;flex:none}
+.pl{width:7.4rem;text-align:center;margin:0 .1rem .2rem}
+.pl .n{display:block;font-size:1.3rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .s{display:block;font-size:1.05rem;color:#aab2d5}
+.pl.hi .av{border-color:#ffc24d}.pl.hi .s{color:#ffc24d}.pl.ok .av{border-color:#3ddc97}.pl.ok .s{color:#3ddc97}.pl.spy .av{border-color:#ff5468}.pl.spy .s{color:#ff9dab}.pl.off{opacity:.45}
+.row.many .pl{width:4.6rem}.row.many .av{width:3.7rem;height:3.7rem;font-size:1.9rem}.row.many .n{font-size:1rem}.row.many .s{font-size:.85rem}
+.said{display:flex;justify-content:center;margin-top:.6rem;font-size:1.45rem;max-width:100%}
+.ans{border-collapse:separate;border-spacing:.35em .24em;margin:0 .4em}
+.ans th{color:#ffc24d;font-weight:900;text-align:start;padding:0 .4em;white-space:nowrap}
+.ans th.ok{color:#3ddc97}
+.ans td{background:#1b1946;border-radius:.5em;padding:.1em .6em;font-weight:800;min-width:3.4em;white-space:nowrap}
+.pad{background:#1c1530;border-radius:1.2rem;border:.2rem solid #ffc24d;display:block;height:19.2rem;width:19.2rem}
+.night h1{font-size:2.8rem}
+.pod{display:flex;align-items:flex-end;justify-content:center;margin-top:.6rem}
+.pod .p{width:9rem;margin:0 .4rem}.pod .pt{color:#c4cbe8;font-size:1.15rem}.pod .st{border-radius:.9rem .9rem 0 0;color:#1a1203;font-weight:900;font-size:2.4rem;line-height:1.3;padding-top:.3rem}
+.pod .p1 .st{background:#ffc24d;height:8rem}.pod .p2 .st{background:#d5dcf2;height:5.8rem}.pod .p3 .st{background:#e79a5b;height:4.2rem}
+.prz{display:flex;justify-content:center;margin-top:.8rem;font-size:1.25rem}.prz span{background:#1b1946;border-radius:.9rem;padding:.3rem 1rem;margin:0 .4rem}
+.lost{position:absolute;left:50%;top:5.6rem;transform:translateX(-50%);background:#3a1224;border:.15rem solid #ff5468;border-radius:1rem;padding:.4rem 1.4rem}
+@media(max-aspect-ratio:1/1){.duo>*{margin:0 .4rem}.duo .n,.duo .w{font-size:2rem}.av.xl{width:7rem;height:7rem;font-size:3.8rem}.pad{width:14rem;height:14rem}}   /* a phone held upright */

@@ -2,6 +2,9 @@
 // With the app installed, Android opens the room by itself and this page is never seen.
 (function () {
   'use strict';
+  // A word pack (2.19.19): ?pack=<size>.<code> opens in the app; without it, the pack page takes over.
+  var pack = new URLSearchParams(location.search).get('pack') || '';
+  if (/^[1-9][0-9]{0,5}\.[A-Za-z0-9_-]{8,40000}$/.test(pack)) { location.replace('pack/?app=no#' + pack); return; }
   var STORE_URL = '';   // the store page, once the game is published ('' hides the button)
   var $ = function (id) { return document.getElementById(id); };
   var tidy = function (s) { return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, '').slice(0, 8); };
