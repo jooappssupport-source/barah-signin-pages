@@ -43,7 +43,7 @@ input.num{direction:ltr;text-align:center;letter-spacing:.12em;font-weight:800}
 .hint{min-height:1.75em;margin:6px 0 0;text-align:start;font-size:15px;color:var(--mute)}.hint.bad{color:var(--red)}.hint.ok{color:var(--green)}
 .pw{display:flex;gap:10px}.pw .btn{flex:none;min-width:104px;font-size:16px}
 .good{color:var(--green)}.wrong{color:var(--red)}
-.lic{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}.lic li{background:#28245e;border-radius:18px;padding:16px 20px;color:var(--mute)}.lic b{display:block;color:var(--ink)}
+.lic{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}.lic li{overflow-wrap:anywhere;background:#28245e;border-radius:18px;padding:16px 20px;color:var(--mute)}.lic b{display:block;color:var(--ink)}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;background:#0e1024;border-radius:18px;padding:18px;font:14px/1.7 ui-monospace,Consolas,monospace;color:#dfdcee}
 summary{cursor:pointer;font-weight:700;padding:10px 0}
 footer{background:var(--deep);border-top:1px solid #28245e;padding:24px 20px 30px}
