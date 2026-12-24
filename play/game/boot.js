@@ -56,3 +56,28 @@
     $('status').remove();
   }, (err) => { console.error(err); fail('failed'); });
 }());
+
+// The game's "Share picture" button in the browser: opens the phone's own share sheet with the picture.
+// Returns "sheet" when it opened, "no" when this browser can't, and the game then downloads the picture.
+(function () {
+  'use strict';
+  const phone = () => matchMedia('(pointer: coarse)').matches;
+  const can = (file) => { try { return !!navigator.share && !!navigator.canShare && navigator.canShare({ files: [file] }); } catch (e) { return false; } };
+  window.barahCanShare = () => phone() && can(new File([new Uint8Array(1)], 'a.png', { type: 'image/png' }));
+  window.barahShare = (b64, name, text) => {
+    try {
+      const raw = atob(b64), bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i += 1) { bytes[i] = raw.charCodeAt(i); }
+      const file = new File([bytes], name || 'barah-result.png', { type: 'image/png' });
+      const active = !navigator.userActivation || navigator.userActivation.isActive;
+      if (!phone() || !active || !can(file)) { return 'no'; }
+      navigator.share({ files: [file], text: text || '' }).catch((e) => {
+        if (e && e.name === 'AbortError') { return; }   // closed by the player
+        const a = document.createElement('a'), url = URL.createObjectURL(file);
+        a.href = url; a.download = file.name; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      });
+      return 'sheet';
+    } catch (e) { return 'no'; }
+  };
+}());

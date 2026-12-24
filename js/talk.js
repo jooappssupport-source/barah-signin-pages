@@ -39,6 +39,9 @@
     $('starsbox').hidden=kind!=='review';$('emailopt').hidden=kind==='question';
     $('lab-msg-ar').textContent=T[kind].ar[0];$('lab-msg-en').textContent=T[kind].en[0];
     $('send-ar').textContent=T[kind].ar[1];$('send-en').textContent=T[kind].en[1];
+    const nt=$('tnote'),q=kind==='question';   // an older saved copy of the page has no #tnote
+    if(nt){nt.children[0].textContent=q?'هنرد عليك على إيميلك. إيميلك مش بيظهر لحد.':'التقييمات بتظهر هنا بعد ما نراجعها. إيميلك مش بيظهر لحد.';
+    nt.children[1].textContent=q?"We'll answer by e-mail. Your e-mail is never shown.":'Reviews show here after we check them. Your e-mail is never shown.';}
     document.querySelectorAll('#stars button').forEach(b=>{const on=+b.dataset.s<=stars;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
   $('t-review').addEventListener('click',()=>{kind='review';$('tstatus').className='tmsg';quiet();paint()});
   $('t-question').addEventListener('click',()=>{kind='question';$('tstatus').className='tmsg';quiet();paint()});
