@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://kchtszoleftzuchiqazw.supabase.co https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>برّه اللعبة | Who's Out? — Barah El Le3ba</title>
-<meta name="claude:search" content="Website for Barah El Le3ba (Who's Out?), an Arabic and English spy party game for 3 to 12 players on one phone, with online rooms for friends. Visitors see how a round works, browse 13 game modes and the online features, swipe through store-style posters, watch real gameplay, read the FAQ and play in the browser or get the app. Deep violet game poster style with a yellow spy mascot.">
+<meta name="claude:search" content="Website for Barah El Le3ba (Who's Out?), an Arabic and English spy party game for 3 to 12 players on one phone, with online rooms for friends. Visitors see how a round works, browse 14 game modes and the online features, swipe through store-style posters, watch real gameplay, read the FAQ and play in the browser or get the app. Deep violet game poster style with a yellow spy mascot.">
 <meta name="description" content="برّه اللعبة: لعبة جاسوس جماعية على موبايل واحد، من ٣ لـ ١٢ لاعب، بدون إنترنت. Who's Out? is an offline spy party game for 3–12 players on one phone.">
 <meta property="og:title" content="برّه اللعبة | Who's Out?">
 <meta property="og:description" content="لعبة جاسوس جماعية على موبايل واحد. Offline spy party game for 3–12 players.">
@@ -281,10 +281,10 @@ details[open]::details-content{block-size:auto}
 .hero .phones{padding-bottom:0;height:min(620px,130vw)}.hero .phone{width:min(300px,62vw)}.hero .wrap{padding-block:48px 64px}
 @media(max-width:520px){.hero .phones{height:auto}}
 .phones .phone:nth-child(2){animation:none}
-.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.mode.top{grid-column:span 3}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.mode.top{grid-column:span 2}
 @media(max-width:1000px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mode.top{grid-column:span 2}}
-@media(max-width:380px){.modes{grid-template-columns:minmax(0,1fr)}.mode.top{grid-column:auto}}
+@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mode.top,.mode.q{grid-column:span 2}}
+@media(max-width:380px){.modes{grid-template-columns:minmax(0,1fr)}.mode.top,.mode.q{grid-column:auto}}
 .mode.top h3{font-size:24px}
 .prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
 @media(max-width:760px){.prog{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.prog figure{flex:none;width:min(250px,64vw);scroll-snap-align:center}}
@@ -378,6 +378,13 @@ dialog.vd{overflow:visible}
 .trow{align-items:start}.tform label{align-content:start}
 .trow input{height:52px;width:100%}
 html[dir=rtl] .tform :is(input,textarea){text-align:right}
+/* Daily puzzle strip, under the hero */
+.pzl{display:flex;align-items:center;gap:18px;max-width:860px;margin:0 auto 44px;padding:18px 24px;border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .2s ease}
+.pzl:hover{transform:translateY(-3px)}.pzl:active{transform:scale(.98)}
+.pzl i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a1700;font:900 32px/1 Cairo,sans-serif}
+.pzl b{display:block;font-size:21px;font-weight:900;line-height:1.4}.pzl small{display:block;font-size:16px;color:var(--mute)}
+.pzl em{margin-inline-start:auto;flex:none;font-style:normal;font-weight:800;color:var(--gold)}
+@media(max-width:560px){.pzl{padding:16px 18px;gap:14px;margin-bottom:32px}.pzl em{display:none}}
 #starslab{display:block;margin-bottom:6px}
 /* Download cards: title, list, button and help share the same lines across the three cards */
 @media(min-width:961px){.dl{grid-template-rows:repeat(4,auto);row-gap:0}.dl .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}.dl .card>:is(.btn,.soon){justify-self:stretch;min-height:56px;justify-content:center}}
@@ -431,6 +438,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 </div></div>
 
 <section id="how"><div class="wrap">
+  <a class="pzl" href="puzzle/"><i aria-hidden="true"><span class="ar">؟</span><span class="en">?</span></i><span><b><span class="ar">لغز النهارده</span><span class="en">Puzzle of the day</span></b><small><span class="ar">٤ أصحاب، واحد منهم جاسوس. تطلّعه؟</span><span class="en">4 friends, one is a spy. Can you find them?</span></small></span><em><span class="ar">حلّه دلوقتي</span><span class="en">Solve it</span></em></a>
   <div class="head">
     <h2><span class="ar">جولة في ٤ خطوات</span><span class="en">A round in 4 steps</span></h2>
     <p class="sub"><span class="ar">موبايل واحد بيلف عليكم. كل واحد يشوف دوره لوحده، وبعدين النقاش يبدأ.</span><span class="en">One phone goes around the table. Each player sees their role privately, then the talking starts.</span></p>
@@ -451,11 +459,12 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 
 <section class="band" id="modes"><div class="wrap">
   <div class="head">
-    <h2><span class="ar">١٣ طريقة للعب</span><span class="en">13 ways to play</span></h2>
+    <h2><span class="ar">١٤ طريقة للعب</span><span class="en">14 ways to play</span></h2>
     <p class="sub"><span class="ar">ابدأوا بالكلاسيك، ولما تتعودوا جرّبوا حاجة تقلب السهرة.</span><span class="en">Start with Classic, then try something that flips the night.</span></p>
   </div>
   <div class="modes">
     <div class="mode top"><h3><span class="ar">كلاسيك</span><span class="en">Classic</span></h3><p><span class="ar">اللعب المعتاد: جاسوس واحد أو اتنين، والباقي عارفين الكلمة.</span><span class="en">The usual game: one or two spies, everyone else knows the word.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
+    <div class="mode q"><h3><span class="ar">سؤال مختلف</span><span class="en">A different question</span></h3><p><span class="ar">كلكم بتجاوبوا على سؤال، وواحد بس سؤاله مختلف ومش عارف.</span><span class="en">Everyone answers a question, but one player got a different one and doesn't know.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
     <div class="mode"><h3><span class="ar">مستر وايت</span><span class="en">Mr. White</span></h3><p><span class="ar">الجاسوس من غير تصنيف ولا تلميح، ولاعب تاني بياخد كلمة مختلفة ومش عارف.</span><span class="en">The spy gets no category or hints, and another player gets a different word without knowing.</span></p><small><span class="ar">من ٤ لاعبين</span><span class="en">From 4 players</span></small></div>
     <div class="mode"><h3><span class="ar">العميل المزدوج</span><span class="en">Double agent</span></h3><p><span class="ar">مواطن عارف مين الجاسوس وعايزه يكسب.</span><span class="en">A citizen who knows the spy and wants them to win.</span></p><small><span class="ar">من ٥ لاعبين</span><span class="en">From 5 players</span></small></div>
     <div class="mode"><h3><span class="ar">تمثيل صامت</span><span class="en">Charades</span></h3><p><span class="ar">مثّلوا الكلمة من غير كلام، والجاسوس بيقلّد.</span><span class="en">Act the word out without talking while the spy copies.</span></p><small><span class="ar">من ٣ لاعبين</span><span class="en">From 3 players</span></small></div>
@@ -521,13 +530,13 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 
 <section class="band" id="new"><div class="wrap">
   <div class="head">
-    <span class="ver"><span class="ar">الإصدار 2.19.17</span><span class="en">Version 2.19.17</span></span>
+    <span class="ver"><span class="ar">الإصدار 2.19.18</span><span class="en">Version 2.19.18</span></span>
     <h2><span class="ar">الجديد في اللعبة</span><span class="en">What's new</span></h2>
   </div>
   <div class="news">
-    <div><h3><span class="ar">شكل جديد</span><span class="en">A new look</span></h3><ul><li><span class="ar">زرار لعب كبير في الرئيسية</span><span class="en">One big Play button on Home</span></li><li><span class="ar">ظهور كروت تتجمع: خيامية، ليل النيل، فانوس رمضان وأكتر</span><span class="en">Card backs to collect: Khayameya, Nile night, Ramadan lantern and more</span></li><li><span class="ar">صفحة النتيجة أوضح، وعلى اللابتوب كل حاجة جنب بعضها</span><span class="en">A clearer results page, side by side on a laptop</span></li><li><span class="ar">سنتك في اللعبة بقت صورة تشاركها</span><span class="en">Your year in a picture to share</span></li></ul></div>
-    <div><h3><span class="ar">لعب أكتر</span><span class="en">More to play</span></h3><ul><li><span class="ar">وضع «يمكن مفيش جاسوس»</span><span class="en">"Maybe no spy" mode</span></li><li><span class="ar">لاعب يدخل أو يخرج بين الجولات ونقطه تفضل</span><span class="en">Players can join or leave between rounds and keep their points</span></li><li><span class="ar">١٩٠ كلمة جديدة، وكل تصنيف فيه ٤٠ على الأقل</span><span class="en">190 new words, at least 40 in every category</span></li><li><span class="ar">شارك صورة النتيجة على طول من متصفح الموبايل</span><span class="en">Share the result picture straight from your phone's browser</span></li></ul></div>
-    <div><h3><span class="ar">أونلاين</span><span class="en">Online</span></h3><ul><li><span class="ar">الهوست يلعب بكلماته في غرفة خاصة</span><span class="en">Hosts can play their own words in private rooms</span></li><li><span class="ar">الضغطات بترد أسرع، والشاشات بتتحرك أنعم</span><span class="en">Presses answer faster and screens move more smoothly</span></li><li><span class="ar">رياكشنز سريعة: ضحك، شك، تصفيق</span><span class="en">Quick reactions: laugh, suspicious, clap</span></li><li><span class="ar">«العب دلوقتي»: جولة عامة في أي وقت. لاعبين كمبيوتر، مكتوب عليهم، بيكمّلوا العدد</span><span class="en">"Play now": a public round at any time. Computer players, clearly marked, fill the empty seats</span></li></ul></div>
+    <div><h3><span class="ar">شكل جديد</span><span class="en">A new look</span></h3><ul><li><span class="ar">كل تصنيف بقى له عالمه، وشريط فوق يقولكم وصلتوا فين</span><span class="en">Every category has its own world, and a bar on top shows how far the round is</span></li><li><span class="ar">طريق المستويات: كل مستوى بيفتح لك إيه</span><span class="en">The level road: see what every level opens</span></li><li><span class="ar">إعدادات أوضح، ووضع هادي بضغطة</span><span class="en">Clearer settings, with a quiet mode in one tap</span></li><li><span class="ar">صفحة قواعد بالصور</span><span class="en">A rules page with pictures</span></li></ul></div>
+    <div><h3><span class="ar">لعب أكتر</span><span class="en">More to play</span></h3><ul><li><span class="ar">لعبة جديدة: سؤال مختلف</span><span class="en">New game: a different question</span></li><li><span class="ar">لغز النهارده: جاسوس جديد كل يوم على الموقع</span><span class="en">Puzzle of the day: a new spy every day on this website</span></li><li><span class="ar">سنتك في اللعبة بقت صورة تشاركها</span><span class="en">Your year in a picture to share</span></li><li><span class="ar">شارك صورة النتيجة على طول من متصفح الموبايل</span><span class="en">Share the result picture straight from your phone's browser</span></li></ul></div>
+    <div><h3><span class="ar">أونلاين</span><span class="en">Online</span></h3><ul><li><span class="ar">الغرفة بقت ترابيزة حواليها كل اللاعبين</span><span class="en">The room is a table with everyone around it</span></li><li><span class="ar">أصحابك اللي بيلعبوا بيظهروا الأول</span><span class="en">Friends who are playing show first</span></li><li><span class="ar">«العب دلوقتي»: جولة عامة في أي وقت. لاعبين كمبيوتر، مكتوب عليهم، بيكمّلوا العدد</span><span class="en">"Play now": a public round at any time. Computer players, clearly marked, fill the empty seats</span></li><li><span class="ar">الهوست يلعب بكلماته في غرفة خاصة</span><span class="en">Hosts can play their own words in private rooms</span></li></ul></div>
   </div>
 </div></section>
 
@@ -638,6 +647,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
   </div>
   <div><h4><span class="ar">اللعبة</span><span class="en">The game</span></h4>
     <a href="play/"><span class="ar">العب في المتصفح</span><span class="en">Play in your browser</span></a>
+    <a href="puzzle/"><span class="ar">لغز النهارده</span><span class="en">Daily puzzle</span></a>
     <a href="#how"><span class="ar">إزاي بتتلعب</span><span class="en">How to play</span></a>
     <a href="#modes"><span class="ar">طرق اللعب</span><span class="en">Game modes</span></a>
     <a href="#online"><span class="ar">أونلاين</span><span class="en">Online</span></a>

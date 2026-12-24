@@ -1,0 +1,32 @@
+/* The daily puzzle page */
+main.pz{max-width:560px;padding-top:28px}
+.pz h1{color:var(--ink);font-size:clamp(34px,9vw,46px);margin:0}
+.pz .day{margin:0 0 2px;color:var(--gold);font-weight:800;font-size:16px}
+.pz .ask{font-size:18px;margin:4px 0 18px}
+.who{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.who li{margin:0}
+.pc{font:inherit;width:100%;min-height:84px;display:flex;align-items:center;gap:16px;text-align:start;cursor:pointer;padding:12px 16px;border-radius:22px;border:2px solid #3b3680;background:#1b1946;color:var(--ink);transition:transform .15s ease-out,border-color .15s,background .2s}
+.pc:hover:not(:disabled){border-color:var(--gold)}.pc:active:not(:disabled){transform:scale(.98)}.pc:disabled{cursor:default}
+.pc .av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:25px;line-height:1;font-weight:900;color:#1a1203}
+.who li:nth-child(1) .av{background:#ffc24d}.who li:nth-child(2) .av{background:#6fb6ff}.who li:nth-child(3) .av{background:#b78cff}.who li:nth-child(4) .av{background:#3ddc97}
+.pc .x{flex:1}.pc .n{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px;font-weight:700;line-height:1.5}
+.pc .c{display:block;font-size:21px;font-weight:800;line-height:1.4}
+.pc .t{flex:none;font-weight:800;color:var(--green)}
+.pc.no{background:#171538;border-color:#2c2965}.pc.no .c{color:var(--mute)}
+.pc.spy{background:#3a1224;border-color:#ff5468}.pc.spy .t{color:#ff9dab}
+.pc.off{border-color:#2c2965}
+.say{min-height:1.75em;margin:16px 0 0;font-weight:700;text-align:center;color:var(--ink)}
+.say.bad{color:var(--red)}
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ws .btn{min-height:64px;font-size:20px}.ws .btn.no{opacity:1;color:var(--mute);background:#171538;border-color:#2c2965;text-decoration:line-through}
+.won{margin-top:18px;background:#0f3a33;border:2px solid #3ddc97;border-radius:22px;padding:18px;text-align:center}
+.won h2{margin:0;color:var(--green);font-size:26px;font-weight:900}.won p{margin:4px 0 0}
+.won .sq{font-size:22px;letter-spacing:3px;line-height:1.6}
+.won .st{color:var(--gold);font-weight:800}
+.next{text-align:center;color:var(--mute);font-size:15px;margin:16px 0 0}
+.shake{animation:shake .36s ease-out}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}75%{transform:translateX(6px)}90%{transform:translateX(-3px)}}
+.rise{animation:rise .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:350px){.pc{gap:12px;padding:10px 12px}.pc .c{font-size:18px}.ws .btn{font-size:17px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.shake,.rise{animation:none}}
