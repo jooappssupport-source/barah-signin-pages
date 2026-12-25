@@ -3,8 +3,8 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root=document.documentElement;
   // 2.19.12: store-style posters in the gallery, phone-screen crops (s_) elsewhere.
-  const names={ar:{faces:'اختيار الشخصية',forehead:'لعبة على الجبهة',throw:'طماطماية على لاعب',modes:'طرق اللعب',album:'ألبوم السهرات',pack:'حزمة كلمات',home:'الرئيسية',cats:'التصنيفات',card:'كارت الدور',ask:'الأسئلة',vote:'التصويت',result:'النتيجة',night:'ألقاب آخر السهرة',online:'غرفة أونلاين',rewards:'المكافآت',week:'الترتيب الأسبوعي',trophy:'غرفة الجوائز'},
-               en:{faces:'Picking a character',forehead:'Forehead game',throw:'A tomato thrown at a player',modes:'Ways to play',album:'Album of nights',pack:'Word pack',home:'Home',cats:'Categories',card:'Your role card',ask:'Questions',vote:'The vote',result:'The result',night:'End-of-night titles',online:'Online room',rewards:'Rewards',week:'Weekly leaderboard',trophy:'Trophy room'}};
+  const names={ar:{water:'الجاسوس وقع في المية',dice:'رمي الزهر',book:'كتاب القواعد',faces:'اختيار الشخصية',forehead:'لعبة على الجبهة',throw:'طماطماية على لاعب',modes:'طرق اللعب',album:'ألبوم السهرات',pack:'حزمة كلمات',home:'الرئيسية',cats:'التصنيفات',card:'كارت الدور',ask:'الأسئلة',vote:'التصويت',result:'النتيجة',night:'ألقاب آخر السهرة',online:'غرفة أونلاين',rewards:'المكافآت',week:'الترتيب الأسبوعي',trophy:'غرفة الجوائز'},
+               en:{water:'The spy in the water',dice:'Throwing the dice',book:'The rules book',faces:'Picking a character',forehead:'Forehead game',throw:'A tomato thrown at a player',modes:'Ways to play',album:'Album of nights',pack:'Word pack',home:'Home',cats:'Categories',card:'Your role card',ask:'Questions',vote:'The vote',result:'The result',night:'End-of-night titles',online:'Online room',rewards:'Rewards',week:'Weekly leaderboard',trophy:'Trophy room'}};
   const shots=['home','card','ask','vote','result','cats','night'];
   const rail=document.getElementById('rail');
   rail.innerHTML=shots.map(s=>'<figure><div class="poster"><img data-p="'+s+'" loading="lazy" decoding="async"></div></figure>').join('');
