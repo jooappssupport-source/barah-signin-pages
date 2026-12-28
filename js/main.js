@@ -127,6 +127,10 @@
     new IntersectionObserver(([x])=>{pastHero=!x.isIntersecting&&x.boundingClientRect.top<0;upd()}).observe(hero);
     new IntersectionObserver(([x])=>{atDl=x.isIntersecting;upd()}).observe(dl)}
 
+  // Pressing the Android download opens the install steps under it, ready for when the phone asks.
+  const apk=document.getElementById("apk"),how=document.getElementById("howto");
+  if(apk&&how)apk.addEventListener("click",()=>{how.open=true});
+
   // Screenshot rail arrows.
   const step=d=>{const w=rail.firstElementChild.offsetWidth+18;rail.scrollBy({left:d*w*(root.dir==='rtl'?-1:1),behavior:'smooth'})};
   document.getElementById('prev').addEventListener('click',()=>step(-1));

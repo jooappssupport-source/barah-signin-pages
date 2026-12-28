@@ -203,6 +203,13 @@ html[dir=rtl] .arrow svg{transform:scaleX(-1)}
 details{margin-top:14px;background:#00000026;border-radius:14px;padding:10px 16px}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 .notch a{color:inherit;text-decoration:none;display:block;padding:10px 0;margin:-10px 0}
+.calm{margin:14px 0 0;font-size:16px;line-height:1.6;color:var(--ink)}
+.calm a{color:var(--gold)}
+.taps{display:grid;gap:10px;margin:12px 0 0}
+.tap{background:#f3f1fa;color:#1b1b2b;border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.5}
+.tap b{display:block;font-size:16px}.tap i{display:block;height:6px;border-radius:3px;background:#d3cfe4;margin-top:8px}.tap i+i{width:60%}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:14px}.tb>span{color:#56526e;padding:4px 6px}
+.tb strong{background:var(--gold);color:#1a1203;border-radius:12px;padding:4px 12px;outline:3px solid #c47f12;outline-offset:2px}
 .hash{overflow-wrap:anywhere;font-size:14px}
 details ol{color:var(--mute);margin:8px 0 4px;padding-inline-start:20px}
 
@@ -389,7 +396,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 @media(max-width:560px){.pzl{padding:16px 18px;gap:14px;margin-bottom:32px}.pzl em{display:none}}
 #starslab{display:block;margin-bottom:6px}
 /* Download cards: title, list, button and help share the same lines across the three cards */
-@media(min-width:961px){.dl{grid-template-rows:repeat(5,auto);row-gap:0}.dl .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start}#android{scroll-margin-top:24px}.dl .card>details{align-self:start}.dl .card>:is(.btn,.soon){justify-self:stretch;min-height:56px;justify-content:center}}
+@media(min-width:961px){.dl{grid-template-rows:repeat(4,auto);row-gap:0}.dl .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}#android{scroll-margin-top:24px}.dl .card>details{align-self:start}.dl .card>:is(.btn,.soon){justify-self:stretch;min-height:56px;justify-content:center}}
 .fh{display:flex;gap:12px;justify-content:space-between;min-height:21px;font-size:14px;font-weight:600;color:var(--mute);line-height:1.5}
 .fh .bad{color:#ff9dab}.fh .cnt{margin-inline-start:auto;font-variant-numeric:tabular-nums}
 .tform .btn:disabled{opacity:.7;cursor:default}
@@ -614,15 +621,21 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
         <li><span class="ar">مجانية ومن غير إعلانات</span><span class="en">Free, with no ads</span></li>
       </ul>
       <a class="btn gold" id="apk" data-count="dl_android" href="https://github.com/jooappssupport-source/barah-signin-pages/releases/download/v2.19.22/Barah_El_Le3ba_2.19.22.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="ar">حمّل لأندرويد (APK)</span><span class="en">Download for Android (APK)</span></a>
-      <details open>
-        <summary><span class="ar">أندرويد هيحذّرك، وده عادي</span><span class="en">Android will warn you. That's normal</span></summary>
+      <div class="after">
+      <p class="calm"><span class="ar">موبايلك هيحذّرك، وده بيحصل مع أي تطبيق من برّه Google Play. اتبع الخطوات دي:</span><span class="en">Your phone will show a warning. It does that for any app from outside Google Play. Follow these steps:</span></p>
+      <details id="howto">
+        <summary><span class="ar">إزاي أثبّتها؟</span><span class="en">How do I install it?</span></summary>
         <ol>
-          <li><span class="ar">كروم ممكن يقول إن الملف ممكن يكون ضار. اضغط «تنزيل على أي حال». بيقول كده على أي تطبيق مش من Google Play.</span><span class="en">Chrome may say the file might be harmful. Press "Download anyway". It says this about every app that isn't from Google Play.</span></li>
-          <li><span class="ar">افتح الملف. لو الموبايل طلب إذن، اسمح للمتصفح بالتثبيت من المصدر ده.</span><span class="en">Open the file. If your phone asks, allow your browser to install apps from this source.</span></li>
-          <li><span class="ar">Google Play Protect ممكن يقول إن التطبيق مش معروف أو مش آمن، عشان لسه مش على Google Play. اضغط «تفاصيل أكتر» وبعدين «التثبيت على أي حال».</span><span class="en">Google Play Protect may say the app is unknown or unsafe, because it isn't on Google Play yet. Press "More details", then "Install anyway".</span></li>
-          <li><span class="ar">الملف آمن: عليه توقيع Joo Apps، وتقدر تتأكد منه بالـ SHA-256 تحت.</span><span class="en">The file is safe: it's signed by Joo Apps, and you can check it with the SHA-256 below.</span></li>
+          <li><span class="ar">اضغط زرار التحميل. لو المتصفح قال «قد يكون هذا الملف ضارًا»، اضغط «التنزيل على أيّ حال».</span><span class="en">Press the download button. If the browser says "File might be harmful", press "Download anyway".</span></li>
+          <li><span class="ar">افتح الملف. لو الموبايل منعك، اضغط «الإعدادات»، واسمح للمتصفح، وارجع.</span><span class="en">Open the file. If your phone stops you, press "Settings", allow your browser, then go back.</span></li>
+          <li><span class="ar">لو Google Play Protect طلب يفحص التطبيق، اضغط «فحص التطبيق» واستنى شوية. لو قال إنه مايعرفش التطبيق، اضغط «مزيد من التفاصيل» وبعدين «التثبيت على أي حال».</span><span class="en">If Google Play Protect asks to scan the app, press "Scan app" and wait a moment. If it says it doesn't know the app, press "More details", then "Install anyway".</span></li>
           <li><span class="ar">اضغط «تثبيت» وافتح اللعبة.</span><span class="en">Press "Install", then open the game.</span></li>
         </ol>
+        <div class="taps">
+          <div class="tap" aria-hidden="true"><b><span class="ar">قد يكون هذا الملف ضارًا</span><span class="en">File might be harmful</span></b><i></i><i></i><span class="tb"><span><span class="ar">إلغاء</span><span class="en">Cancel</span></span><strong><span class="ar">التنزيل على أيّ حال</span><span class="en">Download anyway</span></strong></span></div>
+          <div class="tap" aria-hidden="true"><b><span class="ar">ننصح بفحص التطبيق</span><span class="en">App scan recommended</span></b><i></i><i></i><span class="tb"><span><span class="ar">عدم تثبيت التطبيق</span><span class="en">Don't install app</span></span><strong><span class="ar">فحص التطبيق</span><span class="en">Scan app</span></strong></span></div>
+        </div>
+        <p class="calm"><span class="ar">الشكل ممكن يختلف من موبايل للتاني. لو قالك إن التطبيق اتحظر عشان ضار، ماتكمّلش و<a href="mailto:support@joo-apps.com">ابعت لنا</a>. وحمّل اللعبة من الموقع ده بس.</span><span class="en">It may look different on your phone. If it says the app was blocked as harmful, stop and <a href="mailto:support@joo-apps.com">write to us</a>. Only download the game from this website.</span></p>
       </details>
       <details>
         <summary><span class="ar">التحديثات وباقة الداعمين</span><span class="en">Updates and the Supporter pack</span></summary>
@@ -632,6 +645,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
           <li><span class="ar">للتأكد من الملف، SHA-256: <bdi class="hash">436f5648083c071de4abcd9871debe15c114276e5626eb7d88a4c8ebb4b99422</bdi></span><span class="en">To check the file, SHA-256: <bdi class="hash">436f5648083c071de4abcd9871debe15c114276e5626eb7d88a4c8ebb4b99422</bdi></span></li>
         </ol>
       </details>
+      </div>
       <!-- /APK -->
     </div>
     <div class="card" id="web">
