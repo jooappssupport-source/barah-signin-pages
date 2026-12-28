@@ -52,3 +52,7 @@ html.on #head,html.on .open{display:none}
 .prz{display:flex;justify-content:center;margin-top:.8rem;font-size:1.25rem}.prz span{background:#1b1946;border-radius:.9rem;padding:.3rem 1rem;margin:0 .4rem}
 .lost{position:absolute;left:50%;top:5.6rem;transform:translateX(-50%);background:#3a1224;border:.15rem solid #ff5468;border-radius:1rem;padding:.4rem 1.4rem}
 @media(max-aspect-ratio:1/1){.duo>*{margin:0 .4rem}.duo .n,.duo .w{font-size:2rem}.av.xl{width:7rem;height:7rem;font-size:3.8rem}.pad{width:14rem;height:14rem}}   /* a phone held upright */
+html.on body.at-cafe{background:radial-gradient(circle at 50% 30%,#6b3a2a,#1f0f14 75%)}
+html.on body.at-beach{background:radial-gradient(circle at 50% 30%,#24608a,#0b1030 75%)}
+html.on body.at-roof{background:radial-gradient(circle at 50% 30%,#5b3a78,#140f2b 75%)}
+html.on body.at-desert{background:radial-gradient(circle at 50% 30%,#8a5a2c,#1d1024 75%)}

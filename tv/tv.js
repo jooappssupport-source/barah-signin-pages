@@ -104,6 +104,28 @@
     if (r.phase) { show(); } else if (fresh) { paint(); }
   }
 
+  // The questions of "Three emoji", the same list and order as online/EmojiAnswer.gd in the game.
+  var ASKS = [["أول حاجة بتيجي في بالك؟", "What comes to mind first?"],
+    ["بتحس بإيه لما تشوفه؟", "How do you feel when you see it?"],
+    ["بتلاقيه فين؟", "Where do you find it?"],
+    ["مين بيحبه أكتر؟", "Who loves it most?"],
+    ["إيه اللي بييجي معاه؟", "What goes with it?"],
+    ["إمتى بتفتكره؟", "When do you think of it?"],
+    ["شكله عامل إزاي؟", "What does it look like?"],
+    ["لو كان جو، يبقى عامل إزاي؟", "If it were weather, what would it be?"],
+    ["لو كان أكلة، يبقى طعمها إيه؟", "If it were a meal, how would it taste?"],
+    ["لو كان حيوان، يبقى عامل إزاي؟", "If it were an animal, what would it be like?"],
+    ["حصل إيه آخر مرة شفته؟", "What happened last time you saw it?"],
+    ["لو اختفى بكرة، الناس تعمل إيه؟", "If it vanished tomorrow, what would people do?"],
+    ["مين في العيلة يليق عليه؟", "Who in the family does it suit?"],
+    ["لو كان فيلم، يبقى نوعه إيه؟", "If it were a film, what kind?"],
+    ["لو كان أغنية، تبقى عاملة إزاي؟", "If it were a song, how would it feel?"],
+    ["غالي ولا رخيص؟", "Expensive or cheap?"],
+    ["بالليل ولا بالنهار؟", "Night or day?"],
+    ["بيعمل صوت إيه؟", "What does it sound like?"],
+    ["إيه أحلى حاجة فيه؟", "What's the best thing about it?"],
+    ["إيه أوحش حاجة فيه؟", "What's the worst thing about it?"]];
+
   // ---------------------------------------------------------------- the picture
   function face(p, big) {
     var a = el('div', 'av' + (big ? ' xl' : ''), p.emoji || String(p.name || '?').charAt(0).toUpperCase());
@@ -190,6 +212,10 @@
       if (state.style === 'written') {
         m.appendChild(el('div', 'side', undefined, el('h1', '', T('اكتبوا إجاباتكم', 'Write your answers')), clock()));
         var t = answers(); if (t) { m.appendChild(t); }
+      } else if (state.style === 'emoji') {   // 2.19.23: one question for everybody, answered with three emoji
+        var a = ASKS[(state.ask | 0) % ASKS.length];
+        m.appendChild(el('div', 'side', undefined, el('div', '', undefined, el('h1', '', T(a[0], a[1])), el('p', '', T('جاوبوا بتلات إيموجي بس', 'Answer with three emoji only'))), clock()));
+        var e = answers(); if (e) { m.appendChild(e); }
       } else if (state.style === 'draw') {
         var pad = el('canvas', 'pad'); pad.id = 'pad'; pad.width = pad.height = 900;
         m.appendChild(el('div', 'duo', undefined, el('div', '', undefined, person(state.asker), el('div', 'w', T('بيرسم', 'is drawing'))), pad, clock()));
@@ -244,6 +270,7 @@
     if (s.phase === 'vote') { return p.done ? [T('صوّت', 'Voted'), 'ok'] : [T('بيفكر', 'Thinking'), '']; }
     if (s.phase === 'questions') {
       if (s.style === 'written') { return p.done ? [T('جاوب', 'Answered'), 'ok'] : [T('بيكتب', 'Writing'), '']; }
+      if (s.style === 'emoji') { return p.done ? [T('جاوب', 'Answered'), 'ok'] : [T('بيختار', 'Picking'), '']; }
       if (p.user_id === s.asker) { return s.style === 'draw' ? [T('بيرسم', 'Drawing'), 'hi'] : [T('بيسأل', 'Asking'), 'hi']; }
       if (p.user_id === s.target) { return [T('بيجاوب', 'Answering'), 'hi']; }
       return s.style === 'draw' ? [T('بيتفرج', 'Watching'), ''] : [T('بيسمع', 'Listening'), ''];
@@ -252,7 +279,9 @@
   }
   function show() {
     if (!key || !state) { return; }
-    document.documentElement.classList.add('on'); $('tv').hidden = false;
+    document.documentElement.classList.add('on');
+    document.body.className = /^(cafe|beach|roof|desert)$/.test(state.place || '') ? 'at-' + state.place : '';   // 2.19.23: where the host sat everybody
+    $('tv').hidden = false;
     stay();
     var s = state, asking = s.phase === 'questions', playing = s.phase !== 'lobby' && s.phase !== 'results', part = '';
     if (asking) {
