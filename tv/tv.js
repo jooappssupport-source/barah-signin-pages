@@ -127,8 +127,10 @@
     ["إيه أوحش حاجة فيه؟", "What's the worst thing about it?"]];
 
   // ---------------------------------------------------------------- the picture
+  // 2.19.24: four people are saved as a thing with one more invisible sign (Peeps.gd in the game); here they are people
+  var PEOPLE = { '⭐\uFE0F': '🧕', '👑\uFE0F': '👵', '⚽\uFE0F': '👨', '🏆\uFE0F': '👴' };
   function face(p, big) {
-    var a = el('div', 'av' + (big ? ' xl' : ''), p.emoji || String(p.name || '?').charAt(0).toUpperCase());
+    var a = el('div', 'av' + (big ? ' xl' : ''), PEOPLE[p.emoji] || p.emoji || String(p.name || '?').charAt(0).toUpperCase());
     a.style.backgroundColor = COLOURS[Math.max(0, Math.min(COLOURS.length - 1, p.colour | 0))];
     return a;
   }

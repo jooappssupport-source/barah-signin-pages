@@ -4,7 +4,7 @@
   var shelf = document.getElementById('shelf'), out = document.getElementById('shout'), ctl = document.getElementById('shctl');
   if (!shelf || matchMedia('(prefers-reduced-motion:reduce)').matches) { return; }
   var items = [].slice.call(shelf.querySelectorAll('.bk')), n = items.length;
-  var pos = 0, goal = 0, frame = 0, shown = -1, width = 220, start = null;
+  var pos = 0, goal = 0, frame = 0, last = 0, shown = -1, width = 220, start = null;
   var sign = function () { return document.documentElement.dir === 'rtl' ? -1 : 1; };
   var near = function (x) { return ((Math.round(x) % n) + n) % n; };
 
@@ -27,10 +27,12 @@
     items.forEach(function (el, k) { el.tabIndex = k === i ? 0 : -1; if (k === i) { el.setAttribute('aria-current', 'true'); } else { el.removeAttribute('aria-current'); } });
     out.innerHTML = items[i].querySelector('.bw').innerHTML;   // our own words, written in this page
   }
-  function tick() {
+  // By the clock, not by the frame: the same speed on a 60, a 120 and a struggling 20 frames a second.
+  function tick(now) {
+    var ms = last ? Math.min(100, now - last) : 16; last = now;
     var gap = goal - pos;
-    if (Math.abs(gap) < 0.002) { pos = goal; frame = 0; draw(); return; }
-    pos += gap * 0.16; draw(); frame = requestAnimationFrame(tick);
+    if (Math.abs(gap) < 0.002) { pos = goal; frame = 0; last = 0; draw(); return; }
+    pos += gap * (1 - Math.exp(-ms / 96)); draw(); frame = requestAnimationFrame(tick);
   }
   function go(to, focus) {
     goal = Math.round(to); tell();
@@ -63,7 +65,7 @@
     var dx = e.clientX - start.x;
     if (!start.moved) {
       if (Math.abs(dx) < 7) { return; }
-      start.moved = true; shelf.setPointerCapture(start.id); shelf.classList.add('drag'); cancelAnimationFrame(frame); frame = 0;
+      start.moved = true; shelf.setPointerCapture(start.id); shelf.classList.add('drag'); cancelAnimationFrame(frame); frame = 0; last = 0;
     }
     var ms = Math.max(1, e.timeStamp - start.at); start.speed = (e.clientX - start.last) / ms; start.last = e.clientX; start.at = e.timeStamp;
     pos = start.pos - dx * sign() / (width * 0.76); goal = pos; draw(); tell();
