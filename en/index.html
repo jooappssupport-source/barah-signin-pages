@@ -202,6 +202,8 @@ html[dir=rtl] .arrow svg{transform:scaleX(-1)}
 .soon svg{width:20px;height:20px;color:var(--gold)}
 details{margin-top:14px;background:#00000026;border-radius:14px;padding:10px 16px}
 summary{cursor:pointer;font-weight:700;min-height:32px}
+.notch a{color:inherit;text-decoration:none;display:block;padding:10px 0;margin:-10px 0}
+.hash{overflow-wrap:anywhere;font-size:14px}
 details ol{color:var(--mute);margin:8px 0 4px;padding-inline-start:20px}
 
 .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
@@ -387,7 +389,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 @media(max-width:560px){.pzl{padding:16px 18px;gap:14px;margin-bottom:32px}.pzl em{display:none}}
 #starslab{display:block;margin-bottom:6px}
 /* Download cards: title, list, button and help share the same lines across the three cards */
-@media(min-width:961px){.dl{grid-template-rows:repeat(4,auto);row-gap:0}.dl .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}.dl .card>:is(.btn,.soon){justify-self:stretch;min-height:56px;justify-content:center}}
+@media(min-width:961px){.dl{grid-template-rows:repeat(5,auto);row-gap:0}.dl .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start}#android{scroll-margin-top:24px}.dl .card>details{align-self:start}.dl .card>:is(.btn,.soon){justify-self:stretch;min-height:56px;justify-content:center}}
 .fh{display:flex;gap:12px;justify-content:space-between;min-height:21px;font-size:14px;font-weight:600;color:var(--mute);line-height:1.5}
 .fh .bad{color:#ff9dab}.fh .cnt{margin-inline-start:auto;font-variant-numeric:tabular-nums}
 .tform .btn:disabled{opacity:.7;cursor:default}
@@ -412,7 +414,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 
 <main id="main">
 <div class="hero" id="top"><div class="stage">
-  <p class="notch nt"><span class="ar">قريباً على أندرويد وويندوز<span class="more"> · جرّبها دلوقتي في المتصفح</span></span><span class="en">Coming to Android and Windows<span class="more"> · try it now in your browser</span></span></p>
+  <p class="notch nt"><a href="#android"><span class="ar">نزلت على أندرويد<span class="more"> · أو جرّبها دلوقتي في المتصفح</span></span><span class="en">Out now for Android<span class="more"> · or try it in your browser</span></span></a></p>
   <div class="pitch">
     <h1 class="words"><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></h1>
     <p class="tag words"><span class="ar">مين هيكشف الجاسوس؟</span><span class="en">Who will catch the spy?</span></p>
@@ -559,6 +561,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
     <details><summary><span class="ar">ينفع نلعب من موبايلات مختلفة؟</span><span class="en">Can we play on different phones?</span></summary><p><span class="ar">أيوه، من غرف الأونلاين: المضيف يعمل غرفة وأصحابه يدخلوا بكود أو لينك. الأونلاين لسن ١٥ وأكبر.</span><span class="en">Yes, with online rooms: the host makes a room and friends join with a code or link. Online is for ages 15+.</span></p></details>
     <details><summary><span class="ar">ينفع ألعب من غير ما أحمّل حاجة؟</span><span class="en">Can I play without downloading?</span></summary><p><span class="ar">أيوه، <a href="../play/">العب في المتصفح</a> على الموبايل أو الكمبيوتر.</span><span class="en">Yes, <a href="../play/">play in your browser</a> on a phone or computer.</span></p></details>
     <details><summary><span class="ar">اللعبة مجانية؟</span><span class="en">Is it free?</span></summary><p><span class="ar">أيوه. فيه «باقة الداعمين» اختيارية على Google Play بس: دفعة واحدة، من غير اشتراك ولا تجديد تلقائي.</span><span class="en">Yes. There's an optional Supporter pack on Google Play only: one payment, no subscription, nothing renews.</span></p></details>
+    <details><summary><span class="ar">موجودة على آيفون؟</span><span class="en">Is it on iPhone?</span></summary><p><span class="ar">لسه مفيش تطبيق آيفون، بس تقدر <a href="../play/">تلعبها في المتصفح</a>.</span><span class="en">There's no iPhone app yet, but you can <a href="../play/">play it in your browser</a>.</span></p></details>
     <details><summary><span class="ar">محتاجين إنترنت؟</span><span class="en">Do we need internet?</span></summary><p><span class="ar">لأ. اللعب على موبايل واحد شغال من غير إنترنت ومن غير حساب. غرف الأونلاين اختيارية ولسن ١٥ وأكبر.</span><span class="en">No. Playing on one phone works offline with no account. Online rooms are optional and for ages 15 and up.</span></p></details>
     <details><summary><span class="ar">مناسبة للأطفال؟</span><span class="en">Is it OK for kids?</span></summary><p><span class="ar">اللعب على موبايل واحد مناسب لكل الأعمار. الأونلاين بس هو اللي لسن ١٥ وأكبر، وأقل من ١٨ سنة كلام الغرب مقفول في الأول. وفيه «أمان الأونلاين» وقفل للأهل.</span><span class="en">Playing on one phone suits all ages. Only online play is for 15 and up, and under 18, chat and voice from strangers start off. There is also Online safety with a parents' lock.</span></p></details>
     <details><summary><span class="ar">كام لاعب نحتاج؟</span><span class="en">How many players do we need?</span></summary><p><span class="ar">من ٣ لـ ١٢ لاعب، وتقدروا تلعبوا بجاسوس واحد أو جاسوسين.</span><span class="en">3 to 12 players, with one spy or two.</span></p></details>
@@ -599,9 +602,46 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 <section id="download"><div class="wrap">
   <div class="head">
     <h2><span class="ar">حمّل اللعبة</span><span class="en">Get the game</span></h2>
-    <p class="sub"><span class="ar">لسه بنجهّز النسخ للتحميل. الزرار هيشتغل أول ما تنزل.</span><span class="en">We're getting the downloads ready. The buttons will work as soon as they're out.</span></p>
+    <p class="sub"><span class="ar">حمّلها على أندرويد، أو العب في المتصفح على أي جهاز.</span><span class="en">Download it for Android, or play in your browser on any device.</span></p>
   </div>
   <div class="dl">
+    <div class="card" id="android">
+      <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5M7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2m10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg><span class="ar">أندرويد</span><span class="en">Android</span></h3>
+      <!-- APK: written by set_apk.py from the file itself; don't edit by hand -->
+      <ul>
+        <li><span class="ar">أندرويد ٧ أو أحدث</span><span class="en">Android 7 or newer</span></li>
+        <li><span class="ar">الإصدار <bdi>2.19.22</bdi>، حوالي ٥٩ ميجا</span><span class="en">Version 2.19.22, about 59 MB</span></li>
+        <li><span class="ar">مجانية ومن غير إعلانات</span><span class="en">Free, with no ads</span></li>
+      </ul>
+      <a class="btn gold" id="apk" data-count="dl_android" href="https://github.com/jooappssupport-source/barah-signin-pages/releases/download/v2.19.22/Barah_El_Le3ba_2.19.22.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="ar">حمّل لأندرويد (APK)</span><span class="en">Download for Android (APK)</span></a>
+      <details>
+        <summary><span class="ar">إزاي أثبّتها؟</span><span class="en">How do I install it?</span></summary>
+        <ol>
+          <li><span class="ar">اضغط زرار التحميل من موبايلك واستنى الملف ينزل.</span><span class="en">Press the download button on your phone and wait for the file.</span></li>
+          <li><span class="ar">افتح الملف. لو الموبايل طلب إذن، اسمح للمتصفح بالتثبيت من المصدر ده.</span><span class="en">Open the file. If your phone asks, allow your browser to install apps from this source.</span></li>
+          <li><span class="ar">ممكن تظهر رسالة من Google Play Protect إن التطبيق مش معروف، عشان لسه مش على Google Play.</span><span class="en">Google Play Protect may say it doesn't know the app, because it isn't on Google Play yet.</span></li>
+          <li><span class="ar">اضغط «تثبيت» وافتح اللعبة.</span><span class="en">Press "Install", then open the game.</span></li>
+        </ol>
+      </details>
+      <details>
+        <summary><span class="ar">التحديثات وباقة الداعمين</span><span class="en">Updates and the Supporter pack</span></summary>
+        <ol>
+          <li><span class="ar">النسخة دي مش بتتحدّث لوحدها. حمّل الجديدة من هنا وثبّتها فوق القديمة، وتقدمك هيفضل.</span><span class="en">This version doesn't update by itself. Download the new one here and install it over the old one. You keep your progress.</span></li>
+          <li><span class="ar">باقة الداعمين هتبقى متاحة لما اللعبة تنزل على Google Play.</span><span class="en">The Supporter pack will be available when the game is on Google Play.</span></li>
+          <li><span class="ar">للتأكد من الملف، SHA-256: <bdi class="hash">436f5648083c071de4abcd9871debe15c114276e5626eb7d88a4c8ebb4b99422</bdi></span><span class="en">To check the file, SHA-256: <bdi class="hash">436f5648083c071de4abcd9871debe15c114276e5626eb7d88a4c8ebb4b99422</bdi></span></li>
+        </ol>
+      </details>
+      <!-- /APK -->
+    </div>
+    <div class="card" id="web">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3"/></svg><span class="ar">جرّبها في المتصفح</span><span class="en">Try it in your browser</span></h3>
+      <ul>
+        <li><span class="ar">من غير تحميل، على الموبايل أو الكمبيوتر</span><span class="en">No download, on phone or computer</span></li>
+        <li><span class="ar">على موبايل واحد أو أونلاين مع أصحابك</span><span class="en">On one phone, or online with friends</span></li>
+        <li><span class="ar">تقدمك بيتحفظ في المتصفح ده بس</span><span class="en">Progress is saved in this browser only</span></li>
+      </ul>
+      <a class="btn gold" href="../play/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7 8 5-8 5z"/></svg><span class="ar">العب دلوقتي</span><span class="en">Play now</span></a>
+    </div>
     <div class="card">
       <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.5 1.2L21 21v-8.4h-9.5zm0-15.4v7.2H21V3z"/></svg><span class="ar">ويندوز</span><span class="en">Windows</span></h3>
       <ul>
@@ -613,31 +653,12 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
            <a class="btn gold" data-count="dl_windows" href="ZIP_URL">Download for Windows</a> -->
       <div class="soon" id="win" data-count="dl_windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="ar">لسه مانزلتش · قريباً</span><span class="en">Not out yet · coming soon</span></div>
       <details>
-        <summary><span class="ar">ظهرت رسالة «Windows protected your PC»؟</span><span class="en">Seeing "Windows protected your PC"?</span></summary>
+        <summary><span class="ar">ظهرت رسالة «<bdi>Windows protected your PC</bdi>»؟</span><span class="en">Seeing "Windows protected your PC"?</span></summary>
         <ol>
           <li><span class="ar">دي رسالة عادية لأي برنامج جديد لسه مش موقّع.</span><span class="en">This is normal for a new app that isn't code-signed yet.</span></li>
           <li><span class="ar">اضغط «More info» وبعدين «Run anyway».</span><span class="en">Click "More info", then "Run anyway".</span></li>
         </ol>
       </details>
-    </div>
-    <div class="card" id="android">
-      <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5M7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2m10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg><span class="ar">أندرويد</span><span class="en">Android</span></h3>
-      <ul>
-        <li><span class="ar">أندرويد ٧ أو أحدث</span><span class="en">Android 7 or newer</span></li>
-        <li><span class="ar">باقة الداعمين الاختيارية: دفعة واحدة، من غير اشتراك</span><span class="en">Optional Supporter pack: one payment, no subscription</span></li>
-      </ul>
-      <!-- PLAY_LINK: replace this div with
-           <a class="btn gold" data-count="dl_android" href="https://play.google.com/store/apps/details?id=com.JooApps.Barah_El_Le3ba">Get it on Google Play</a> -->
-      <div class="soon" id="play" data-count="dl_android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="ar">قريباً على Google Play</span><span class="en">Coming soon to Google Play</span></div>
-    </div>
-    <div class="card" id="web">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3"/></svg><span class="ar">جرّبها في المتصفح</span><span class="en">Try it in your browser</span></h3>
-      <ul>
-        <li><span class="ar">من غير تحميل، على الموبايل أو الكمبيوتر</span><span class="en">No download, on phone or computer</span></li>
-        <li><span class="ar">على موبايل واحد أو أونلاين مع أصحابك</span><span class="en">On one phone, or online with friends</span></li>
-        <li><span class="ar">تقدمك بيتحفظ في المتصفح ده بس</span><span class="en">Progress is saved in this browser only</span></li>
-      </ul>
-      <a class="btn gold" href="../play/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7 8 5-8 5z"/></svg><span class="ar">العب دلوقتي</span><span class="en">Play now</span></a>
     </div>
   </div>
   <div class="share"><span class="ar">اللعبة بتبدأ من ٣ لاعبين.</span><span class="en">You need at least 3 players.</span>
