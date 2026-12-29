@@ -5,6 +5,9 @@
   // A word pack (2.19.19): ?pack=<size>.<code> opens in the app; without it, the pack page takes over.
   var pack = new URLSearchParams(location.search).get('pack') || '';
   if (/^[1-9][0-9]{0,5}\.[A-Za-z0-9_-]{8,40000}$/.test(pack)) { location.replace('pack/?app=no#' + pack); return; }
+  // A way to play (2.19.25): ?mode=<id> opens in the app; without it, the game opens in the browser with it.
+  var mode = new URLSearchParams(location.search).get('mode') || '';
+  if (/^[a-z]{3,16}$/.test(mode)) { location.replace('play/?mode=' + mode); return; }
   var STORE_URL = /Android/i.test(navigator.userAgent) ? './#android' : '';   // the Android download ('' hides the button)
   var $ = function (id) { return document.getElementById(id); };
   var tidy = function (s) { return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, '').slice(0, 8); };
