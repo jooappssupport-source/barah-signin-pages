@@ -1,0 +1,27 @@
+/* Play it on paper: choices on screen, cards only on the printed sheets. */
+main.pr{max-width:1000px;display:grid;gap:8px 52px;align-content:start}
+.pr .top{grid-column:1/-1}.pr .top p{margin:0}
+.pr select{font:inherit;font-size:19px;font-weight:700;width:100%;min-height:58px;padding:8px 16px;border-radius:16px;border:1.5px solid var(--line);background:#0e1024;color:var(--ink)}
+.sel{position:relative}.sel::after{content:"";position:absolute;inset-inline-end:22px;top:22px;width:10px;height:10px;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(45deg);pointer-events:none}.pr .sel select{appearance:none;padding-inline-end:48px}
+.num{display:flex;align-items:center;gap:14px}.num button{font:inherit;font-size:30px;line-height:1;font-weight:800;width:58px;height:58px;flex:none;cursor:pointer;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}.num button:hover{border-color:var(--gold)}.num button:disabled{opacity:.4;cursor:default}
+.num output{flex:1;text-align:center;font-size:26px;font-weight:900;color:var(--gold)}
+.lab{font-weight:700;margin:18px 0 6px}
+.tick{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer}.tick input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--gold)}
+.pr .btns{margin-top:14px}.pr #said{min-height:1.75em;margin:10px 0 0;font-size:15px;color:var(--mute)}
+.tips{background:#28245e;border-radius:26px;padding:22px 24px;margin-top:26px;align-self:start}.tips h2{margin:0 0 8px;color:var(--gold)}.tips h2:not(:first-child){margin-top:20px}.tips ol{margin:0}.tips li{margin-bottom:8px}html[lang=ar] .tips ol{list-style-type:arabic-indic}
+.look{display:flex;justify-content:center;gap:14px;margin:0 0 20px}.look div{width:104px;height:112px;border-radius:12px;overflow:hidden;background:#fff;color:#17143b;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;text-align:center;line-height:1.3;box-shadow:0 0 0 2px #5a4fae;transform:rotate(-4deg)}.look div:last-child{transform:rotate(4deg);color:#c22338}.look img{width:100%;height:100%;object-fit:cover}
+@media(min-width:860px){main.pr{grid-template-columns:1fr 1fr}}
+#sheets{display:none}
+@page{margin:9mm}
+@media print{
+  body.go{display:block;min-height:0;background:#fff}
+  body.go>*:not(main),body.go main>*:not(#sheets){display:none!important}
+  body.go main.pr{display:block;max-width:none;margin:0;padding:0}
+  body.go #sheets{display:block}
+  .sheet{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
+  .sheet>div{width:60mm;height:62mm;flex:none;overflow:hidden;box-sizing:border-box}
+  .back{padding:.5mm}.back img{width:100%;height:100%;object-fit:cover}
+  .face{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5mm;color:#000;line-height:1.35}
+  .face small{font-size:11pt;font-weight:700;color:#444}.face b{font-size:21pt;font-weight:900;overflow-wrap:anywhere}.face.long b{font-size:16pt}
+  .colour .spy b{color:#c22338}
+}

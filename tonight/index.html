@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://kchtszoleftzuchiqazw.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>نلعب إيه الليلة؟ · What should we play tonight?</title>
+<meta name="description" content="٣ أسئلة، ونقولكم أنسب طريقة لعب في برّه اللعبة. 3 questions, and we pick the way to play that fits you.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="برّه اللعبة">
+<meta property="og:title" content="نلعب إيه الليلة؟">
+<meta property="og:description" content="٣ أسئلة، ونقولكم أنسب طريقة لعب ليكم. 3 questions pick your game.">
+<meta property="og:image" content="https://barah.joo-apps.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://barah.joo-apps.com/tonight/">
+<link rel="canonical" href="https://barah.joo-apps.com/tonight/">
+<link rel="stylesheet" href="tonight.css">
+<link rel="icon" href="../img/icon192.png">
+<link rel="stylesheet" href="../fonts/cairo.css">
+<link rel="stylesheet" href="../pages.css">
+</head>
+<body data-ar-title="نلعب إيه الليلة؟ | برّه اللعبة" data-en-title="What should we play tonight? | Who's Out?">
+<a class="skip" href="#main"><span class="ar">عدّي للمحتوى</span><span class="en">Skip to content</span></a>
+<header><div class="in">
+  <a class="brand" href="../"><img src="../img/icon192.png" alt=""><span class="ar">برّه اللعبة</span><span class="en">Who's Out?</span></a>
+  <button class="lang" id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+</div><div class="prgs" aria-hidden="true"></div></header>
+<main id="main" class="tn">
+<div class="top"><h1><span class="ar">نلعب إيه الليلة؟</span><span class="en">What should we play tonight?</span></h1>
+<p><span class="ar">٣ أسئلة، ونقولكم أنسب طريقة لعب ليكم.</span><span class="en">3 questions, and we pick the way to play that fits you.</span></p></div>
+<form id="q"><fieldset><legend><span class="ar">كام واحد قاعد؟</span><span class="en">How many are you?</span></legend><div class="opts"><label><input type="radio" name="n" value="3"><span class="o"><span class="ar">٣ أو ٤</span><span class="en">3 or 4</span></span></label><label><input type="radio" name="n" value="5"><span class="o"><span class="ar">٥ لـ ٧</span><span class="en">5 to 7</span></span></label><label><input type="radio" name="n" value="8"><span class="o"><span class="ar">٨ وأكتر</span><span class="en">8 or more</span></span></label></div></fieldset>
+<fieldset><legend><span class="ar">مين معاكم؟</span><span class="en">Who is with you?</span></legend><div class="opts"><label><input type="radio" name="who" value="friends"><span class="o"><span class="ar">أصحاب</span><span class="en">Friends</span></span></label><label><input type="radio" name="who" value="family"><span class="o"><span class="ar">العيلة</span><span class="en">Family</span></span></label><label><input type="radio" name="who" value="kids"><span class="o"><span class="ar">عيال صغيرة</span><span class="en">Young kids</span></span></label></div></fieldset>
+<fieldset><legend><span class="ar">عايزينها إزاي؟</span><span class="en">What are you in the mood for?</span></legend><div class="opts"><label><input type="radio" name="how" value="laugh"><span class="o"><span class="ar">تضحّك</span><span class="en">Laughs</span></span></label><label><input type="radio" name="how" value="quick"><span class="o"><span class="ar">سريعة</span><span class="en">Something quick</span></span></label><label><input type="radio" name="how" value="think"><span class="o"><span class="ar">تشغّل المخ</span><span class="en">A brain teaser</span></span></label></div></fieldset></form>
+<div class="ans" id="ans" role="status">
+<div id="wait"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div><p class="wait" id="left"></p></div>
+<div id="got" hidden><p><span class="ar">لعبتكم الليلة</span><span class="en">Your game tonight</span></p><img id="pic" alt="" width="132" height="132" src="pics/classic.svg"><h2 id="t"></h2><p id="d"></p><p id="n"></p>
+<div class="btns"><a class="btn gold" id="app" href="../play/" hidden><span class="ar">افتحها في اللعبة</span><span class="en">Open it in the game</span></a>
+<a class="btn" id="web" href="../play/"><span class="ar">العبها من المتصفح</span><span class="en">Play it in the browser</span></a></div>
+<button class="txt" id="other" type="button"></button></div></div>
+<noscript>الصفحة محتاجة JavaScript. This page needs JavaScript.</noscript>
+</main>
+<footer><div>
+  <a href="../play/"><span class="ar">العب في المتصفح</span><span class="en">Play in your browser</span></a>
+  <a href="../puzzle/"><span class="ar">لغز النهارده</span><span class="en">Daily puzzle</span></a>
+  <a href="../tonight/"><span class="ar">نلعب إيه الليلة؟</span><span class="en">What to play tonight</span></a>
+  <a href="../print/"><span class="ar">العبها على ورق</span><span class="en">Play it on paper</span></a>
+  <a href="../tv/"><span class="ar">اللعبة على التلفزيون</span><span class="en">The game on your TV</span></a>
+  <a href="../privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a>
+  <a href="../terms.html"><span class="ar">الشروط</span><span class="en">Terms</span></a>
+  <a href="../licenses.html"><span class="ar">التراخيص</span><span class="en">Licenses</span></a>
+  <a href="../delete-account.html"><span class="ar">حذف الحساب</span><span class="en">Delete account</span></a>
+  <a href="mailto:support@joo-apps.com"><span class="ar">تواصل معانا</span><span class="en">Contact us</span></a>
+  <span class="c">© 2026 Joo Apps</span>
+</div></footer>
+<script src="../js/pages.js"></script>
+<script src="../tonight/modes.js" defer></script>
+<script src="../tonight/tonight.js" defer></script>
+<script src="../count.js" defer></script>
+</body>
+</html>

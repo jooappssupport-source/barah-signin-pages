@@ -11,6 +11,7 @@
     return b;
   };
   function cover(b) { var roll = B.dice(20261224); return b.map(function (x) { return x ^ Math.floor(roll() * 256); }); }   // hidden from a quick look, not a secret
+  B.open = function (code) { return cover(B.bytes(code)); };
   function sum(b) { var s = 7; b.forEach(function (x) { s = (s * 31 + x) & 255; }); return s; }
 
   // --- one line of text as people type it

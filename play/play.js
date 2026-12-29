@@ -14,6 +14,9 @@
   // 2.19.19: a word pack from a link (?pack=<size>.<code>) goes to the game the same way.
   var w = new URLSearchParams(location.search).get('pack') || '';
   if (/^[1-9][0-9]{0,5}\.[A-Za-z0-9_-]{8,40000}$/.test(w)) { room += '&pack=' + w; }
+  // 2.19.25: a way to play from a link (?mode=<id>) goes to the game the same way.
+  var m = new URLSearchParams(location.search).get('mode') || '';
+  if (/^[a-z]{3,16}$/.test(m)) { room += '&mode=' + m; }
   var frame = document.getElementById('game');
   function apply(l) {
     document.documentElement.lang = l;
