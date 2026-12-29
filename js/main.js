@@ -23,7 +23,8 @@
     for(const w of parts){if(/^\s+$/.test(w)){h.append(w);continue}const s=document.createElement('span');s.className='w';s.style.setProperty('--d',d++);s.textContent=w;h.append(s)}
   }
 
-  const set=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';const mb=document.getElementById('menu');mb.setAttribute('aria-label',l==='ar'?'القائمة':'Menu');document.getElementById('totop').setAttribute('aria-label',l==='ar'?'ارجع لأول الصفحة':'Back to top');document.title=l==='ar'?'برّه اللعبة | لعبة الجاسوس الجماعية':"Who's Out? | The spy party game";paint();cap();try{localStorage.setItem('bel-lang',l)}catch(e){}};
+  const set=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';const mb=document.getElementById('menu');mb.setAttribute('aria-label',l==='ar'?'القائمة':'Menu');document.getElementById('totop').setAttribute('aria-label',l==='ar'?'ارجع لأول الصفحة':'Back to top');document.title=l==='ar'?'برّه اللعبة | لعبة الجاسوس الجماعية':"Who's Out? | The spy party game";paint();cap();try{localStorage.setItem('bel-lang',l)}catch(e){}
+    document.dispatchEvent(new Event('bel-lang'))};   // the puzzle on this page follows the language
   // 2.18.0: the middle phone plays a real recording of the game in the page language.
   // 2.19.12: the gameplay clip lives in a dialog and only downloads when someone opens it (lighter page).
   const vid=document.getElementById('tour'),vd=document.getElementById('vd');
@@ -123,7 +124,9 @@
 
   // Phone dock button: shows after the hero, hides at the download section.
   const dock=document.getElementById('dock'),hero=document.querySelector('.hero'),dl=document.getElementById('download');
-  if(io){let pastHero=false,atDl=false;const upd=()=>dock.classList.toggle('show',pastHero&&!atDl);
+  if(io){let pastHero=false,atDl=false,atPz=false;const upd=()=>dock.classList.toggle('show',pastHero&&!atDl&&!atPz);
+    const pz=document.getElementById('puzzle');   // the button never covers the puzzle's own buttons
+    if(pz)new IntersectionObserver(([x])=>{atPz=x.isIntersecting;upd()}).observe(pz);
     new IntersectionObserver(([x])=>{pastHero=!x.isIntersecting&&x.boundingClientRect.top<0;upd()}).observe(hero);
     new IntersectionObserver(([x])=>{atDl=x.isIntersecting;upd()}).observe(dl)}
 

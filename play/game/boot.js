@@ -1,5 +1,5 @@
 // The loading screen and the start of the game. Sizes and version come from build.js, which make_play writes.
-// publish_web.ps1 looks for this number and may rewrite it; nothing reads it: "index.pck":5212996
+// publish_web.ps1 looks for this number and may rewrite it; nothing reads it: "index.pck":5225016
 (function () {
   'use strict';
   const B = window.BUILD, L = window.GameLoader, $ = (id) => document.getElementById(id);
@@ -7,6 +7,7 @@
   const num = (n) => (en ? n : String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫'));
   const mb = (n) => num((n / 1048576).toFixed(1));
   let done = false, starting = 0;
+  const steps = document.querySelectorAll('#how li');   // the rules on the loading page
   $('name').textContent = t('برّه اللعبة', "Who's Out?");
   $('ver').textContent = t('نسخة ', 'Version ') + B.version;
   $('again').textContent = t('حاول تاني', 'Try again');
@@ -30,6 +31,7 @@
     $('fill').style.transform = 'scaleX(' + p + ')';
     $('bar').setAttribute('aria-valuenow', String(Math.round(p * 100)));
     $('count').textContent = p < 1 ? t(mb(L.got) + ' من ' + mb(L.total) + ' ميجا', mb(L.got) + ' of ' + mb(L.total) + ' MB') : '';
+    steps.forEach((s, i) => s.classList.toggle('on', p >= i / steps.length));
     const w = WORDS[L.state];
     document.body.classList.toggle('bad', L.state === 'stuck' || L.state === 'failed' || L.state === 'old' || L.state === 'gl');
     if (w) { line(t(w[0], w[1])); }

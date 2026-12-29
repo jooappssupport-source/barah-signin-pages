@@ -1,10 +1,12 @@
 // The daily puzzle: three friends describe one word, the spy describes another. Find the spy, then the word.
 // A new one every day at midnight in Cairo. The result stays in this browser only (bel-puzzle).
+// Used by puzzle/ and, from 2.19.28, by the home page, where every id starts with pz-. Both share one saved result.
 (function () {
   'use strict';
   var FIRST = Date.UTC(2026, 11, 25), DAY = 864e5, KEY = 'bel-puzzle', URL_ = 'https://barah.joo-apps.com/puzzle/';
-  var $ = function (id) { return document.getElementById(id); };
-  var t = function (ar, en) { return window.belText(ar, en); };
+  var HOME = !!document.getElementById('pz-game'), PRE = HOME ? 'pz-' : '';
+  var $ = function (id) { return document.getElementById(PRE + id); };
+  var t = function (ar, en) { return document.documentElement.lang === 'en' ? en : ar; };
   var num = function (n) { return t(String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }), String(n)); };
   var PEOPLE = [['منى', 'Mona', 1], ['كريم', 'Karim', 0], ['سارة', 'Sara', 1], ['عمر', 'Omar', 0], ['ليلى', 'Laila', 1], ['يوسف', 'Youssef', 0], ['هنا', 'Hana', 1], ['علي', 'Ali', 0]];
 
@@ -22,20 +24,25 @@
     return JSON.parse(new TextDecoder().decode(b));
   }
 
-  var today = Math.max(1, Math.round((cairo().ms - FIRST) / DAY) + 1);
-  var asked = +(new URLSearchParams(location.search).get('d') || today);
-  var day = asked >= 1 && asked < today && asked % 1 === 0 ? asked : today, old = day !== today;
-  var P = read((day - 1) % window.PUZZLES.length), roll = dice(day * 104729);
-  var people = mix(PEOPLE.slice(), roll).slice(0, 4), spy = Math.floor(roll() * 4);
-  var clues = mix(P.c.slice(), roll); clues.splice(spy, 0, P.s);
-  var words = mix([[P.w, 1], [P.t, 0], [P.x, 0], [P.y, 0]], roll);
+  var today, day, old, P, people, spy, clues, words, right, save = {}, A, B;   // A and B: what was tapped, in order
+  function start() {   // today's puzzle, or the one in ?d= on the puzzle page
+    today = Math.max(1, Math.round((cairo().ms - FIRST) / DAY) + 1);
+    var asked = HOME ? today : +(new URLSearchParams(location.search).get('d') || today);
+    day = asked >= 1 && asked < today && asked % 1 === 0 ? asked : today; old = day !== today;
+    P = read((day - 1) % window.PUZZLES.length);
+    var roll = dice(day * 104729);
+    people = mix(PEOPLE.slice(), roll).slice(0, 4); spy = Math.floor(roll() * 4);
+    clues = mix(P.c.slice(), roll); clues.splice(spy, 0, P.s);
+    words = mix([[P.w, 1], [P.t, 0], [P.x, 0], [P.y, 0]], roll);
+    right = words.findIndex(function (w) { return w[1]; });
+    try { save = JSON.parse(localStorage.getItem(KEY)) || save; } catch (e) {}
+    var now = !old && save.day === day && Array.isArray(save.a) && Array.isArray(save.b) ? save : { a: [], b: [] };
+    A = now.a; B = now.b;
+    say = foundSpy() && !done() ? ['والكلمة كانت إيه؟', 'So what was the word?', false] : ['', '', false];
+  }
   var L = function (pair) { return t(pair[0], pair[1]); };
-
-  var save = {}; try { save = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  var now = !old && save.day === day && Array.isArray(save.a) && Array.isArray(save.b) ? save : { a: [], b: [] };
-  var A = now.a, B = now.b;   // what was tapped, in order
   var foundSpy = function () { return A.indexOf(spy) >= 0; };
-  var right = words.findIndex(function (w) { return w[1]; }), done = function () { return B.indexOf(right) >= 0; };
+  var done = function () { return B.indexOf(right) >= 0; };
   function keep() {
     if (old) { return; }
     var s = { day: day, a: A, b: B, streak: save.streak || 0, last: save.last || 0 };
@@ -72,8 +79,7 @@
       var k = !old && save.last === day ? save.streak : 0; $('st').hidden = k < 2;
       $('st').textContent = t(k === 2 ? 'يومين ورا بعض!' : k <= 10 ? num(k) + ' أيام ورا بعض!' : num(k) + ' يوم ورا بعض!', k + ' days in a row!');
     }
-    $('yes').hidden = day <= 1; $('yes').href = '?d=' + (day - 1);
-    $('back').hidden = !old;
+    if (!HOME) { $('yes').hidden = day <= 1; $('yes').href = '?d=' + (day - 1); $('back').hidden = !old; }
     time();
   }
   function row(a, ok) { return a.map(function (x) { return x === ok ? '🟩' : '🟥'; }).join(''); }
@@ -101,7 +107,7 @@
     say = i === right ? ['', '', false] : ['لأ، مش «' + words[i][0][0] + '». اقرا الكلام تاني.', 'Not "' + words[i][0][1] + '". Read the clues again.', true];
     keep(); paint();
     if (i === right) { $('won').classList.add('rise'); $('won').focus({ preventScroll: true }); $('after').scrollIntoView({ block: 'nearest' }); }
-    else { shake('#ws [data-i="' + i + '"]'); var n = document.querySelector('#ws .btn:not(:disabled)'); if (n) { n.focus({ preventScroll: true }); } }
+    else { shake('#' + PRE + 'ws [data-i="' + i + '"]'); var n = document.querySelector('#' + PRE + 'ws .btn:not(:disabled)'); if (n) { n.focus({ preventScroll: true }); } }
   });
   $('share').addEventListener('click', function () {
     var b = this, link = URL_ + (old ? '?d=' + day : '');
@@ -114,10 +120,10 @@
     else { copy(); }
   });
   document.addEventListener('bel-lang', function () { $('share').textContent = t('شارك النتيجة', 'Share the result'); paint(); });
-  // left open overnight: show the new puzzle on return
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && !old && Math.round((cairo().ms - FIRST) / DAY) + 1 > today) { location.reload(); } else { time(); } });
+  // left open overnight: show the new puzzle on return, in place, so nothing typed elsewhere on the page is lost
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !old && Math.round((cairo().ms - FIRST) / DAY) + 1 > today) { start(); paint(); } else { time(); } });
   setInterval(time, 60000);
-  if (foundSpy() && !done()) { say = ['والكلمة كانت إيه؟', 'So what was the word?', false]; }
+  start();
   $('share').textContent = t('شارك النتيجة', 'Share the result');
   $('game').hidden = false; paint();
 })();

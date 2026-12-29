@@ -24,6 +24,22 @@ html[dir=rtl] #fill{transform-origin:right}
 #again{font:inherit;font-weight:800;font-size:19px;cursor:pointer;min-height:54px;padding:8px 34px;border:0;border-radius:16px;background:#ffc24d;color:#1a1203;box-shadow:0 3px 0 #c47f12}
 #again:focus-visible{outline:3px solid #fff;outline-offset:3px}#again[hidden]{display:none}
 #ver{margin:0;color:#9aa4c7;font-size:14px;font-weight:600}
+/* 2.19.28: the rules, to read while the game downloads. Each step lights up as the download moves on. */
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+#status>*{flex:none}
+#how{width:min(360px,100%);text-align:start}
+#how h2{margin:0 0 6px;font-size:18px;line-height:1.5;font-weight:900;text-align:center}
+#how ol{list-style:none;margin:0;padding:0;counter-reset:s}
+#how li{counter-increment:s;display:flex;align-items:center;gap:12px;padding:7px 0;font-size:16px;line-height:1.5;color:#b4bad6;transition:color .3s}
+#how li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#28245e;color:#b4bad6;font-weight:900;transition:background .3s,color .3s}
+html[lang=ar] #how li::before{content:counter(s,arabic-indic)}
+#how li.on{color:#f6efe0}#how li.on::before{background:#ffc24d;color:#1a1203}
+.bad #how{display:none}
+@media(max-height:620px){#status{gap:8px;padding:14px 20px}#status img{width:72px;height:72px}#name{font-size:26px}#bar{margin-top:4px}#say{min-height:1.7em}#how li{padding:4px 0;font-size:15px}}
+@media(max-height:560px){#status img{display:none}#how li::before{width:28px;height:28px}}
+@media(max-height:470px){#status img,#how h2{display:none}}
+@media(max-height:400px){#how{display:none}}
+@media(prefers-reduced-motion:reduce){#how li,#how li::before,#fill{transition:none}}
 </style>
 </head>
 <body>
@@ -34,14 +50,23 @@ html[dir=rtl] #fill{transform-origin:right}
   <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
   <p id="count"></p>
   <p id="say" role="status"></p>
+  <section id="how">
+    <h2><span class="ar">إزاي تلعبوا؟</span><span class="en">How to play</span></h2>
+    <ol>
+      <li><span class="ar">كل واحد بيشوف الكلمة لوحده، إلا الجاسوس.</span><span class="en">Everyone sees the word in private, except the spy.</span></li>
+      <li><span class="ar">اسألوا بعض من غير ما تكشفوا الكلمة.</span><span class="en">Ask each other questions without giving the word away.</span></li>
+      <li><span class="ar">صوّتوا: مين الجاسوس؟</span><span class="en">Vote: who is the spy?</span></li>
+      <li><span class="ar">الجاسوس اتمسك؟ عنده فرصة أخيرة يخمّن الكلمة.</span><span class="en">Caught the spy? They get one last guess at the word.</span></li>
+    </ol>
+  </section>
   <button id="again" type="button" hidden></button>
   <p id="ver"></p>
   <noscript>اللعبة محتاجة JavaScript. The game needs JavaScript.</noscript>
 </main>
 <script>if(/[?&]lang=en(&|$)/.test(location.search)){document.documentElement.lang='en';document.documentElement.dir='ltr'}</script>
-<script src="build.js?v=8fdafd80bc2e"></script>
-<script src="shim.js?v=8fdafd80bc2e"></script>
-<script src="index.js?v=8fdafd80bc2e"></script>
-<script src="boot.js?v=8fdafd80bc2e"></script>
+<script src="build.js?v=dc4aec011091"></script>
+<script src="shim.js?v=dc4aec011091"></script>
+<script src="index.js?v=dc4aec011091"></script>
+<script src="boot.js?v=dc4aec011091"></script>
 </body>
 </html>

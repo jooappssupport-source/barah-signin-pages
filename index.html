@@ -27,6 +27,8 @@
 <link rel="icon" href="img/icon192.png">
 <script src="js/link.js"></script>
 <link href="fonts/cairo.css" rel="stylesheet">
+<link href="puzzle/puzzle.css" rel="stylesheet">
+<noscript><style>.pzg{display:none!important}</style></noscript>
 <style>
 :root{color-scheme:dark;--bg:#141236;--deep:#0e1024;--card:#1b1946;--line:#3b3680;--ink:#f6efe0;--mute:#b4bad6;--gold:#ffc24d;--gold2:#c47f12;--green:#3ddc97;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;min-width:0}
@@ -389,12 +391,24 @@ dialog.vd{overflow:visible}
 .trow input{height:52px;width:100%}
 html[dir=rtl] .tform :is(input,textarea){text-align:right}
 /* Daily puzzle strip, under the hero */
-.pzl{display:flex;align-items:center;gap:18px;max-width:860px;margin:0 auto 44px;padding:18px 24px;border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .2s ease}
-.pzl:hover{transform:translateY(-3px)}.pzl:active{transform:scale(.98)}
-.pzl i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1203;font:900 32px/1 Cairo,sans-serif}
-.pzl b{display:block;font-size:21px;font-weight:900;line-height:1.4}.pzl small{display:block;font-size:16px;color:var(--mute)}
-.pzl em{margin-inline-start:auto;flex:none;font-style:normal;font-weight:800;color:var(--gold)}
-@media(max-width:560px){.pzl{padding:16px 18px;gap:14px;margin-bottom:32px}.pzl em{display:none}}
+/* 2.19.28: the daily puzzle, played right here. The cards themselves are styled in puzzle/puzzle.css. */
+.pzh{--red:#ff9dab;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:36px;align-items:center;margin:0 auto 64px;padding:32px 36px;border-radius:28px;background:var(--card);scroll-margin-top:84px}
+.pzh [hidden]{display:none!important}
+.pzh h2{margin:0 0 8px;font-size:clamp(28px,4vw,38px);line-height:1.3;font-weight:900}
+.pzh .day{margin:0;color:var(--gold);font-weight:800;font-size:16px}
+.pzh .ask{margin:0 0 14px;font-size:18px}
+.pzh .say:empty{display:none}
+.pzh .next{text-align:start;margin:4px 0 0}
+.pzh .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* every card has room for two lines, so the page keeps its height when the puzzle arrives */
+.pzh .day,#pz-next{min-height:1.65em}
+.pzh .pc{height:100%;min-height:108px;box-sizing:border-box;background:var(--bg)}.pzh .pc.no,.pzh .pc.off{background:#171538}.pzh .pc.spy{background:#3a1224}
+.pzh .ws .btn{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.pzh .ws .btn:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--gold)}
+.pzh .ws .btn.no{background:#171538;color:var(--mute)}
+.pzh .won h3{margin:0;color:var(--green);font-size:24px;font-weight:900}
+.pzb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:960px){.pzh{grid-template-columns:minmax(0,1fr);gap:18px;max-width:640px;margin-bottom:48px;padding:26px 24px}}
+@media(max-width:560px){.pzh{padding:22px 16px 18px}.pzh .who,.pzb{grid-template-columns:minmax(0,1fr)}.pzh .who{gap:10px}.pzh .pc{padding:9px 14px}}
 #starslab{display:block;margin-bottom:6px}
 /* Download cards: title, list, button and help share the same lines across the three cards */
 @media(min-width:961px){.dl{grid-template-rows:repeat(4,auto);row-gap:0}.dl .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}#android{scroll-margin-top:24px}.dl .card>details{align-self:start}.dl .card>:is(.btn,.soon){justify-self:stretch;min-height:56px;justify-content:center}}
@@ -476,7 +490,25 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 </div></div>
 
 <section id="how"><div class="wrap">
-  <a class="pzl" href="puzzle/"><i aria-hidden="true"><span class="ar">؟</span><span class="en">?</span></i><span><b><span class="ar">لغز النهارده</span><span class="en">Puzzle of the day</span></b><small><span class="ar">٤ أصحاب، واحد منهم جاسوس. تطلّعه؟</span><span class="en">4 friends, one is a spy. Can you find them?</span></small></span><em><span class="ar">حلّه دلوقتي</span><span class="en">Solve it</span></em></a>
+  <div class="pzh" id="puzzle">
+    <div class="pzt">
+      <p class="day" id="pz-day"></p>
+      <h2><span class="ar">لغز النهارده</span><span class="en">Puzzle of the day</span></h2>
+      <p class="ask"><span class="ar">٣ أصحاب بيوصفوا نفس الكلمة، والرابع جاسوس مايعرفهاش. مين الجاسوس؟</span><span class="en">3 friends describe the same word. The 4th is a spy who doesn't know it. Who is the spy?</span></p>
+      <p class="next" id="pz-next"></p>
+      <p class="next"><a href="puzzle/"><span class="ar">ألغاز الأيام اللي فاتت، ولغز لصاحبك</span><span class="en">Past puzzles, and one for a friend</span></a></p>
+    </div>
+    <div class="pzg" id="pz-game">
+      <ul class="who" id="pz-who"><li><span class="pc" aria-hidden="true"></span></li><li><span class="pc" aria-hidden="true"></span></li><li><span class="pc" aria-hidden="true"></span></li><li><span class="pc" aria-hidden="true"></span></li></ul>
+      <p class="say" id="pz-say" role="status"></p>
+      <div id="pz-words" hidden><div class="ws" id="pz-ws" role="group" aria-label="الكلمة · The word"></div></div>
+      <div class="won" id="pz-won" tabindex="-1" hidden><h3 id="pz-w1"></h3><p id="pz-w2"></p><p class="sq" id="pz-sq" dir="ltr"></p><p class="st" id="pz-st"></p></div>
+      <div class="pzb" id="pz-after" hidden>
+        <button class="btn gold" id="pz-share" type="button"></button>
+        <a class="btn ghost" href="play/"><span class="ar">العب اللعبة كاملة</span><span class="en">Play the full game</span></a>
+      </div>
+    </div>
+  </div>
   <div class="head">
     <h2><span class="ar">جولة في ٤ خطوات</span><span class="en">A round in 4 steps</span></h2>
     <p class="sub"><span class="ar">موبايل واحد بيلف عليكم. كل واحد يشوف دوره لوحده، وبعدين النقاش يبدأ.</span><span class="en">One phone goes around the table. Each player sees their role privately, then the talking starts.</span></p>
@@ -624,12 +656,12 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 
 <section class="band" id="new"><div class="wrap">
   <div class="head">
-    <span class="ver"><span class="ar">الإصدار 2.19.27</span><span class="en">Version 2.19.27</span></span>
+    <span class="ver"><span class="ar">الإصدار 2.19.28</span><span class="en">Version 2.19.28</span></span>
     <h2><span class="ar">الجديد في اللعبة</span><span class="en">What's new</span></h2>
   </div>
   <div class="news">
-    <div><h3><span class="ar">في الجولة</span><span class="en">In the round</span></h3><ul><li><span class="ar">«كام صباع؟»: سؤال وعدّ لتلاتة، والكل يرفع صوابعه. واحد فيكم سؤاله مختلف</span><span class="en">"How many fingers?": a question, a count to three, and everyone holds up fingers. One of you got a different question</span></li><li><span class="ar">«جاسوسين تايهين»: جاسوسين بيدوّروا على بعض بكلمة سر، من ٦ لاعبين</span><span class="en">"Two lost spies": two spies try to find each other with a code word, from 6 players</span></li><li><span class="ar">«كل واحد وشغلانته»: السر مكان، وكل واحد ليه شغلانة فيه</span><span class="en">"Everyone has a job": the secret is a place, and everyone has a job there</span></li><li><span class="ar">كروت القوة: سؤالين ورا بعض، أو ردّ السؤال، أو صوتك بصوتين. مقفولة لحد ما تشغلوها</span><span class="en">Power cards: ask twice, send a question back, or a vote that counts double. Off until you turn them on</span></li></ul></div>
-    <div><h3><span class="ar">لشلتكم</span><span class="en">For your group</span></h3><ul><li><span class="ar">تبويبات تحت: الرئيسية، الألعاب، الجوائز، الإعدادات</span><span class="en">Tabs at the bottom: Home, Games, Trophies, Settings</span></li><li><span class="ar"><a href="tonight/">نلعب إيه الليلة؟</a> تلات أسئلة، ونقولكم تلعبوا إيه</span><span class="en"><a href="tonight/">What to play tonight</a>: three questions, and we pick for you</span></li><li><span class="ar"><a href="print/">العبها على ورق</a>: كروت تطبعوها وتقصوها</span><span class="en"><a href="print/">Play it on paper</a>: cards to print and cut out</span></li><li><span class="ar">«ليالي الميلاد»: شجرة بتنوّر كل ليلة من ٢٥ ديسمبر لـ ٧ يناير</span><span class="en">"Christmas nights": a tree that lights up every night from 25 December to 7 January</span></li></ul></div>
+    <div><h3><span class="ar">في الجولة</span><span class="en">In the round</span></h3><ul><li><span class="ar">«كام صباع؟»: سؤال وعدّ لتلاتة، والكل يرفع صوابعه. واحد فيكم سؤاله مختلف</span><span class="en">"How many fingers?": a question, a count to three, and everyone holds up fingers. One of you got a different question</span></li><li><span class="ar">«جاسوسين تايهين»: جاسوسين بيدوّروا على بعض بكلمة سر، من ٦ لاعبين</span><span class="en">"Two lost spies": two spies try to find each other with a code word, from 6 players</span></li><li><span class="ar">«كل واحد وشغلانته»: السر مكان، وكل واحد ليه شغلانة فيه</span><span class="en">"Everyone has a job": the secret is a place, and everyone has a job there</span></li><li><span class="ar">«العبوا على طول»: ضغطة واحدة وتبدأوا جولة</span><span class="en">"Start right away": one tap and the round begins</span></li></ul></div>
+    <div><h3><span class="ar">لشلتكم</span><span class="en">For your group</span></h3><ul><li><span class="ar">احفظوا قوانين شلتكم باسمها، وترجع لوحدها كل مرة</span><span class="en">Save your house rules under your group's name, and they come back every time</span></li><li><span class="ar"><a href="tonight/">نلعب إيه الليلة؟</a> تلات أسئلة، ونقولكم تلعبوا إيه</span><span class="en"><a href="tonight/">What to play tonight</a>: three questions, and we pick for you</span></li><li><span class="ar"><a href="print/">العبها على ورق</a>: كروت تطبعوها وتقصوها</span><span class="en"><a href="print/">Play it on paper</a>: cards to print and cut out</span></li><li><span class="ar">كام أسبوع لعبتوا مع بعض؟ اللعبة بتعدّهم، ولو فاتكم أسبوع مش بتبدأوا من الأول</span><span class="en">How many weeks have you played together? The game counts them, and missing one week doesn't reset it</span></li></ul></div>
     <div><h3><span class="ar">أونلاين</span><span class="en">Online</span></h3><ul><li><span class="ar">من إعدادات الأونلاين: «ارجع للشاشة الرئيسية»، مكان اللعب من غير نت</span><span class="en">In the online settings: "Back to the main screen", where you play offline</span></li><li><span class="ar">«لعبة الويك إند»: من الخميس ٦ بالليل لآخر السبت. اكسب ٣ مرات وخد الوسام</span><span class="en">"Game of the weekend": from Thursday 6 pm to the end of Saturday. Win three times for the medal</span></li><li><span class="ar">مساعد في أول ٣ جولات إجابات مكتوبة: إجابات جاهزة، ويقولك لو إجابتك واضحة أوي</span><span class="en">A helper in your first 3 rounds with written answers: sample answers, and it tells you when yours is too obvious</span></li><li><span class="ar">«بلاغاتي»: بلاغك وصل، أو بنراجعه، أو اتقفل</span><span class="en">"My reports": yours is received, being checked or closed</span></li><li><span class="ar">شلة ضد شلة: أول شلة تكسب ٥ جولات تاخد الماتش</span><span class="en">Group against group: the first to win 5 rounds takes the match</span></li></ul></div>
   </div>
   <div class="prog">
@@ -696,10 +728,10 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
       <!-- APK: written by set_apk.py from the file itself; don't edit by hand -->
       <ul>
         <li><span class="ar">أندرويد ٧ أو أحدث</span><span class="en">Android 7 or newer</span></li>
-        <li><span class="ar">الإصدار <bdi>2.19.27</bdi>، حوالي ٦٠ ميجا</span><span class="en">Version 2.19.27, about 60 MB</span></li>
+        <li><span class="ar">الإصدار <bdi>2.19.28</bdi>، حوالي ٦٠ ميجا</span><span class="en">Version 2.19.28, about 60 MB</span></li>
         <li><span class="ar">مجانية ومن غير إعلانات</span><span class="en">Free, with no ads</span></li>
       </ul>
-      <a class="btn gold" id="apk" data-count="dl_android" href="https://github.com/jooappssupport-source/barah-signin-pages/releases/download/v2.19.27/Barah_El_Le3ba_2.19.27.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="ar">حمّل لأندرويد (APK)</span><span class="en">Download for Android (APK)</span></a>
+      <a class="btn gold" id="apk" data-count="dl_android" href="https://github.com/jooappssupport-source/barah-signin-pages/releases/download/v2.19.28/Barah_El_Le3ba_2.19.28.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="ar">حمّل لأندرويد (APK)</span><span class="en">Download for Android (APK)</span></a>
       <div class="after">
       <p class="calm"><span class="ar">موبايلك هيحذّرك، وده بيحصل مع أي تطبيق من برّه Google Play. اتبع الخطوات دي:</span><span class="en">Your phone will show a warning. It does that for any app from outside Google Play. Follow these steps:</span></p>
       <details id="howto">
@@ -721,7 +753,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
         <ol>
           <li><span class="ar">النسخة دي مش بتتحدّث لوحدها. حمّل الجديدة من هنا وثبّتها فوق القديمة، وتقدمك هيفضل.</span><span class="en">This version doesn't update by itself. Download the new one here and install it over the old one. You keep your progress.</span></li>
           <li><span class="ar">باقة الداعمين هتبقى متاحة لما اللعبة تنزل على Google Play.</span><span class="en">The Supporter pack will be available when the game is on Google Play.</span></li>
-          <li><span class="ar">للتأكد من الملف، SHA-256: <bdi class="hash">ec3a0e6d197f122684bb015f7482991633bd83a2e5e559b2c616ea3561e84beb</bdi></span><span class="en">To check the file, SHA-256: <bdi class="hash">ec3a0e6d197f122684bb015f7482991633bd83a2e5e559b2c616ea3561e84beb</bdi></span></li>
+          <li><span class="ar">للتأكد من الملف، SHA-256: <bdi class="hash">caa1e2519b4e380c999ec1e34c8d679f609715ccf40e60aaefd2fa9d89857b3b</bdi></span><span class="en">To check the file, SHA-256: <bdi class="hash">caa1e2519b4e380c999ec1e34c8d679f609715ccf40e60aaefd2fa9d89857b3b</bdi></span></li>
         </ol>
       </details>
       </div>
@@ -799,5 +831,7 @@ html[dir=rtl] .tform :is(input,textarea){text-align:right}
 <script src="js/talk.js" defer></script>
 <script src="js/shelf.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="puzzle/days.js" defer></script>
+<script src="puzzle/puzzle.js" defer></script>
 </body>
 </html>

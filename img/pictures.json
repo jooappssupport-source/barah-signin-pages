@@ -1,5 +1,5 @@
 {
- "game": "2.19.27",
+ "game": "2.19.28",
  "files": {
   "img/og.jpg": "73aba4fa57244c2d",
   "img/og.png": "cb9efc3cdd06637b",
@@ -18,8 +18,8 @@
   "img/p_result_en.webp": "6a9b553063b37938",
   "img/p_vote_ar.webp": "c93512899e7c8bb3",
   "img/p_vote_en.webp": "2a89f8ae2c5e8715",
-  "img/s_album_ar.webp": "0dd7fa192cf5ef04",
-  "img/s_album_en.webp": "ffe74d796d8349c9",
+  "img/s_album_ar.webp": "123193e1e3223900",
+  "img/s_album_en.webp": "010af04561253dd3",
   "img/s_ask_ar.webp": "76b07f62d5ae3208",
   "img/s_ask_en.webp": "d489c0888bce90b4",
   "img/s_beach_ar.webp": "19e6ed8845f6bef2",
@@ -74,9 +74,9 @@
   "img/s_weekend_en.webp": "66921efd410e1dfc",
   "video/poster_ar.webp": "6ad85ec04ddf99e0",
   "video/poster_en.webp": "fc8f1414674548a0",
-  "video/tour_ar.mp4": "1edfe62b463e4891",
-  "video/tour_ar.webm": "211584d7b7285f1f",
-  "video/tour_en.mp4": "e6a1157fc1a80633",
-  "video/tour_en.webm": "687249dbd81cfb60"
+  "video/tour_ar.mp4": "bac32ae31d782aba",
+  "video/tour_ar.webm": "996700f75ed311cb",
+  "video/tour_en.mp4": "43c09fa654b32a44",
+  "video/tour_en.webm": "a5cfd6742eb2ab52"
  }
 }
