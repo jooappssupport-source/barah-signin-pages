@@ -1,5 +1,5 @@
 // The loading screen and the start of the game. Sizes and version come from build.js, which make_play writes.
-// publish_web.ps1 looks for this number and may rewrite it; nothing reads it: "index.pck":5225016
+// publish_web.ps1 looks for this number and may rewrite it; nothing reads it: "index.pck":5419504
 (function () {
   'use strict';
   const B = window.BUILD, L = window.GameLoader, $ = (id) => document.getElementById(id);
@@ -81,5 +81,55 @@
       });
       return 'sheet';
     } catch (e) { return 'no'; }
+  };
+}());
+
+// 2.19.29: the five-second video of the round. The game hands over 120 pictures, the browser itself records them here.
+// Nothing leaves the player's device unless they press "Send the video".
+(function () {
+  'use strict';
+  const TYPES = ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  const kind = () => { try { return TYPES.find((t) => MediaRecorder.isTypeSupported(t)) || ''; } catch (e) { return ''; } };
+  let pics = [], w = 0, h = 0, fps = 24, state = '', file = null, turn = 0;
+  const phone = () => matchMedia('(pointer: coarse)').matches;
+  window.barahClipCan = () => !!(window.MediaRecorder && window.createImageBitmap && HTMLCanvasElement.prototype.captureStream && kind());
+  window.barahClipStart = (a, b, c) => { pics = []; w = a; h = b; fps = c; state = ''; file = null; turn += 1; };
+  window.barahClipDrop = () => { pics = []; file = null; state = ''; turn += 1; };
+  window.barahClipAdd = (b64) => { const raw = atob(b64), n = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i += 1) { n[i] = raw.charCodeAt(i); } pics.push(new Blob([n], { type: 'image/jpeg' })); };
+  window.barahClipState = () => state;
+  window.barahClipMake = async () => {
+    const me = turn, list = pics; pics = []; state = 'making';
+    try {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d', { alpha: false });
+      let next = await createImageBitmap(list[0]); g.drawImage(next, 0, 0);
+      const type = kind(), out = [], rec = new MediaRecorder(c.captureStream(fps), { mimeType: type, videoBitsPerSecond: 4000000 });
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) { out.push(e.data); } };
+      const ended = new Promise((ok, no) => { rec.onstop = ok; rec.onerror = no; });
+      rec.start(); const t0 = performance.now(); let shown = 0;
+      for (;;) {   // by the clock: a slow phone skips pictures, the video still lasts five seconds
+        const at = Math.min(list.length - 1, Math.floor((performance.now() - t0) / 1000 * fps));
+        if (at > shown) { shown = at; next = await createImageBitmap(list[at]); g.drawImage(next, 0, 0); next.close(); }
+        if (performance.now() - t0 > list.length / fps * 1000) { break; }
+        if (me !== turn) { break; }
+        await new Promise((ok) => setTimeout(ok, 8));
+      }
+      rec.stop(); await ended;
+      if (me !== turn) { return; }
+      const plain = type.split(';')[0], b = new Blob(out, { type: plain });
+      if (b.size < 5000) { state = 'failed'; return; }
+      file = new File([b], 'barah-round.' + (plain === 'video/mp4' ? 'mp4' : 'webm'), { type: plain }); state = 'ready';
+    } catch (e) { if (me === turn) { console.error(e); state = 'failed'; } }
+  };
+  window.barahClipCanShare = () => { try { return phone() && !!file && !!navigator.canShare && navigator.canShare({ files: [file] }); } catch (e) { return false; } };
+  window.barahClipSave = () => {
+    if (!file) { return false; }
+    const a = document.createElement('a'), url = URL.createObjectURL(file); a.href = url; a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000); return true;
+  };
+  window.barahClipShare = (text) => {
+    if (!window.barahClipCanShare()) { return 'no'; }
+    navigator.share({ files: [file], text: text || '' }).catch((e) => { if (!e || e.name !== 'AbortError') { window.barahClipSave(); } });
+    return 'sheet';
   };
 }());

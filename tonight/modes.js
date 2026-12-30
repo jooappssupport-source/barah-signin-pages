@@ -15,7 +15,8 @@ window.BEL_MODES={"classic":{"ar":"كلاسيك","en":"Classic","dar":"اللع�
 "jobs":{"ar":"كل واحد وشغلانته","en":"Everyone has a job","dar":"السر مكان، وكل واحد ليه شغلانة فيه ويجاوب كأنه هو. الجاسوس مش عارف المكان","den":"The secret is a place. Everyone has a job there and answers as that person. The spy doesn't know the place","min":4},
 "oneword":{"ar":"كلمة واحدة","en":"One word each","dar":"من غير أسئلة: كل واحد يقول كلمة واحدة عن السر، لفتين، وبعدين التصويت","den":"No questions: everyone says one word about the secret, twice round, then you vote","min":3},
 "fingers":{"ar":"كام صباع؟","en":"How many fingers?","dar":"٤ أسئلة إجابتها من ١ لـ ٥، والكل يرفع صوابعه في نفس اللحظة. اللي رقمه غريب يقول ليه","den":"4 questions answered from 1 to 5. Everyone holds up fingers at the same moment, and the odd one out says why","min":3},
-"partners":{"ar":"جاسوسين تايهين","en":"Two lost spies","dar":"جاسوسين مايعرفوش بعض، وبينهم كلمة سر. لو لقوا بعض قبل ما تكشفوهم الاتنين، كسبوا","den":"Two spies who don't know each other share a code word. If they find each other before you catch them both, they win","min":6}};
+"partners":{"ar":"جاسوسين تايهين","en":"Two lost spies","dar":"جاسوسين مايعرفوش بعض، وبينهم كلمة سر. لو لقوا بعض قبل ما تكشفوهم الاتنين، كسبوا","den":"Two spies who don't know each other share a code word. If they find each other before you catch them both, they win","min":6},
+"town":{"ar":"المدينة نامت","en":"The town sleeps","dar":"من غير كلمة سر: بالليل الجاسوس يخرّج واحد، والمحقق يسأل، والدكتور ينقذ. الموبايل بينده عليهم، والصبح تصوّتوا","den":"No secret word: at night the spy sends someone out, the detective asks and the doctor saves. The phone calls them, and in the morning you vote","min":5}};
 window.BEL_BEST={"friends-laugh":["clown","fingers","charades","chaos"],
 "friends-quick":["oneword","fingers","chaos","classic"],
 "friends-think":["mrwhite","agent","detective","silent","lonely","question"],
@@ -26,5 +27,5 @@ window.BEL_BEST={"friends-laugh":["clown","fingers","charades","chaos"],
 "kids-quick":["kids","fingers","oneword"],
 "kids-think":["kids","question"],
 "friends-laugh-8":["teams"],
-"friends-think-8":["partners","agent"],
-"family-think-8":["teams"]};
+"friends-think-8":["town","partners","agent"],
+"family-think-8":["town","teams"]};

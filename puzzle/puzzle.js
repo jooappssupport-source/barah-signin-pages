@@ -36,6 +36,7 @@
     words = mix([[P.w, 1], [P.t, 0], [P.x, 0], [P.y, 0]], roll);
     right = words.findIndex(function (w) { return w[1]; });
     try { save = JSON.parse(localStorage.getItem(KEY)) || save; } catch (e) {}
+    readAll();
     var now = !old && save.day === day && Array.isArray(save.a) && Array.isArray(save.b) ? save : { a: [], b: [] };
     A = now.a; B = now.b;
     say = foundSpy() && !done() ? ['والكلمة كانت إيه؟', 'So what was the word?', false] : ['', '', false];
@@ -43,7 +44,19 @@
   var L = function (pair) { return t(pair[0], pair[1]); };
   var foundSpy = function () { return A.indexOf(spy) >= 0; };
   var done = function () { return B.indexOf(right) >= 0; };
+  // 2.19.29: which days were solved (2) or only tried (1), for the calendar. It never touches the streak.
+  var ALL = 'bel-puzzle-all', all = {};
+  function readAll() {
+    try { all = JSON.parse(localStorage.getItem(ALL)) || {}; } catch (e) { all = {}; }
+    for (var d = (save.last || 0); d > 0 && d > (save.last || 0) - (save.streak || 0); d -= 1) { all[d] = 2; }   // days from before the calendar
+    if (save.day && save.day !== save.last && save.a && save.a.length) { all[save.day] = all[save.day] || 1; }
+  }
+  function note() {
+    var v = done() ? 2 : 1; if ((all[day] || 0) >= v) { return; }
+    all[day] = v; try { localStorage.setItem(ALL, JSON.stringify(all)); } catch (e) {}
+  }
   function keep() {
+    note();
     if (old) { return; }
     var s = { day: day, a: A, b: B, streak: save.streak || 0, last: save.last || 0 };
     if (done() && s.last !== day) { s.streak = s.last === day - 1 ? s.streak + 1 : 1; s.last = day; }
@@ -79,9 +92,37 @@
       var k = !old && save.last === day ? save.streak : 0; $('st').hidden = k < 2;
       $('st').textContent = t(k === 2 ? 'يومين ورا بعض!' : k <= 10 ? num(k) + ' أيام ورا بعض!' : num(k) + ' يوم ورا بعض!', k + ' days in a row!');
     }
-    if (!HOME) { $('yes').hidden = day <= 1; $('yes').href = '?d=' + (day - 1); $('back').hidden = !old; }
+    if (!HOME) { $('yes').hidden = day <= 1; $('yes').href = '?d=' + (day - 1); $('back').hidden = !old; calendar(); }
     time();
   }
+  // The calendar: one month at a time, weeks start on Saturday. Days that haven't come can't be opened.
+  var month = null, WEEK = [['س', 'Sa'], ['ح', 'Su'], ['ن', 'Mo'], ['ت', 'Tu'], ['ر', 'We'], ['خ', 'Th'], ['ج', 'Fr']];
+  function calendar() {
+    var at = new Date(FIRST + (day - 1) * DAY), now = new Date(FIRST + (today - 1) * DAY), low = new Date(FIRST);
+    if (!month) { month = [at.getUTCFullYear(), at.getUTCMonth()]; }
+    var first = Date.UTC(month[0], month[1], 1), many = new Date(Date.UTC(month[0], month[1] + 1, 0)).getUTCDate(), g = $('days'), won = 0, k;
+    $('mon').textContent = new Intl.DateTimeFormat(t('ar-EG', 'en-GB'), { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(first);
+    $('old').disabled = month[0] * 12 + month[1] <= low.getUTCFullYear() * 12 + low.getUTCMonth();
+    $('new').disabled = month[0] * 12 + month[1] >= now.getUTCFullYear() * 12 + now.getUTCMonth();
+    g.textContent = '';
+    WEEK.forEach(function (w) { var h = el('span', 'wd', L(w)); h.setAttribute('aria-hidden', 'true'); g.append(h); });
+    for (k = (new Date(first).getUTCDay() + 1) % 7; k > 0; k -= 1) { g.append(el('span')); }
+    for (k = 1; k <= many; k += 1) {
+      var n = Math.round((first - FIRST) / DAY) + k, open = n >= 1 && n <= today, st = all[n] || 0;
+      var c = el(open ? 'a' : 'span', 'dy' + (open ? [' wait', ' try', ' yes'][st] : ' shut') + (n === day ? ' here' : ''));
+      c.append(el('span', '', num(k)));
+      if (open) {
+        c.href = n === today ? './' : '?d=' + n; if (n === day) { c.setAttribute('aria-current', 'date'); }
+        c.setAttribute('aria-label', new Intl.DateTimeFormat(t('ar-EG', 'en-GB'), { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(first + (k - 1) * DAY) + t('، ', ', ') + [t('مستنيك', 'waiting'), t('جرّبته', 'tried'), t('حلّيته', 'solved')][st]);
+        if (st) { var m = el('i', '', st === 2 ? '✓' : '•'); m.setAttribute('aria-hidden', 'true'); c.append(m); }
+      }
+      g.append(c);
+    }
+    for (k = 1; k <= today; k += 1) { if (all[k] === 2) { won += 1; } }
+    $('sum').textContent = t('حلّيت ' + num(won) + ' من ' + num(today), 'Solved ' + won + ' of ' + today);
+  }
+  function turn(d) { var m = month[0] * 12 + month[1] + d; month = [Math.floor(m / 12), m % 12]; calendar(); }
+
   function row(a, ok) { return a.map(function (x) { return x === ok ? '🟩' : '🟥'; }).join(''); }
   function squares() { return '🕵️ ' + row(A, spy) + '  💬 ' + row(B, right); }
   function time() {
@@ -109,6 +150,10 @@
     if (i === right) { $('won').classList.add('rise'); $('won').focus({ preventScroll: true }); $('after').scrollIntoView({ block: 'nearest' }); }
     else { shake('#' + PRE + 'ws [data-i="' + i + '"]'); var n = document.querySelector('#' + PRE + 'ws .btn:not(:disabled)'); if (n) { n.focus({ preventScroll: true }); } }
   });
+  if (!HOME) {
+    $('old').addEventListener('click', function () { turn(-1); if (this.disabled) { $('new').focus(); } });
+    $('new').addEventListener('click', function () { turn(1); if (this.disabled) { $('old').focus(); } });
+  }
   $('share').addEventListener('click', function () {
     var b = this, link = URL_ + (old ? '?d=' + day : '');
     var text = t('لغز برّه اللعبة رقم ', "Who's Out? puzzle no. ") + num(day) + '\n' + squares() + '\n' + t('تعرف تطلّع الجاسوس؟', 'Can you find the spy?') + '\n' + link;
@@ -121,7 +166,7 @@
   });
   document.addEventListener('bel-lang', function () { $('share').textContent = t('شارك النتيجة', 'Share the result'); paint(); });
   // left open overnight: show the new puzzle on return, in place, so nothing typed elsewhere on the page is lost
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && !old && Math.round((cairo().ms - FIRST) / DAY) + 1 > today) { start(); paint(); } else { time(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !old && Math.round((cairo().ms - FIRST) / DAY) + 1 > today) { month = null; start(); paint(); } else { time(); } });
   setInterval(time, 60000);
   start();
   $('share').textContent = t('شارك النتيجة', 'Share the result');
