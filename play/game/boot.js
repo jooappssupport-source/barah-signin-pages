@@ -1,5 +1,5 @@
 // The loading screen and the start of the game. Sizes and version come from build.js, which make_play writes.
-// publish_web.ps1 looks for this number and may rewrite it; nothing reads it: "index.pck":5419504
+// publish_web.ps1 looks for this number and may rewrite it; nothing reads it: "index.pck":5393828
 (function () {
   'use strict';
   const B = window.BUILD, L = window.GameLoader, $ = (id) => document.getElementById(id);
